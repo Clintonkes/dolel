@@ -21,8 +21,9 @@ from email_service import (
 
 app = FastAPI(title="Supernova LLC API", version="1.0.0")
 
-# Placeholder until the real business inbox is confirmed: set ADMIN_EMAIL.
-DEFAULT_ADMIN_EMAIL = "hello@supernovallc.com"
+# Business inbox for new-request notifications and the admin login.
+# No default: set ADMIN_EMAIL in the environment.
+ADMIN_EMAIL = os.getenv("ADMIN_EMAIL")
 
 origins = [
     "http://localhost:5173",
@@ -71,7 +72,10 @@ def _seed_admin():
         # guessable default.
         return
 
-    admin_email = os.getenv("ADMIN_EMAIL", DEFAULT_ADMIN_EMAIL)
+    admin_email = ADMIN_EMAIL
+    if not admin_email:
+        print("ADMIN_EMAIL is not set: admin account not seeded.")
+        return
     db = SessionLocal()
     try:
         existing = db.query(Admin).first()
@@ -138,13 +142,14 @@ def create_booking(data: BookingCreate, background_tasks: BackgroundTasks, db: S
             preferred_time=data.preferred_time,
         ),
     )
-    background_tasks.add_task(
-        send_email,
-        to_email=os.getenv("ADMIN_EMAIL", DEFAULT_ADMIN_EMAIL),
-        subject=f"New Estimate Request {reference}: {data.service or 'Service TBD'}",
-        html_body=booking_admin_notification_html(booking),
-        reply_to=data.email,
-    )
+    if ADMIN_EMAIL:
+        background_tasks.add_task(
+            send_email,
+            to_email=ADMIN_EMAIL,
+            subject=f"New Estimate Request {reference}: {data.service or 'Service TBD'}",
+            html_body=booking_admin_notification_html(booking),
+            reply_to=data.email,
+        )
 
     return booking
 
@@ -174,19 +179,20 @@ def create_contact(data: ContactCreate, background_tasks: BackgroundTasks, db: S
         ),
     )
 
-    background_tasks.add_task(
-        send_email,
-        to_email=os.getenv("ADMIN_EMAIL", DEFAULT_ADMIN_EMAIL),
-        subject=f"New Contact: {data.subject or 'No subject'}",
-        html_body=contact_admin_notification_html(
-            name=data.name,
-            email=data.email,
-            subject=data.subject,
-            message=data.message,
-            phone=data.phone,
-        ),
-        reply_to=data.email,
-    )
+    if ADMIN_EMAIL:
+        background_tasks.add_task(
+            send_email,
+            to_email=ADMIN_EMAIL,
+            subject=f"New Contact: {data.subject or 'No subject'}",
+            html_body=contact_admin_notification_html(
+                name=data.name,
+                email=data.email,
+                subject=data.subject,
+                message=data.message,
+                phone=data.phone,
+            ),
+            reply_to=data.email,
+        )
 
     return contact
 

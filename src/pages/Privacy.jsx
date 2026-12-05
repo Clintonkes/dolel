@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import LegalPage from '@/components/LegalPage';
 import { site } from '@/config/site';
 
@@ -95,8 +96,8 @@ const sections = [
     title: 'Contact',
     body: (
       <p>
-        {site.legalName}, {a.street}, {a.city}, {a.region} {a.postal}. Phone <a href={site.phoneHref}>{site.phoneDisplay}</a>, email{' '}
-        <a href={site.emailHref}>{site.email}</a>.
+        {site.legalName}, {a.street}, {a.city}, {a.region} {a.postal}. Phone <a href={site.phoneHref}>{site.phoneDisplay}</a>, or use the{' '}
+        <Link to="/contact">contact form</Link>.
       </p>
     ),
   },

@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AlertCircle, ArrowRight, Check, Clock, Mail, MapPin, Phone } from 'lucide-react';
+import { AlertCircle, ArrowRight, Check, Clock, FileText, MapPin, Phone } from 'lucide-react';
 import Seo from '@/components/Seo';
-import { Loading, Ph } from '@/components/ui';
+import { Loading } from '@/components/ui';
 import { site } from '@/config/site';
 import { submitForm } from '@/lib/submitForm';
 import { formatPhone, isEmail, isPhone, required } from '@/lib/validate';
@@ -144,15 +144,13 @@ export default function Contact() {
                 <span className="mt-1 block font-display text-2xl">{site.phoneDisplay}</span>
               </span>
             </a>
-            <a href={site.emailHref} className="group flex flex-col justify-between gap-6 rounded-card border border-graphite/20 bg-paper p-5 hover:border-graphite">
-              <Mail className="h-6 w-6 text-graphite" strokeWidth={1.5} aria-hidden="true" />
+            <Link to="/quote" className="group flex flex-col justify-between gap-6 rounded-card border border-graphite/20 bg-paper p-5 hover:border-graphite">
+              <FileText className="h-6 w-6 text-graphite" strokeWidth={1.5} aria-hidden="true" />
               <span>
-                <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-stone">
-                  Tap to email {site.emailPlaceholder && <Ph />}
-                </span>
-                <span className="mt-1 block break-all font-display text-xl group-hover:text-stone">{site.email}</span>
+                <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-stone">Need a price?</span>
+                <span className="mt-1 block font-display text-xl group-hover:text-stone">Request an estimate →</span>
               </span>
-            </a>
+            </Link>
           </div>
 
           <div className="mt-10 grid gap-8 sm:grid-cols-2">

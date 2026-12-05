@@ -19,12 +19,6 @@ export const site = {
   phone: '+1 (571) 247-5677',
   phoneDisplay: '(571) 247-5677',
   phoneHref: 'tel:+15712475677',
-  /** PLACEHOLDER email: no address was supplied. Owner to confirm before launch. */
-  email: 'hello@supernovallc.com',
-  emailPlaceholder: true,
-  get emailHref() {
-    return `mailto:${this.email}`;
-  },
 
   address: {
     street: '7501 Godfrey St Apt 301',

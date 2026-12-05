@@ -31,7 +31,7 @@ Repository: https://github.com/Clintonkes/supernova
 
 Everything below is marked with a dashed **Placeholder** chip on the site:
 
-- **Email address**: none was supplied. `site.email` is `hello@supernovallc.com` with `emailPlaceholder: true`. Set the real address and flip the flag (it is then also added to the JSON-LD). Set `ADMIN_EMAIL` on the backend too.
+- **Email**: the site shows no email address (none was supplied). Set `ADMIN_EMAIL` on the backend to receive new-request notifications; without it, requests are still stored but no notification is sent.
 - **Trust signals**: insurance, workmanship guarantee terms, years in business, star rating (`site.trust`)
 - **Company story** details on `/about`
 - **Legal pages**: have them reviewed before launch
