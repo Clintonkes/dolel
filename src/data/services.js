@@ -167,7 +167,7 @@ export const services = [
     includes: [
       'Leaf and debris removal from lawns, beds and hard surfaces',
       'Ornamental grass and perennial cut-back',
-      'Final mow and edge of the season',
+      'Final halo and edge of the season',
       'Multiple fall leaf passes scheduled ahead',
       'Haul-away of all debris',
     ],

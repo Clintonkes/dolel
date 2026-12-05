@@ -28,7 +28,7 @@ function Block({ b }) {
             </thead>
             <tbody>
               {b.rows.map((r) => (
-                <tr key={r[0]}>{r.map((c, i) => (i === 0 ? <th key={c} scope="row" className="!border-rule !text-[1rem] !font-semibold !normal-case !tracking-normal !text-bone">{c}</th> : <td key={c}>{c}</td>))}</tr>
+                <tr key={r[0]}>{r.map((c, i) => (i === 0 ? <th key={c} scope="row" className="!border-line !text-[1rem] !font-semibold !normal-case !tracking-normal !text-graphite">{c}</th> : <td key={c}>{c}</td>))}</tr>
               ))}
             </tbody>
           </table>
@@ -67,17 +67,17 @@ export default function BlogPost() {
       />
       <article>
         <header className="frame pb-10 pt-12 sm:pt-20">
-          <Link to="/blog" className="inline-flex items-center gap-2 text-sm text-lichen hover:text-nova">
+          <Link to="/blog" className="inline-flex items-center gap-2 text-sm text-stone hover:text-stone">
             <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Journal
           </Link>
           <div className="mt-10 grid gap-8 lg:grid-cols-12">
             <div className="lg:col-span-9">
-              <p className="label text-nova">{post.tag}</p>
+              <p className="label text-stone">{post.tag}</p>
               <h1 className="mt-6 text-[clamp(2.4rem,5.5vw,5rem)] leading-[1]">{post.title}</h1>
             </div>
           </div>
-          <p className="mt-8 max-w-2xl text-xl text-bone/80">{post.dek}</p>
-          <p className="mt-6 text-sm text-lichen">
+          <p className="mt-8 max-w-2xl text-xl text-graphite/80">{post.dek}</p>
+          <p className="mt-6 text-sm text-stone">
             <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.read} · By the Supernova crew
           </p>
         </header>
@@ -93,18 +93,18 @@ export default function BlogPost() {
         </div>
       </article>
 
-      <aside aria-labelledby="next-read" className="border-t border-rule">
+      <aside aria-labelledby="next-read" className="border-t border-line">
         <div className="frame grid gap-10 py-14 lg:grid-cols-2">
           <div>
             <StripeRule className="w-16" />
-            <p id="next-read" className="label-plain mt-6 text-lichen">Read next</p>
-            <Link to={`/blog/${other.slug}`} className="mt-3 block font-display text-3xl hover:text-nova">{other.title}</Link>
-            <p className="mt-3 text-bone/70">{other.dek}</p>
+            <p id="next-read" className="label-plain mt-6 text-stone">Read next</p>
+            <Link to={`/blog/${other.slug}`} className="mt-3 block font-display text-3xl hover:text-stone">{other.title}</Link>
+            <p className="mt-3 text-graphite/70">{other.dek}</p>
           </div>
-          <div className="flex flex-col justify-end gap-4 border border-rule bg-loam p-6 sm:p-8">
+          <div className="flex flex-col justify-end gap-4 rounded-card border border-line bg-ash-2 p-6 sm:p-8">
             <p className="font-display text-2xl">Rather we handled it?</p>
-            <p className="text-bone/75">We do this work across Gainesville, Haymarket and western Prince William County every season.</p>
-            <Link to="/quote" className="btn-nova self-start">
+            <p className="text-graphite/75">We do this work across Gainesville, Haymarket and western Prince William County every season.</p>
+            <Link to="/quote" className="btn-lemon self-start">
               Request an estimate <Arrow />
             </Link>
           </div>

@@ -108,7 +108,7 @@ function Choice({ name, legend, options, value, onChange, error, multiple = fals
     <fieldset aria-describedby={error ? errId : undefined}>
       <legend className="field-label">
         {legend}
-        {hint && <span className="ml-2 normal-case tracking-normal text-lichen/80">{hint}</span>}
+        {hint && <span className="ml-2 normal-case tracking-normal text-stone/80">{hint}</span>}
       </legend>
       <div className={`mt-1 grid gap-2 ${cols}`}>
         {options.map((o) => {
@@ -118,8 +118,8 @@ function Choice({ name, legend, options, value, onChange, error, multiple = fals
           return (
             <label
               key={v}
-              className={`relative flex min-h-[56px] cursor-pointer items-center gap-3 border px-4 py-3 transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-nova ${
-                checked ? 'border-nova bg-nova/10' : error ? 'border-ember/70' : 'border-bone/20 hover:border-bone/50'
+              className={`relative flex min-h-[56px] cursor-pointer items-center gap-3 rounded-2xl border px-4 py-3 transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-graphite ${
+                checked ? 'border-graphite bg-lemon-soft' : error ? 'border-rust/70' : 'border-line bg-ash-2 hover:border-graphite/40'
               }`}
             >
               <input
@@ -130,12 +130,12 @@ function Choice({ name, legend, options, value, onChange, error, multiple = fals
                 onChange={() => onChange(multiple ? (checked ? value.filter((x) => x !== v) : [...value, v]) : v)}
                 className="sr-only"
               />
-              <span className={`grid h-5 w-5 shrink-0 place-items-center border ${checked ? 'border-nova bg-nova text-night' : 'border-bone/40'} ${multiple ? '' : 'rotate-45'}`} aria-hidden="true">
-                {checked && <Check className={`h-3.5 w-3.5 ${multiple ? '' : '-rotate-45'}`} strokeWidth={3} />}
+              <span className={`grid h-5 w-5 shrink-0 place-items-center border ${checked ? 'border-graphite bg-graphite text-lemon' : 'border-graphite/40 bg-paper'} ${multiple ? 'rounded-md' : 'rounded-full'}`} aria-hidden="true">
+                {checked && <Check className="h-3.5 w-3.5" strokeWidth={3} />}
               </span>
               <span>
                 <span className="block">{v}</span>
-                {d && <span className="block text-sm text-lichen">{d}</span>}
+                {d && <span className="block text-sm text-stone">{d}</span>}
               </span>
             </label>
           );
@@ -151,7 +151,7 @@ function Text({ id, label, error, hint, className = '', ...props }) {
     <div className={className}>
       <label htmlFor={id} className="field-label">
         {label}
-        {hint && <span className="ml-2 normal-case tracking-normal text-lichen/80">{hint}</span>}
+        {hint && <span className="ml-2 normal-case tracking-normal text-stone/80">{hint}</span>}
       </label>
       <input id={id} name={id} className="field" aria-invalid={error ? 'true' : undefined} aria-describedby={error ? `${id}-err` : undefined} {...props} />
       <Err id={`${id}-err`} msg={error} />
@@ -182,23 +182,23 @@ function summaryRows(d) {
 function Summary({ d, step }) {
   const rows = summaryRows(d);
   return (
-    <div className="border border-rule bg-loam">
-      <StripeRule />
+    <div className="rounded-card border border-line bg-ash-2">
       <div className="p-6">
-        <p className="label-plain text-lichen">Your request so far</p>
+        <StripeRule className="mb-5 w-full" />
+        <p className="label-plain text-stone">Your request so far</p>
         {rows.length ? (
-          <dl className="mt-4 divide-y divide-rule text-sm" aria-live="polite">
+          <dl className="mt-4 divide-y divide-line text-sm" aria-live="polite">
             {rows.map(([k, v]) => (
               <div key={k} className="grid grid-cols-[7rem_1fr] gap-3 py-2.5">
-                <dt className="text-lichen">{k}</dt>
-                <dd className="break-words text-bone">{v}</dd>
+                <dt className="text-stone">{k}</dt>
+                <dd className="break-words text-graphite">{v}</dd>
               </div>
             ))}
           </dl>
         ) : (
-          <p className="mt-4 text-sm text-bone/70">Choose services to start building your estimate request.</p>
+          <p className="mt-4 text-sm text-graphite/70">Choose services to start building your estimate request.</p>
         )}
-        <p className="mt-6 text-xs text-lichen">
+        <p className="mt-6 text-xs text-stone">
           Step {step + 1} of {STEPS.length}. Estimates are free; nothing is booked until you approve a written scope.
         </p>
       </div>
@@ -308,27 +308,27 @@ export default function Quote() {
     return (
       <>
         <Seo title="Estimate request received" description="Your Supernova estimate request has been received." noindex />
-        <section className="mow relative">
+        <section className="halo relative">
           <div className="frame grid gap-12 py-16 sm:py-24 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <span className="grid h-16 w-16 rotate-45 place-items-center bg-nova text-night" aria-hidden="true">
-                <Check className="h-8 w-8 -rotate-45" strokeWidth={2.5} />
+              <span className="grid h-16 w-16 place-items-center rounded-full bg-lemon text-graphite" aria-hidden="true">
+                <Check className="h-8 w-8" strokeWidth={2.5} />
               </span>
               <h1 ref={headRef} tabIndex={-1} className="mt-10 text-huge outline-none">
                 Thank you, {d.name.split(' ')[0]}. Your request is in.
               </h1>
-              <p className="mt-6 max-w-xl text-lg text-bone/80">
+              <p className="mt-6 max-w-xl text-lg text-graphite/80">
                 We will {d.contactBy === 'Email' ? 'email' : d.contactBy === 'Text message' ? 'text' : 'call'} you within one business day to arrange a walk-through{d.window && d.window !== 'Any time' ? `, ideally in the ${d.window.split(' ')[0].toLowerCase()}` : ''}. A copy of your request has been sent to {d.email}
                 {result?.demo ? ' (demo mode: no email is sent until the backend is connected)' : ''}.
               </p>
               {result?.reference && (
-                <p className="mt-8 inline-flex items-center gap-4 border border-nova px-5 py-3">
-                  <span className="label-plain text-lichen">Reference</span>
-                  <span className="font-display text-2xl tracking-wider text-nova">{result.reference}</span>
+                <p className="mt-8 inline-flex items-center gap-4 rounded-full bg-lemon-soft px-6 py-3">
+                  <span className="label-plain text-stone">Reference</span>
+                  <span className="font-display text-2xl tracking-wider text-graphite">{result.reference}</span>
                 </p>
               )}
               <div className="mt-10 flex flex-wrap gap-3">
-                <Link to="/" className="btn-nova">Back to home</Link>
+                <Link to="/" className="btn-lemon">Back to home</Link>
                 <Link to="/blog" className="btn-ghost">Read the journal</Link>
               </div>
             </div>
@@ -348,27 +348,27 @@ export default function Quote() {
         title="Request an Estimate"
         description="Request a free lawn care or landscaping estimate from Supernova LLC in Gainesville, VA. Five short steps, a written scope within two business days."
       />
-      <section className="border-b border-rule">
+      <section className="border-b border-line">
         <div className="frame pb-8 pt-12 sm:pt-16">
-          <p className="label text-nova">Estimate request</p>
+          <p className="label text-stone">Estimate request</p>
           <h1 className="mt-5 text-[clamp(2.4rem,5vw,4.4rem)]">Let’s price your grounds.</h1>
-          <p className="mt-4 max-w-2xl text-lg text-bone/75">Five short steps, about three minutes. We use your answers to plan the walk-through and come back with a written scope.</p>
+          <p className="mt-4 max-w-2xl text-lg text-graphite/75">Five short steps, about three minutes. We use your answers to plan the walk-through and come back with a written scope.</p>
 
           {/* Progress */}
           <div className="mt-10">
             <div className="flex items-center justify-between text-sm">
-              <span className="text-lichen">
-                Step {step + 1} of {STEPS.length}: <span className="text-bone">{s.title}</span>
+              <span className="text-stone">
+                Step {step + 1} of {STEPS.length}: <span className="text-graphite">{s.title}</span>
               </span>
-              <span className="text-lichen">{pct}%</span>
+              <span className="text-stone">{pct}%</span>
             </div>
-            <div className="mt-3 h-2.5 bg-rule" role="progressbar" aria-label="Estimate request progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
-              <div className="mow-nova h-full bg-nova/40 transition-[width] duration-500" style={{ width: `${Math.max(pct, 4)}%` }} />
+            <div className="mt-3 h-3 overflow-hidden rounded-full bg-ash" role="progressbar" aria-label="Estimate request progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
+              <div className="band-lemon h-full transition-[width] duration-500" style={{ width: `${Math.max(pct, 4)}%` }} />
             </div>
             <ol className="mt-4 hidden grid-cols-5 gap-2 text-xs sm:grid">
               {STEPS.map((x, i) => (
-                <li key={x.id} className={`flex items-center gap-2 ${i === step ? 'text-nova' : i < step ? 'text-bone' : 'text-lichen'}`} aria-current={i === step ? 'step' : undefined}>
-                  <span className={`grid h-5 w-5 place-items-center border text-[0.65rem] ${i < step ? 'border-nova bg-nova text-night' : 'border-current'}`}>
+                <li key={x.id} className={`flex items-center gap-2 ${i === step ? 'text-graphite' : i < step ? 'text-graphite' : 'text-stone'}`} aria-current={i === step ? 'step' : undefined}>
+                  <span className={`grid h-6 w-6 place-items-center rounded-full border text-[0.7rem] ${i < step ? 'border-lemon bg-lemon text-graphite' : i === step ? 'border-graphite bg-graphite text-paper' : 'border-current'}`}>
                     {i < step ? <Check className="h-3 w-3" strokeWidth={3} aria-hidden="true" /> : i + 1}
                   </span>
                   <span className="font-semibold uppercase tracking-[0.14em]">{x.title}</span>
@@ -389,12 +389,12 @@ export default function Quote() {
             {step === 0 && (
               <>
                 <fieldset aria-describedby={errors.services ? 'services-err' : undefined}>
-                  <legend className="field-label">Services <span className="ml-2 normal-case tracking-normal text-lichen/80">choose all that apply</span></legend>
+                  <legend className="field-label">Services <span className="ml-2 normal-case tracking-normal text-stone/80">choose all that apply</span></legend>
                   <div className="mt-1 grid gap-2 sm:grid-cols-2">
                     {services.map((sv) => {
                       const on = d.services.includes(sv.slug);
                       return (
-                        <label key={sv.slug} className={`flex cursor-pointer items-start gap-4 border p-4 transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-nova ${on ? 'border-nova bg-nova/10' : errors.services ? 'border-ember/70' : 'border-bone/20 hover:border-bone/50'}`}>
+                        <label key={sv.slug} className={`flex cursor-pointer items-start gap-4 rounded-2xl border p-4 transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-graphite ${on ? 'border-graphite bg-lemon-soft' : errors.services ? 'border-rust/70' : 'border-line bg-ash-2 hover:border-graphite/40'}`}>
                           <input
                             type="checkbox"
                             name="services"
@@ -403,11 +403,11 @@ export default function Quote() {
                             onChange={() => set('services')(on ? d.services.filter((x) => x !== sv.slug) : [...d.services, sv.slug])}
                             className="sr-only"
                           />
-                          <Icon name={sv.icon} className={`mt-0.5 h-6 w-6 shrink-0 ${on ? 'text-nova' : 'text-lichen'}`} />
+                          <Icon name={sv.icon} className={`mt-0.5 h-6 w-6 shrink-0 ${on ? 'text-graphite' : 'text-stone'}`} />
                           <span className="flex-1">
                             <span className="block font-semibold">{sv.name}</span>
                           </span>
-                          <span className={`grid h-5 w-5 shrink-0 place-items-center border ${on ? 'border-nova bg-nova text-night' : 'border-bone/40'}`} aria-hidden="true">
+                          <span className={`grid h-5 w-5 shrink-0 place-items-center border rounded-md ${on ? 'border-graphite bg-graphite text-lemon' : 'border-graphite/40 bg-paper'}`} aria-hidden="true">
                             {on && <Check className="h-3.5 w-3.5" strokeWidth={3} />}
                           </span>
                         </label>
@@ -436,7 +436,7 @@ export default function Quote() {
             {step === 2 && (
               <>
                 {!needsDetails && (
-                  <p className="border-l-2 border-nova pl-5 text-bone/80">
+                  <p className="border-l-2 border-graphite pl-5 text-graphite/80">
                     Nothing extra needed for the services you chose. Continue to pick a time, or add anything useful in the notes at the end.
                   </p>
                 )}
@@ -479,14 +479,14 @@ export default function Quote() {
                 <Choice name="contactBy" legend="Best way to reach you" options={CONTACT_BY} value={d.contactBy} onChange={set('contactBy')} cols="sm:grid-cols-3" />
                 <div>
                   <label htmlFor="notes" className="field-label">
-                    Anything else? <span className="ml-2 normal-case tracking-normal text-lichen/80">optional</span>
+                    Anything else? <span className="ml-2 normal-case tracking-normal text-stone/80">optional</span>
                   </label>
                   <textarea id="notes" rows={4} className="field resize-y" placeholder="Gate codes, problem areas, what you would love the yard to be…" value={d.notes} onChange={setInput('notes')} maxLength={2000} />
                 </div>
                 <div>
                   <label className="flex cursor-pointer items-start gap-3">
-                    <input type="checkbox" checked={d.consent} onChange={setInput('consent')} className="mt-1 h-5 w-5 shrink-0 accent-[#D9F04E]" aria-invalid={errors.consent ? 'true' : undefined} aria-describedby={errors.consent ? 'consent-err' : undefined} />
-                    <span className="text-sm text-bone/80">
+                    <input type="checkbox" checked={d.consent} onChange={setInput('consent')} className="mt-1 h-5 w-5 shrink-0 accent-[#2C2D2A]" aria-invalid={errors.consent ? 'true' : undefined} aria-describedby={errors.consent ? 'consent-err' : undefined} />
+                    <span className="text-sm text-graphite/80">
                       Supernova may contact me about this estimate. My details are used only for that, as set out in the <Link to="/privacy" className="link-u">privacy policy</Link>.
                     </span>
                   </label>
@@ -497,18 +497,18 @@ export default function Quote() {
           </div>
 
           {status === 'error' && (
-            <div role="alert" className="mt-8 flex gap-3 border border-ember/60 bg-ember/10 p-4 text-sm">
-              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-ember" aria-hidden="true" />
+            <div role="alert" className="mt-8 flex gap-3 rounded-2xl border border-rust/40 bg-rust/5 p-4 text-sm">
+              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-rust" aria-hidden="true" />
               <p>
                 {serverError} <a href={site.phoneHref} className="link-u whitespace-nowrap">{site.phoneDisplay}</a>
               </p>
             </div>
           )}
           {Object.values(errors).some(Boolean) && (
-            <p role="alert" className="mt-8 text-sm text-ember">Please fix the highlighted fields to continue.</p>
+            <p role="alert" className="mt-8 text-sm text-rust">Please fix the highlighted fields to continue.</p>
           )}
 
-          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-8">
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8">
             {step > 0 ? (
               <button type="button" onClick={back} className="btn-ghost" disabled={status === 'sending'}>
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back
@@ -517,17 +517,17 @@ export default function Quote() {
               <span />
             )}
             {step < STEPS.length - 1 ? (
-              <button type="submit" className="btn-nova">
+              <button type="submit" className="btn-lemon">
                 Continue to {STEPS[step + 1].title.toLowerCase()} <ArrowRight className="arrow h-4 w-4" aria-hidden="true" />
               </button>
             ) : (
-              <button type="submit" className="btn-nova disabled:cursor-wait disabled:opacity-80" disabled={status === 'sending'} aria-busy={status === 'sending'}>
+              <button type="submit" className="btn-lemon disabled:cursor-wait disabled:opacity-80" disabled={status === 'sending'} aria-busy={status === 'sending'}>
                 {status === 'sending' ? <Loading>Sending request…</Loading> : <>Send estimate request <ArrowRight className="arrow h-4 w-4" aria-hidden="true" /></>}
               </button>
             )}
           </div>
           {slow && (
-            <p className="mt-4 text-sm text-lichen" role="status">
+            <p className="mt-4 text-sm text-stone" role="status">
               Still working. Our server can take up to a minute to wake up; please keep this page open.
             </p>
           )}
@@ -536,10 +536,10 @@ export default function Quote() {
         <aside className="lg:col-span-4 lg:col-start-9" aria-label="Request summary">
           <div className="space-y-4 lg:sticky lg:top-28">
             <Summary d={d} step={step} />
-            <a href={site.phoneHref} className="flex items-center gap-4 border border-rule p-5 hover:border-nova">
-              <Phone className="h-5 w-5 text-nova" aria-hidden="true" />
+            <a href={site.phoneHref} className="flex items-center gap-4 rounded-card border border-line p-5 hover:border-graphite">
+              <Phone className="h-5 w-5 text-graphite" aria-hidden="true" />
               <span className="text-sm">
-                <span className="block text-lichen">Prefer to talk it through?</span>
+                <span className="block text-stone">Prefer to talk it through?</span>
                 <span className="font-semibold">{site.phoneDisplay}</span>
               </span>
             </a>

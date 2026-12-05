@@ -67,20 +67,20 @@ export const site = {
     href: '/quote',
   },
 
-  /** Brand palette. Tailwind utilities are generated from these names. */
+  /** Brand palette: white, ash, graphite and lemon. Tailwind utilities use these names. */
   colors: {
-    night: '#11130F', // canvas: field at night
-    loam: '#1D201A', // raised surfaces on dark
-    bone: '#EDE8DC', // light canvas and text on dark
-    lichen: '#A2A893', // secondary text, rules
-    nova: '#D9F04E', // the one bold accent
+    paper: '#FFFFFF', // white canvas
+    ash: '#ECEBE6', // warm ash surface
+    graphite: '#2C2D2A', // charcoal ash: text and dark panels
+    stone: '#6B6A64', // muted ash text (AA on white and ash)
+    lemon: '#F5E04A', // the bold accent
   },
 
   fonts: {
-    display: 'Gloock',
-    body: 'Hanken Grotesk',
+    display: 'Fraunces',
+    body: 'Plus Jakarta Sans',
     googleHref:
-      'https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap',
+      'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap',
   },
 
   /** Primary navigation (overlay menu, numbered). */

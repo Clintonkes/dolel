@@ -10,37 +10,35 @@ export default {
       colors: {
         ...site.colors,
         // Tints derived from the five brand colours.
-        'night-2': '#181B15',
-        'loam-2': '#272B23',
-        'bone-2': '#DDD6C6',
-        'bone-3': '#C9C1AE',
-        rule: '#34392E',
-        'rule-light': '#BDB5A1',
-        'nova-deep': '#4A5410', // nova text colour on bone (AA)
-        ember: '#E8835A', // error text on dark
-        'ember-deep': '#9A3412', // error text on bone
+        'ash-2': '#F6F5F2', // lightest ash surface
+        'ash-3': '#DCDAD3', // deeper ash
+        line: '#E2E0D9', // hairlines on white
+        'lemon-soft': '#FBF4BF', // lemon wash
+        'lemon-ink': '#6E6000', // lemon-family text on white (AA)
+        rust: '#A33A1B', // errors (AA on white)
       },
       fontFamily: {
         display: [`"${site.fonts.display}"`, 'ui-serif', 'Georgia', 'serif'],
         sans: [`"${site.fonts.body}"`, 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
-      maxWidth: { frame: '90rem', prose: '42rem' },
-      letterSpacing: { label: '0.22em' },
+      maxWidth: { frame: '86rem', prose: '42rem' },
+      borderRadius: { card: '1.75rem' },
+      letterSpacing: { label: '0.16em' },
       fontSize: {
-        mega: ['clamp(3.2rem, 9vw, 9.5rem)', { lineHeight: '0.92', letterSpacing: '-0.025em' }],
-        huge: ['clamp(2.5rem, 6vw, 5.5rem)', { lineHeight: '0.98', letterSpacing: '-0.02em' }],
+        mega: ['clamp(3rem, 7.6vw, 7.5rem)', { lineHeight: '0.98', letterSpacing: '-0.03em' }],
+        huge: ['clamp(2.4rem, 5vw, 4.6rem)', { lineHeight: '1.02', letterSpacing: '-0.025em' }],
       },
       keyframes: {
         enter: { from: { opacity: '0', transform: 'translateY(10px)' }, to: { opacity: '1', transform: 'none' } },
         fade: { from: { opacity: '0' }, to: { opacity: '1' } },
-        mow: { from: { backgroundPosition: '0 0' }, to: { backgroundPosition: '56px 0' } },
-        wipe: { from: { transform: 'scaleX(1)' }, to: { transform: 'scaleX(0)' } },
+        spin: { to: { transform: 'rotate(360deg)' } },
+        wipe: { from: { transform: 'scaleX(0)', opacity: '1' }, '70%': { transform: 'scaleX(1)', opacity: '1' }, to: { transform: 'scaleX(1)', opacity: '0' } },
       },
       animation: {
         enter: 'enter 0.55s cubic-bezier(0.2,0.8,0.2,1) both',
         fade: 'fade 0.25s ease-out both',
-        mow: 'mow 1.2s linear infinite',
-        wipe: 'wipe 0.7s cubic-bezier(0.7,0,0.2,1) both',
+        'spin-slow': 'spin 60s linear infinite',
+        wipe: 'wipe 0.8s cubic-bezier(0.6,0,0.2,1) both',
       },
     },
   },

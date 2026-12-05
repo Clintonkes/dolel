@@ -8,11 +8,11 @@ export default function LegalPage({ title, seoTitle, description, updated, secti
   return (
     <>
       <Seo title={seoTitle} description={description} />
-      <header className="border-b border-rule">
+      <header className="border-b border-line">
         <div className="frame pb-12 pt-14 sm:pt-20">
-          <p className="label text-nova">Legal</p>
+          <p className="label text-stone">Legal</p>
           <h1 className="mt-6 text-[clamp(2.6rem,6vw,5rem)]">{title}</h1>
-          <p className="mt-5 flex flex-wrap items-center gap-3 text-sm text-lichen">
+          <p className="mt-5 flex flex-wrap items-center gap-3 text-sm text-stone">
             Last updated <time dateTime={updated}>{formatDate(updated)}</time>
             <Ph>Have a qualified professional review before launch</Ph>
           </p>
@@ -21,12 +21,12 @@ export default function LegalPage({ title, seoTitle, description, updated, secti
       <div className="frame grid gap-12 py-14 lg:grid-cols-12 lg:py-20">
         <nav aria-label="On this page" className="lg:col-span-3">
           <div className="lg:sticky lg:top-28">
-            <p className="label-plain text-lichen">On this page</p>
+            <p className="label-plain text-stone">On this page</p>
             <ol className="mt-4 space-y-2 text-sm">
               {sections.map((s, i) => (
                 <li key={s.id}>
-                  <a href={`#${s.id}`} className="flex gap-3 hover:text-nova">
-                    <span className="text-lichen">{String(i + 1).padStart(2, '0')}</span>
+                  <a href={`#${s.id}`} className="flex gap-3 hover:text-stone">
+                    <span className="text-stone">{String(i + 1).padStart(2, '0')}</span>
                     {s.title}
                   </a>
                 </li>

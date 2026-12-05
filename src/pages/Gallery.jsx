@@ -23,7 +23,7 @@ export default function Gallery() {
         title="The finish, up close."
         intro="Stripe lines, spade edges, paver joints and hedge faces. Filter by type of work and open any photo for a closer look."
       >
-        <p className="max-w-xs text-sm text-lichen lg:text-right">Representative photography for now. Supernova project photos will replace these as the portfolio is shot.</p>
+        <p className="max-w-xs text-sm text-stone lg:text-right">Representative photography for now. Supernova project photos will replace these as the portfolio is shot.</p>
       </PageHead>
 
       <section aria-label="Photo gallery" className="py-12 sm:py-16">
@@ -35,12 +35,12 @@ export default function Gallery() {
                 type="button"
                 aria-pressed={filter === c}
                 onClick={() => setFilter(c)}
-                className={`flex shrink-0 items-center gap-2 border px-4 py-2.5 text-[0.78rem] font-semibold uppercase tracking-[0.14em] transition-colors ${
-                  filter === c ? 'border-nova bg-nova text-night' : 'border-bone/25 hover:border-nova hover:text-nova'
+                className={`flex shrink-0 items-center gap-2 rounded-full border px-4 py-2.5 text-[0.9rem] font-medium transition-colors ${
+                  filter === c ? 'border-lemon bg-lemon text-graphite' : 'border-line bg-ash-2 hover:border-graphite'
                 }`}
               >
                 {c}
-                <span className={`text-[0.7rem] ${filter === c ? 'text-night/70' : 'text-lichen'}`}>{count(c)}</span>
+                <span className={`text-[0.7rem] ${filter === c ? 'text-graphite/70' : 'text-stone'}`}>{count(c)}</span>
               </button>
             ))}
           </div>
@@ -54,15 +54,15 @@ export default function Gallery() {
                 <button
                   type="button"
                   onClick={() => setOpen(i)}
-                  className="group relative block w-full overflow-hidden text-left"
+                  className="group relative block w-full overflow-hidden rounded-card text-left"
                   aria-label={`Open photo: ${g.title}`}
                 >
                   <Img src={g.src} alt={g.alt} sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 100vw" className={`w-full transition-transform duration-700 group-hover:scale-[1.04] ${g.h > g.w ? 'aspect-[3/4]' : 'aspect-[3/2]'}`} />
-                  <span className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-night/90 via-night/20 to-transparent p-5 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100">
-                    <span className="label-plain text-nova">{g.category}</span>
+                  <span className="absolute inset-x-3 bottom-3 flex flex-col justify-end rounded-2xl bg-paper/95 p-4 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100">
+                    <span className="label-plain text-stone">{g.category}</span>
                     <span className="mt-1 font-display text-xl">{g.title}</span>
                   </span>
-                  <span className="absolute right-3 top-3 grid h-10 w-10 place-items-center bg-night/80 text-bone opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true">
+                  <span className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full bg-paper/90 text-graphite opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true">
                     <Expand className="h-4 w-4" />
                   </span>
                 </button>

@@ -9,10 +9,10 @@ RESEND_API_KEY = os.getenv("RESEND_API_KEY")
 EMAIL_FROM = os.getenv("EMAIL_FROM", "Supernova LLC <onboarding@resend.dev>")
 EMAIL_ENABLED = bool(RESEND_API_KEY)
 
-BUSINESS_NAME = "SUPERNOVA"
+BUSINESS_NAME = "SUPERNOVA LLC"
 BUSINESS_LOCATION = "GAINESVILLE, VA"
-PINE = "#11130F"
-GOLD = "#4A5410"
+PINE = "#2C2D2A"
+GOLD = "#F5E04A"
 
 
 def send_email(to_email: str, subject: str, html_body: str, reply_to: str = None) -> bool:
@@ -66,16 +66,16 @@ def _layout(heading: str, body: str, header_tagline: str = "GROUNDS & LANDSCAPE"
     <html>
     <head>
         <style>
-            body {{ font-family: Inter, "Helvetica Neue", Arial, sans-serif; background: #efe8da; margin: 0; padding: 40px; }}
-            .container {{ max-width: 600px; margin: 0 auto; background: white; border: 1px solid #ddd5c4; border-radius: 2px; overflow: hidden; }}
+            body {{ font-family: Inter, "Helvetica Neue", Arial, sans-serif; background: #ECEBE6; margin: 0; padding: 40px; }}
+            .container {{ max-width: 600px; margin: 0 auto; background: white; border: 1px solid #E2E0D9; border-radius: 20px; overflow: hidden; }}
             .header {{ background: {PINE}; padding: 40px; text-align: center; }}
             .header h1 {{ color: #ffffff; font-family: Georgia, 'Times New Roman', serif; font-size: 28px; font-weight: 600; letter-spacing: 2px; margin: 0; }}
-            .header p {{ color: #D9F04E; font-size: 11px; letter-spacing: 3px; margin-top: 8px; }}
+            .header p {{ color: #F5E04A; font-size: 11px; letter-spacing: 3px; margin-top: 8px; }}
             .body {{ padding: 40px; }}
             .body h2 {{ color: {PINE}; font-size: 22px; font-weight: 600; margin-bottom: 20px; }}
             .body p {{ color: #2a2620; line-height: 1.7; font-size: 15px; }}
             .status-badge {{ display: inline-block; padding: 8px 20px; color: white; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; border-radius: 6px; margin: 8px 0 16px; }}
-            .details {{ background: #f6f1e7; padding: 24px; margin: 24px 0; border-left: 3px solid {GOLD}; }}
+            .details {{ background: #F6F5F2; border-radius: 12px; padding: 24px; margin: 24px 0; border-left: 3px solid {GOLD}; }}
             .details p {{ margin: 8px 0; font-size: 14px; color: {PINE}; white-space: pre-line; }}
             .ref {{ font-family: 'Courier New', monospace; font-size: 12px; color: #6b6a5c; text-align: center; margin-top: 10px; letter-spacing: 2px; }}
             .footer {{ padding: 30px 40px; border-top: 1px solid #e8ebe0; text-align: center; }}

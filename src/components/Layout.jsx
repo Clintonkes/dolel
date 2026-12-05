@@ -13,7 +13,7 @@ export default function Layout() {
       <Header />
       {/* Keyed on the path so each route plays the page transition. */}
       <main id="main" tabIndex={-1} key={pathname} className="relative flex-1 outline-none">
-        <div aria-hidden="true" className="mow-nova pointer-events-none fixed inset-x-0 top-0 z-[55] h-1 origin-left animate-wipe" />
+        <div aria-hidden="true" className="band-lemon pointer-events-none fixed inset-x-0 top-0 z-[55] h-1 origin-left animate-wipe" />
         <div className="animate-enter">
           <Outlet />
         </div>

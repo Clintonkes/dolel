@@ -11,12 +11,12 @@ Repository: https://github.com/Clintonkes/supernova
 
 | | |
 | --- | --- |
-| Identity | Estate groundskeeping for the Virginia Piedmont: premium, precise, calm |
-| Palette | Night `#11130F` · Loam `#1D201A` · Bone `#EDE8DC` · Lichen `#A2A893` · **Nova `#D9F04E`** (the one bold accent) |
-| Type | Gloock (display serif) + Hanken Grotesk (body) |
-| Layout | Dark premium · overlay menu · diagonal hero · sharp shapes (square buttons, notched cards) |
-| Motif | Mowing stripes: diagonal bands on the hero, dividers, progress bar, loader, footer and 404 |
-| Logo | Cut-stone diamond holding mowing stripes, with a four-point nova: `src/components/Logo.jsx`, `public/favicon.svg` |
+| Identity | Estate groundskeeping for the Virginia Piedmont: bright, calm, premium |
+| Palette | White `#FFFFFF` · Ash `#ECEBE6` · Graphite `#2C2D2A` · Stone `#6B6A64` · **Lemon `#F5E04A`** (the bold accent) |
+| Type | Fraunces (display serif) + Plus Jakarta Sans (body) |
+| Layout | Minimal luxury on white and ash · split nav with centred logo · framed full-bleed hero · soft shapes (pill buttons, rounded panels) |
+| Motif | The nova: a lemon star and halo on labels, dividers, bullets, page openings, the loader and the logo |
+| Logo | Lemon disc with a graphite eight-ray nova, wordmark “Supernova LLC”: `src/components/Logo.jsx`, `public/favicon.svg` |
 
 ## Where things live
 

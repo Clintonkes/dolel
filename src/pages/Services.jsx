@@ -36,50 +36,49 @@ export default function Services() {
         }}
       />
       <PageHead
-        index="07"
         label="Services"
         title="Seven disciplines. One crew that knows your property."
         intro="Most clients start with one service and add others as they get to know us. Everything below is done by Supernova, scoped in writing and scheduled around the Virginia seasons."
       >
-        <Link to="/quote" className="btn-nova">
+        <Link to="/quote" className="btn-lemon">
           Request an estimate <Arrow />
         </Link>
       </PageHead>
 
       <section aria-label="All services" className="py-16 sm:py-24">
         <div className="frame">
-        <div className="grid gap-px border border-rule bg-rule md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2">
           {services.map((s, i) => (
-            <Reveal as="article" key={s.slug} delay={(i % 2) * 100} className={`group relative flex flex-col bg-night ${i === 0 ? 'md:col-span-2 md:grid md:grid-cols-2' : ''}`}>
+            <Reveal as="article" key={s.slug} delay={(i % 2) * 100} className={`group relative flex flex-col overflow-hidden rounded-[2rem] bg-ash-2 ${i === 0 ? 'md:col-span-2 md:grid md:grid-cols-2' : ''}`}>
               <div className={`relative overflow-hidden ${i === 0 ? 'aspect-[16/10] md:aspect-auto md:h-full' : 'aspect-[16/10]'}`}>
                 <Img src={s.image} alt={s.alt} sizes={i === 0 ? '(min-width:768px) 50vw, 100vw' : '(min-width:768px) 45vw, 100vw'} className="h-full w-full transition-transform duration-700 group-hover:scale-[1.03]" />
-                <span className="absolute left-0 top-0 bg-nova px-3 py-2 text-xs font-semibold tracking-[0.18em] text-night">{s.no}</span>
+                <span className="absolute left-4 top-4 rounded-full bg-lemon px-3 py-1.5 text-xs font-semibold tracking-[0.18em] text-graphite">{s.no}</span>
               </div>
               <div className="flex flex-1 flex-col p-6 sm:p-10">
                 <div className="flex items-start justify-between gap-6">
                   <h2 className="text-[2rem] sm:text-[2.4rem]">
-                    <Link to={`/services/${s.slug}`} className="after:absolute after:inset-0 hover:text-nova">
+                    <Link to={`/services/${s.slug}`} className="after:absolute after:inset-0 hover:text-stone">
                       {s.name}
                     </Link>
                   </h2>
-                  <Icon name={s.icon} className="h-8 w-8 shrink-0 text-nova" />
+                  <Icon name={s.icon} className="h-8 w-8 shrink-0 text-graphite" />
                 </div>
-                <p className="mt-4 text-bone/75">{s.summary}</p>
+                <p className="mt-4 text-graphite/75">{s.summary}</p>
                 <ul className="mt-6 space-y-2 text-sm">
                   {s.includes.slice(0, 3).map((inc) => (
                     <li key={inc} className="flex gap-3">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-nova" aria-hidden="true" />
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-graphite" aria-hidden="true" />
                       {inc}
                     </li>
                   ))}
                 </ul>
-                <span className="mt-auto inline-flex items-center gap-2 pt-8 text-[0.8rem] font-semibold uppercase tracking-[0.16em] text-nova">
+                <span className="mt-auto inline-flex items-center gap-2 pt-8 text-[0.8rem] font-semibold uppercase tracking-[0.16em] text-graphite">
                   Service details <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
                 </span>
               </div>
             </Reveal>
           ))}
-          <div className="on-light flex flex-col justify-between gap-8 bg-nova p-6 text-night sm:p-10 md:col-span-2 md:flex-row md:items-end">
+          <div className="flex flex-col justify-between gap-8 rounded-[2rem] bg-lemon p-6 text-graphite sm:p-10 md:col-span-2 md:flex-row md:items-end">
             <div>
               <p className="label-plain">Not sure where to start?</p>
               <p className="mt-4 font-display text-[2rem] leading-tight">Tell us what is bothering you about the property. We will tell you which services fix it.</p>
@@ -90,18 +89,18 @@ export default function Services() {
         </div>
       </section>
 
-      <section aria-labelledby="needs-title" className="on-light bg-bone py-20 text-night sm:py-28">
+      <section aria-labelledby="needs-title" className="on-light bg-ash py-20 text-graphite sm:py-28">
         <div className="frame grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <p className="label text-nova-deep">Quick finder</p>
+            <p className="label text-stone">Quick finder</p>
             <h2 id="needs-title" className="mt-5 text-[clamp(2.2rem,4vw,3.4rem)]">If this sounds like your yard…</h2>
           </div>
-          <ul className="border-t border-rule-light lg:col-span-8">
+          <ul className="border-t border-line lg:col-span-8">
             {NEEDS.map((n) => (
-              <li key={n.slug} className="border-b border-rule-light">
+              <li key={n.slug} className="border-b border-line">
                 <Link to={`/services/${n.slug}`} className="group grid gap-2 py-5 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-8">
                   <span className="text-lg">“{n.need}”</span>
-                  <span className="inline-flex items-center gap-2 text-[0.8rem] font-semibold uppercase tracking-[0.16em] text-nova-deep group-hover:text-night">
+                  <span className="inline-flex items-center gap-2 text-[0.8rem] font-semibold uppercase tracking-[0.16em] text-graphite group-hover:text-graphite">
                     {bySlug[n.slug].short} <Arrow />
                   </span>
                 </Link>

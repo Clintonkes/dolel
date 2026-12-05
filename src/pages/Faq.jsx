@@ -27,21 +27,21 @@ export default function Faq() {
       <div className="frame grid gap-12 py-16 sm:py-24 lg:grid-cols-12">
         <nav aria-label="FAQ topics" className="lg:col-span-3">
           <div className="lg:sticky lg:top-28">
-            <p className="label-plain text-lichen">Topics</p>
-            <ol className="mt-4 border-t border-rule">
+            <p className="label-plain text-stone">Topics</p>
+            <ol className="mt-4 border-t border-line">
               {faqGroups.map((g, i) => (
-                <li key={g.id} className="border-b border-rule">
-                  <a href={`#${g.id}`} className="group flex items-baseline gap-4 py-3 hover:text-nova">
-                    <span className="text-xs font-semibold text-lichen">{String(i + 1).padStart(2, '0')}</span>
+                <li key={g.id} className="border-b border-line">
+                  <a href={`#${g.id}`} className="group flex items-baseline gap-4 py-3 hover:text-stone">
+                    <span className="text-xs font-semibold text-stone">{String(i + 1).padStart(2, '0')}</span>
                     {g.title}
-                    <span className="ml-auto text-xs text-lichen">{g.items.length}</span>
+                    <span className="ml-auto text-xs text-stone">{g.items.length}</span>
                   </a>
                 </li>
               ))}
             </ol>
-            <div className="mt-10 hidden border border-rule bg-loam p-5 lg:block">
+            <div className="mt-10 hidden rounded-card border border-line bg-ash-2 p-5 lg:block">
               <p className="font-display text-xl">Still wondering?</p>
-              <a href={site.phoneHref} className="mt-3 flex items-center gap-2 text-nova hover:underline">
+              <a href={site.phoneHref} className="mt-3 flex items-center gap-2 text-graphite hover:underline">
                 <Phone className="h-4 w-4" aria-hidden="true" /> {site.phoneDisplay}
               </a>
               <Link to="/contact" className="link-u mt-2 inline-block text-sm">Or send a question</Link>
@@ -53,10 +53,10 @@ export default function Faq() {
           {faqGroups.map((g, i) => (
             <section key={g.id} id={g.id} aria-labelledby={`${g.id}-h`} className="scroll-mt-28">
               <div className="flex items-baseline gap-4">
-                <span className="font-display text-5xl text-nova">{String(i + 1).padStart(2, '0')}</span>
+                <span className="font-display text-5xl text-graphite">{String(i + 1).padStart(2, '0')}</span>
                 <h2 id={`${g.id}-h`} className="text-[clamp(1.8rem,3vw,2.6rem)]">{g.title}</h2>
               </div>
-              <div className="mt-6 border-t border-rule">
+              <div className="mt-6">
                 {g.items.map((f) => (
                   <AccordionItem key={f.q} q={f.q}>
                     <p>{f.a}</p>
@@ -65,9 +65,9 @@ export default function Faq() {
               </div>
             </section>
           ))}
-          <div className="flex flex-col items-start gap-4 border-t border-rule pt-10 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col items-start gap-4 border-t border-line pt-10 sm:flex-row sm:items-center sm:justify-between">
             <p className="font-display text-2xl">Ready for a price?</p>
-            <Link to="/quote" className="btn-nova">
+            <Link to="/quote" className="btn-lemon">
               Request an estimate <Arrow />
             </Link>
           </div>

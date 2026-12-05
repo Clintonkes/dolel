@@ -14,7 +14,7 @@ export default function Img({ src, alt, sizes = '100vw', className = '', priorit
         aria-label={alt || undefined}
         aria-hidden={alt ? undefined : true}
         style={style}
-        className={`mow bg-loam ${className}`}
+        className={`halo-soft bg-ash ${className}`}
       />
     );
   }
@@ -31,7 +31,7 @@ export default function Img({ src, alt, sizes = '100vw', className = '', priorit
       fetchpriority={priority ? 'high' : undefined}
       onError={() => setFailed(true)}
       style={style}
-      className={`bg-loam object-cover ${className}`}
+      className={`bg-ash-2 object-cover ${className}`}
     />
   );
 }

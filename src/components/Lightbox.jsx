@@ -49,29 +49,29 @@ export default function Lightbox({ items, index, onClose, onIndex }) {
       role="dialog"
       aria-modal="true"
       aria-label={`Photo ${index + 1} of ${items.length}: ${item.title}`}
-      className="fixed inset-0 z-[90] grid animate-fade grid-rows-[auto_1fr_auto] bg-night/97 text-bone"
+      className="fixed inset-0 z-[90] grid animate-fade grid-rows-[auto_1fr_auto] bg-paper/97 text-graphite"
     >
       <div className="frame flex items-center justify-between gap-4 py-4">
         <p className="font-display text-2xl" aria-live="polite">
           {String(index + 1).padStart(2, '0')}
-          <span className="text-lichen"> / {String(items.length).padStart(2, '0')}</span>
+          <span className="text-stone"> / {String(items.length).padStart(2, '0')}</span>
         </p>
-        <button ref={closeRef} type="button" onClick={onClose} aria-label="Close photo viewer" className="grid h-12 w-12 place-items-center bg-nova text-night hover:bg-bone">
+        <button ref={closeRef} type="button" onClick={onClose} aria-label="Close photo viewer" className="grid h-12 w-12 place-items-center bg-lemon text-graphite hover:bg-ash">
           <X className="h-5 w-5" aria-hidden="true" />
         </button>
       </div>
       <div className="relative flex min-h-0 items-center justify-center px-4 sm:px-24" onClick={(e) => e.target === e.currentTarget && onClose()}>
         <img key={item.src} src={sized(item.src, 1600)} alt={item.alt} className="max-h-full max-w-full animate-fade object-contain" />
-        <button type="button" onClick={() => go(-1)} aria-label="Previous photo" className="absolute left-2 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center border border-bone/30 bg-night/80 hover:border-nova hover:text-nova sm:left-6">
+        <button type="button" onClick={() => go(-1)} aria-label="Previous photo" className="absolute left-2 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-graphite/30 bg-paper/80 hover:border-graphite hover:text-stone sm:left-6">
           <ChevronLeft className="h-6 w-6" aria-hidden="true" />
         </button>
-        <button type="button" onClick={() => go(1)} aria-label="Next photo" className="absolute right-2 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center border border-bone/30 bg-night/80 hover:border-nova hover:text-nova sm:right-6">
+        <button type="button" onClick={() => go(1)} aria-label="Next photo" className="absolute right-2 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-graphite/30 bg-paper/80 hover:border-graphite hover:text-stone sm:right-6">
           <ChevronRight className="h-6 w-6" aria-hidden="true" />
         </button>
       </div>
       <div className="frame flex flex-col gap-1 py-5 sm:flex-row sm:items-baseline sm:justify-between">
         <p className="font-display text-2xl">{item.title}</p>
-        <p className="text-sm text-lichen">
+        <p className="text-sm text-stone">
           {item.category} · {item.place}
         </p>
       </div>

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, Phone } from 'lucide-react';
 import Seo from '@/components/Seo';
 import Img from '@/components/Img';
-import { AccordionItem, Arrow, ArrowLink, Ph, Reveal, StripeRule, WipeFrame } from '@/components/ui';
+import { AccordionItem, Arrow, ArrowLink, Nova, Ph, Reveal, StripeRule, WipeFrame } from '@/components/ui';
 import { site } from '@/config/site';
 import { services, MONTHS } from '@/data/services';
 import { faqGroups, gallery, photos, process } from '@/data/content';
@@ -18,55 +18,45 @@ const YEAR = [
 
 function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="relative overflow-hidden">
-      <div className="mow pointer-events-none absolute inset-0" aria-hidden="true" />
-      <div className="relative grid lg:min-h-[calc(100svh-112px)] lg:grid-cols-12">
-        <div className="frame relative z-10 flex flex-col justify-center pb-12 pt-12 sm:pt-16 lg:col-span-7 lg:mr-0 lg:max-w-none lg:pb-20 lg:pl-12 lg:pr-0 xl:pl-[max(3rem,calc((100vw_-_90rem)/2_+_3rem))]">
-          <p className="label animate-enter text-nova">Lawn care &amp; landscaping · Gainesville, Virginia</p>
-          <h1 id="hero-title" className="mt-7 animate-enter text-mega [animation-delay:80ms]">
-            Grounds kept
-            <br />
-            to an <em className="text-nova">estate</em>
-            <br />
-            standard.
-          </h1>
-          <p className="mt-8 max-w-xl animate-enter text-lg text-bone/80 [animation-delay:160ms] sm:text-xl">
-            Weekly lawn care, planting, stonework and seasonal cleanups for homes and properties across western Prince William County. One crew, one standard, every visit.
-          </p>
-          <div className="mt-10 flex animate-enter flex-wrap gap-3 [animation-delay:240ms]">
-            <Link to="/quote" className="btn-nova">
-              Request an estimate <Arrow />
-            </Link>
-            <Link to="/services" className="btn-ghost">Explore services</Link>
-          </div>
-          <dl className="mt-12 grid max-w-xl animate-enter grid-cols-2 gap-6 border-t border-rule pt-6 text-sm [animation-delay:320ms]">
-            <div>
-              <dt className="label-plain text-lichen">Call the office</dt>
-              <dd className="mt-1">
-                <a href={site.phoneHref} className="font-display text-2xl hover:text-nova">{site.phoneDisplay}</a>
-              </dd>
+    <section aria-labelledby="hero-title" className="frame pt-3 sm:pt-4">
+      <div className="on-dark relative flex min-h-[620px] overflow-hidden rounded-[2rem] bg-graphite text-paper sm:rounded-[2.5rem] lg:min-h-[calc(100svh-150px)]">
+        <Img src={photos.hero.src} alt={photos.hero.alt} priority sizes="(min-width:1400px) 86rem, 100vw" className="absolute inset-0 h-full w-full animate-fade" />
+        <div className="absolute inset-0 bg-gradient-to-t from-graphite/90 via-graphite/55 to-graphite/10 lg:bg-gradient-to-r lg:from-graphite/90 lg:via-graphite/50 lg:to-transparent" aria-hidden="true" />
+        <div className="relative grid w-full gap-10 p-6 pb-8 pt-24 sm:p-12 lg:grid-cols-12 lg:items-end lg:p-16">
+          <div className="lg:col-span-7">
+            <p className="label animate-enter text-paper/80">Lawn care &amp; landscaping · Gainesville, Virginia</p>
+            <h1 id="hero-title" className="mt-6 animate-enter text-mega [animation-delay:80ms]">
+              Grounds kept to an <em className="text-lemon">estate</em> standard.
+            </h1>
+            <p className="mt-6 max-w-xl animate-enter text-lg text-paper/85 [animation-delay:160ms] sm:text-xl">
+              Weekly lawn care, planting, stonework and seasonal cleanups across western Prince William County. One crew, one standard, every visit.
+            </p>
+            <div className="mt-9 flex animate-enter flex-wrap gap-3 [animation-delay:240ms]">
+              <Link to="/quote" className="btn-lemon">
+                Get a free estimate <Arrow />
+              </Link>
+              <Link to="/services" className="btn-ghost">Explore services</Link>
             </div>
-            <div>
-              <dt className="label-plain text-lichen">Hours</dt>
-              <dd className="mt-1 text-bone/85">
-                Mon–Fri 8–6
-                <br />
-                Sat 9–2 · Sun closed
-              </dd>
-            </div>
-          </dl>
-        </div>
-
-        <div className="relative h-[60vw] max-h-[560px] min-h-[300px] lg:col-span-5 lg:h-auto lg:max-h-none">
-          <div className="absolute inset-0 animate-fade lg:clip-diag">
-            <Img src={photos.hero.src} alt={photos.hero.alt} priority sizes="(min-width:1024px) 45vw, 100vw" className="h-full w-full" />
-            <div className="absolute inset-0 bg-gradient-to-t from-night/70 via-transparent to-transparent" aria-hidden="true" />
           </div>
-          {/* A diagonal band of mowing stripes cuts across the photo edge. */}
-          <div aria-hidden="true" className="mow-nova absolute -left-6 bottom-24 hidden h-5 w-48 -rotate-[25deg] opacity-90 lg:block" />
-          <div className="absolute bottom-4 right-4 max-w-[17rem] border border-bone/20 bg-night/85 p-5 backdrop-blur sm:bottom-8 sm:right-8">
-            <p className="label-plain text-nova">How we work</p>
-            <p className="mt-2 font-display text-xl leading-snug">Same crew. Same day. Written scope.</p>
+          <div className="animate-enter [animation-delay:320ms] lg:col-span-4 lg:col-start-9">
+            <div className="rounded-card bg-paper p-6 text-graphite shadow-2xl">
+              <div className="flex items-center gap-3">
+                <Nova className="h-6 w-6" />
+                <p className="font-display text-xl leading-snug">Same crew. Same day. Written scope.</p>
+              </div>
+              <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-line pt-5 text-sm">
+                <div>
+                  <dt className="text-stone">Call the office</dt>
+                  <dd className="mt-1">
+                    <a href={site.phoneHref} className="font-semibold hover:underline">{site.phoneDisplay}</a>
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-stone">Hours</dt>
+                  <dd className="mt-1 font-semibold">Mon–Fri 8–6 · Sat 9–2</dd>
+                </div>
+              </dl>
+            </div>
           </div>
         </div>
       </div>
@@ -76,14 +66,19 @@ function Hero() {
 
 function TrustBar() {
   return (
-    <section aria-label="Why clients trust Supernova" className="border-y border-rule bg-night-2">
-      <ul className="frame grid grid-cols-2 lg:grid-cols-4">
-        {site.trust.map((t, i) => (
-          <li key={t.key} className={`flex flex-col gap-1 py-6 pr-4 ${i % 2 ? 'border-l border-rule pl-4 sm:pl-6' : ''} ${i > 1 ? 'border-t border-rule lg:border-t-0' : ''} ${i === 2 ? 'lg:border-l lg:pl-6' : ''}`}>
-            <span className="flex flex-wrap items-center gap-2 font-display text-lg sm:text-xl">
-              {t.label} {t.placeholder && <Ph className="text-lichen" />}
+    <section aria-label="Why clients trust Supernova" className="frame pt-4">
+      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {site.trust.map((t) => (
+          <li key={t.key} className="flex items-start gap-4 rounded-card bg-ash p-5">
+            <span className="mt-1 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-lemon" aria-hidden="true">
+              <Nova className="h-4 w-4 !bg-graphite" />
             </span>
-            <span className="text-sm text-lichen">{t.detail}</span>
+            <span>
+              <span className="flex flex-wrap items-center gap-2 font-display text-lg">
+                {t.label} {t.placeholder && <Ph className="text-stone" />}
+              </span>
+              <span className="text-sm text-stone">{t.detail}</span>
+            </span>
           </li>
         ))}
       </ul>
@@ -99,39 +94,41 @@ function ServicesIndex() {
       <div className="frame">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <Reveal>
-            <p className="label text-nova">Seven disciplines</p>
+            <p className="label text-stone">Seven disciplines</p>
             <h2 id="svc-title" className="mt-5 max-w-3xl text-huge">Everything the grounds need, under one name.</h2>
           </Reveal>
-          <ArrowLink to="/services" className="text-nova">All services</ArrowLink>
+          <ArrowLink to="/services">All services</ArrowLink>
         </div>
 
         <div className="mt-14 grid gap-10 lg:grid-cols-12">
-          <ol className="border-t border-rule lg:col-span-7">
+          <ol className="space-y-2 lg:col-span-7">
             {services.map((svc, i) => (
-              <li key={svc.slug} className="border-b border-rule">
+              <li key={svc.slug}>
                 <Link
                   to={`/services/${svc.slug}`}
                   onMouseEnter={() => setActive(i)}
                   onFocus={() => setActive(i)}
-                  className="group grid grid-cols-[3rem_1fr_auto] items-baseline gap-x-4 py-6 sm:grid-cols-[4rem_1fr_auto]"
+                  className={`group grid grid-cols-[3rem_1fr_auto] items-baseline gap-x-4 rounded-card px-4 py-5 transition-colors sm:grid-cols-[4rem_1fr_auto] sm:px-6 ${active === i ? 'bg-ash' : 'hover:bg-ash-2'}`}
                 >
-                  <span className={`text-sm font-semibold tracking-[0.18em] ${active === i ? 'text-nova' : 'text-lichen'}`}>{svc.no}</span>
+                  <span className={`text-sm font-semibold tracking-[0.18em] ${active === i ? 'text-graphite' : 'text-stone'}`}>{svc.no}</span>
                   <span>
-                    <span className={`block font-display text-2xl transition-colors sm:text-[2rem] ${active === i ? 'text-nova' : ''}`}>{svc.name}</span>
-                    <span className="mt-2 block max-w-xl text-[0.95rem] text-bone/70">{svc.summary}</span>
+                    <span className="block font-display text-2xl sm:text-[2rem]">{svc.name}</span>
+                    <span className="mt-2 block max-w-xl text-[0.95rem] text-graphite/70">{svc.summary}</span>
                   </span>
-                  <ArrowUpRight className={`h-6 w-6 transition-transform ${active === i ? 'translate-x-1 -translate-y-1 text-nova' : 'text-lichen'}`} aria-hidden="true" />
+                  <span className={`grid h-10 w-10 place-items-center rounded-full transition-colors ${active === i ? 'bg-lemon' : 'bg-paper ring-1 ring-line'}`} aria-hidden="true">
+                    <ArrowUpRight className="h-5 w-5" />
+                  </span>
                 </Link>
               </li>
             ))}
           </ol>
           <div className="hidden lg:col-span-5 lg:block">
             <div className="sticky top-28">
-              <div className="relative aspect-[4/5] overflow-hidden">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem]">
                 <Img key={s.slug} src={s.image} alt={s.alt} sizes="40vw" className="h-full w-full animate-fade" />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-night via-night/60 to-transparent p-6 pt-20">
-                  <p className="label-plain text-nova">{s.no} / 07</p>
-                  <p className="mt-2 font-display text-2xl">{s.lede}</p>
+                <div className="absolute inset-x-3 bottom-3 rounded-card bg-paper/95 p-5 backdrop-blur">
+                  <p className="label-plain text-stone">{s.no} / 07</p>
+                  <p className="mt-2 font-display text-xl leading-snug">{s.lede}</p>
                 </div>
               </div>
             </div>
@@ -144,27 +141,28 @@ function ServicesIndex() {
 
 function Process() {
   return (
-    <section aria-labelledby="process-title" className="on-light bg-bone py-20 text-night sm:py-28">
+    <section aria-labelledby="process-title" className="py-20 sm:py-28">
       <div className="frame">
+        <div className="rounded-[2rem] bg-ash p-6 sm:rounded-[2.5rem] sm:p-12 lg:p-16">
         <div className="grid gap-8 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
-            <p className="label text-nova-deep">From first call to first cut</p>
+            <p className="label text-stone">From first call to first cut</p>
             <h2 id="process-title" className="mt-5 text-huge">A process you can see coming.</h2>
           </Reveal>
-          <Reveal delay={120} className="self-end text-lg text-night/75 lg:col-span-5 lg:col-start-8">
+          <Reveal delay={120} className="self-end text-lg text-graphite/75 lg:col-span-5 lg:col-start-8">
             No surprise invoices and no guessing what was included. Every property starts the same way, whether it is a townhouse lawn or a four-acre lot in Nokesville.
           </Reveal>
         </div>
-        <ol className="mt-16 grid gap-px bg-rule-light sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {process.map((p, i) => (
-            <Reveal as="li" key={p.no} delay={i * 90} className="relative bg-bone p-6 pt-8 sm:p-8">
-              <span className="font-display text-6xl text-night/15" aria-hidden="true">{p.no}</span>
+            <Reveal as="li" key={p.no} delay={i * 90} className="relative rounded-card bg-paper p-6 sm:p-7">
+              <span className="grid h-12 w-12 place-items-center rounded-full bg-lemon font-display text-lg" aria-hidden="true">{p.no}</span>
               <h3 className="mt-6 text-2xl">{p.title}</h3>
-              <p className="mt-3 text-night/75">{p.text}</p>
-              <span className="mow-ink absolute left-0 top-0 h-1.5 w-16" aria-hidden="true" />
+              <p className="mt-3 text-graphite/75">{p.text}</p>
             </Reveal>
           ))}
         </ol>
+        </div>
       </div>
     </section>
   );
@@ -178,23 +176,23 @@ function GalleryTeaser() {
         <div className="grid gap-4 md:grid-cols-12 md:grid-rows-[auto_auto]">
           <div className="flex flex-col justify-between gap-8 md:col-span-4 md:row-span-1">
             <Reveal>
-              <p className="label text-nova">Our work</p>
+              <p className="label text-stone">Our work</p>
               <h2 id="work-title" className="mt-5 text-[clamp(2.2rem,4vw,3.6rem)]">Lawns, beds and stone, up close.</h2>
-              <p className="mt-5 text-bone/75">A look at the finish we hold ourselves to, from stripe lines to paver joints.</p>
+              <p className="mt-5 text-graphite/75">A look at the finish we hold ourselves to, from stripe lines to paver joints.</p>
             </Reveal>
-            <ArrowLink to="/gallery" className="text-nova">View the gallery</ArrowLink>
+            <ArrowLink to="/gallery">View the gallery</ArrowLink>
           </div>
-          <WipeFrame className="aspect-[4/3] md:col-span-8 md:aspect-auto md:min-h-[420px]">
+          <WipeFrame className="rounded-[2rem] aspect-[4/3] md:col-span-8 md:aspect-auto md:min-h-[420px]">
             <Img src={picks[0].src} alt={picks[0].alt} sizes="(min-width:768px) 66vw, 100vw" className="h-full w-full" />
           </WipeFrame>
-          <WipeFrame delay={120} className="aspect-[4/3] md:col-span-5 md:aspect-auto md:h-[360px]">
+          <WipeFrame delay={120} className="rounded-[2rem] aspect-[4/3] md:col-span-5 md:aspect-auto md:h-[360px]">
             <Img src={picks[1].src} alt={picks[1].alt} sizes="(min-width:768px) 40vw, 100vw" className="h-full w-full" />
           </WipeFrame>
-          <WipeFrame delay={220} className="aspect-[4/3] md:col-span-7 md:aspect-auto md:h-[360px]">
+          <WipeFrame delay={220} className="rounded-[2rem] aspect-[4/3] md:col-span-7 md:aspect-auto md:h-[360px]">
             <Img src={picks[2].src} alt={picks[2].alt} sizes="(min-width:768px) 58vw, 100vw" className="h-full w-full" />
           </WipeFrame>
         </div>
-        <p className="mt-4 text-xs text-lichen">Representative photography. Supernova project photos to follow.</p>
+        <p className="mt-4 text-xs text-stone">Representative photography. Supernova project photos to follow.</p>
       </div>
     </section>
   );
@@ -205,13 +203,13 @@ function Year() {
     <section aria-labelledby="year-title" className="py-20 sm:py-28">
       <div className="frame">
         <Reveal className="max-w-3xl">
-          <p className="label text-nova">The Supernova year</p>
+          <p className="label text-stone">The Supernova year</p>
           <h2 id="year-title" className="mt-5 text-huge">Twelve months, planned ahead.</h2>
-          <p className="mt-6 text-lg text-bone/75">Virginia grounds run on a calendar. This is roughly how a full-service property moves through ours.</p>
+          <p className="mt-6 text-lg text-graphite/75">Virginia grounds run on a calendar. This is roughly how a full-service property moves through ours.</p>
         </Reveal>
         <div className="mt-14 overflow-x-auto no-scrollbar">
           <div className="min-w-[760px]">
-            <div className="grid grid-cols-12 border-b border-rule pb-3 text-center text-xs font-semibold uppercase tracking-[0.16em] text-lichen">
+            <div className="grid grid-cols-12 rounded-full bg-ash py-2.5 text-center text-xs font-semibold uppercase tracking-[0.16em] text-stone">
               {MONTHS.map((m) => (
                 <span key={m}>{m}</span>
               ))}
@@ -219,12 +217,13 @@ function Year() {
             <ol className="mt-4 space-y-2">
               {YEAR.map((y, idx) => (
                 <Reveal as="li" key={y.title} delay={idx * 80} className="grid grid-cols-12 items-center">
-                  <div className="mow-nova relative h-12" style={{ gridRow: 1, gridColumn: `${y.m[0] + 1} / span ${y.m.length}` }}>
-                    <span className="absolute inset-y-0 left-0 flex items-center bg-nova px-3 text-sm font-semibold text-night">{y.title}</span>
+                  <div className="band-lemon flex h-12 items-center px-5 text-sm font-semibold" style={{ gridRow: 1, gridColumn: `${y.m[0] + 1} / span ${y.m.length}` }}>
+                    <Nova className="mr-2 h-3.5 w-3.5 !bg-graphite" />
+                    {y.title}
                   </div>
                   {/* Description sits on whichever side of the bar has room. */}
                   <p
-                    className={`text-sm text-bone/70 ${y.m[0] >= 6 ? 'pr-4 text-right' : 'pl-4'}`}
+                    className={`text-sm text-graphite/70 ${y.m[0] >= 6 ? 'pr-4 text-right' : 'pl-4'}`}
                     style={{ gridRow: 1, gridColumn: y.m[0] >= 6 ? `1 / ${y.m[0] + 1}` : `${y.m[y.m.length - 1] + 2} / 13` }}
                   >
                     {y.text}
@@ -242,18 +241,18 @@ function Year() {
 function FaqTeaser() {
   const items = faqGroups.flatMap((g) => g.items).slice(0, 4);
   return (
-    <section aria-labelledby="faq-title" className="on-light bg-bone-2 py-20 text-night sm:py-28">
+    <section aria-labelledby="faq-title" className="py-20 sm:py-28">
       <div className="frame grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <p className="label text-nova-deep">Questions</p>
+          <p className="label text-stone">Questions</p>
           <h2 id="faq-title" className="mt-5 text-[clamp(2.2rem,4vw,3.6rem)]">Asked often, answered plainly.</h2>
           <Link to="/faq" className="btn-line mt-8">
             Read the full FAQ <Arrow />
           </Link>
         </div>
-        <div className="border-t border-rule-light lg:col-span-7 lg:col-start-6">
+        <div className="lg:col-span-7 lg:col-start-6">
           {items.map((f, i) => (
-            <AccordionItem key={f.q} q={f.q} tone="light" defaultOpen={i === 0}>
+            <AccordionItem key={f.q} q={f.q} defaultOpen={i === 0}>
               <p>{f.a}</p>
             </AccordionItem>
           ))}
@@ -265,19 +264,23 @@ function FaqTeaser() {
 
 function ClosingCta() {
   return (
-    <section aria-labelledby="close-title" className="relative overflow-hidden">
-      <Img src={photos.golden.src} alt="" sizes="100vw" className="absolute inset-0 h-full w-full opacity-40" />
-      <div className="absolute inset-0 bg-gradient-to-r from-night via-night/85 to-night/30" aria-hidden="true" />
-      <div className="frame relative py-24 sm:py-32">
-        <StripeRule className="w-24" />
-        <h2 id="close-title" className="mt-8 max-w-3xl text-huge">Fall routes are filling. Get on the schedule before the leaves do.</h2>
-        <div className="mt-10 flex flex-wrap gap-3">
-          <Link to="/quote" className="btn-nova">
-            Start your estimate <Arrow />
-          </Link>
-          <a href={site.phoneHref} className="btn-ghost">
-            <Phone className="h-4 w-4" aria-hidden="true" /> Call {site.phoneDisplay}
-          </a>
+    <section aria-labelledby="close-title" className="frame pb-4">
+      <div className="on-dark relative overflow-hidden rounded-[2rem] bg-graphite text-paper sm:rounded-[2.5rem]">
+        <Img src={photos.golden.src} alt="" sizes="100vw" className="absolute inset-0 h-full w-full opacity-35" />
+        <div className="absolute inset-0 bg-gradient-to-r from-graphite via-graphite/80 to-graphite/20" aria-hidden="true" />
+        <div className="relative px-6 py-20 sm:px-12 sm:py-24 lg:px-16">
+          <StripeRule className="w-28 [&>span:last-child]:bg-paper/30" />
+          <h2 id="close-title" className="mt-8 max-w-3xl text-huge">
+            Fall routes are filling. Get on the schedule <em className="text-lemon">before the leaves do.</em>
+          </h2>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Link to="/quote" className="btn-lemon">
+              Start your estimate <Arrow />
+            </Link>
+            <a href={site.phoneHref} className="btn-ghost">
+              <Phone className="h-4 w-4" aria-hidden="true" /> Call {site.phoneDisplay}
+            </a>
+          </div>
         </div>
       </div>
     </section>

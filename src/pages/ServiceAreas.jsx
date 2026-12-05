@@ -37,22 +37,22 @@ function RangeMap({ active, onPick }) {
       <desc id="map-desc">A diagram, roughly to scale, showing service towns placed by direction and distance from Gainesville, within rings at 8, 13 and 18 miles.</desc>
       <defs>
         <pattern id="mowp" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(25)">
-          <rect width="8" height="16" fill="#D9F04E" opacity=".07" />
+          <rect width="8" height="16" fill="#F5E04A" opacity=".35" />
         </pattern>
       </defs>
       {[18, 13, 8].map((mi, i) => (
         <g key={mi}>
-          <circle cx={c} cy={c} r={mi * SCALE} fill={i === 2 ? 'url(#mowp)' : 'none'} stroke="#34392E" strokeWidth="1.2" strokeDasharray={i === 0 ? '4 6' : undefined} />
-          <text x={c + 6} y={c - mi * SCALE + 14} fill="#A2A893" fontSize="11" fontFamily="Hanken Grotesk, sans-serif" letterSpacing="1.5">
+          <circle cx={c} cy={c} r={mi * SCALE} fill={i === 2 ? 'url(#mowp)' : 'none'} stroke="#DFDDD6" strokeWidth="1.2" strokeDasharray={i === 0 ? '4 6' : undefined} />
+          <text x={c + 6} y={c - mi * SCALE + 14} fill="#6E6D68" fontSize="11" fontFamily="Plus Jakarta Sans, sans-serif" letterSpacing="1.5">
             {mi} MI
           </text>
         </g>
       ))}
-      <g stroke="#34392E" strokeWidth="1">
+      <g stroke="#DFDDD6" strokeWidth="1">
         <line x1={c} y1="8" x2={c} y2="492" />
         <line x1="8" y1={c} x2="492" y2={c} />
       </g>
-      <text x={c} y="22" textAnchor="middle" fill="#A2A893" fontSize="12" fontFamily="Hanken Grotesk, sans-serif" fontWeight="600">N</text>
+      <text x={c} y="22" textAnchor="middle" fill="#6E6D68" fontSize="12" fontFamily="Plus Jakarta Sans, sans-serif" fontWeight="600">N</text>
       {site.serviceArea.map((a) => {
         const rad = ((BEARING[a.slug] ?? 0) * Math.PI) / 180;
         const x = c + Math.sin(rad) * a.miles * SCALE;
@@ -63,18 +63,18 @@ function RangeMap({ active, onPick }) {
         return (
           <g key={a.slug} onMouseEnter={() => onPick(a.slug)} className="cursor-pointer">
             {home ? (
-              <path d={`M${x} ${y - 13} ${x + 3} ${y - 3} ${x + 13} ${y} ${x + 3} ${y + 3} ${x} ${y + 13} ${x - 3} ${y + 3} ${x - 13} ${y} ${x - 3} ${y - 3}Z`} fill="#D9F04E" />
+              <path d={`M${x} ${y - 13} ${x + 3} ${y - 3} ${x + 13} ${y} ${x + 3} ${y + 3} ${x} ${y + 13} ${x - 3} ${y + 3} ${x - 13} ${y} ${x - 3} ${y - 3}Z`} fill="#2C2D2A" />
             ) : (
-              <rect x={x - 6} y={y - 6} width="12" height="12" transform={`rotate(45 ${x} ${y})`} fill={on ? '#D9F04E' : '#11130F'} stroke="#D9F04E" strokeWidth="1.6" />
+              <rect x={x - 6} y={y - 6} width="12" height="12" transform={`rotate(45 ${x} ${y})`} fill={on ? '#F5E04A' : '#FFFFFF'} stroke="#2C2D2A" strokeWidth="1.6" />
             )}
             <text
               x={left ? x - 12 : x + 12}
               y={home ? y + 30 : y + 4}
               textAnchor={home ? 'middle' : left ? 'end' : 'start'}
-              fill={on || home ? '#EDE8DC' : '#A2A893'}
+              fill={on || home ? '#2C2D2A' : '#6E6D68'}
               fontSize={home ? 14 : 12.5}
               fontWeight={on || home ? 700 : 500}
-              fontFamily="Hanken Grotesk, sans-serif"
+              fontFamily="Plus Jakarta Sans, sans-serif"
             >
               {a.name}
             </text>
@@ -104,27 +104,27 @@ export default function ServiceAreas() {
         <div className="frame grid items-start gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <h2 id="range-title" className="sr-only">Range diagram</h2>
-            <div className="border border-rule bg-night-2 p-3 sm:p-6">
+            <div className="rounded-card border border-line bg-ash-2 p-3 sm:p-6">
               <RangeMap active={active} onPick={setActive} />
             </div>
-            <p className="mt-3 text-xs text-lichen">Diagram, roughly to scale. Distances are approximate road miles from Gainesville.</p>
+            <p className="mt-3 text-xs text-stone">Diagram, roughly to scale. Distances are approximate road miles from Gainesville.</p>
           </div>
 
           <div className="lg:col-span-6">
-            <div className="border-l-2 border-nova pl-6" aria-live="polite">
-              <p className="label-plain text-lichen">{current.miles === 0 ? 'Home base' : `About ${current.miles} miles out`}</p>
+            <div className="rounded-card bg-lemon-soft p-6" aria-live="polite">
+              <p className="label-plain text-stone">{current.miles === 0 ? 'Home base' : `About ${current.miles} miles out`}</p>
               <p className="mt-2 font-display text-4xl">{current.name}, VA</p>
-              <p className="mt-3 text-bone/80">{current.note}</p>
+              <p className="mt-3 text-graphite/80">{current.note}</p>
             </div>
 
             <div className="mt-12 space-y-10">
               {RINGS.map((r) => (
                 <div key={r.ring}>
-                  <div className="flex items-baseline gap-4 border-b border-rule pb-3">
-                    <span className="font-display text-3xl text-nova">0{r.ring}</span>
+                  <div className="flex items-baseline gap-4 border-b border-line pb-3">
+                    <span className="font-display text-3xl text-graphite">0{r.ring}</span>
                     <div>
                       <h3 className="font-sans text-lg font-semibold">{r.title}</h3>
-                      <p className="text-sm text-lichen">{r.text}</p>
+                      <p className="text-sm text-stone">{r.text}</p>
                     </div>
                   </div>
                   <ul className="mt-4 flex flex-wrap gap-2">
@@ -137,7 +137,7 @@ export default function ServiceAreas() {
                             onClick={() => setActive(a.slug)}
                             onFocus={() => setActive(a.slug)}
                             aria-pressed={active === a.slug}
-                            className={`inline-flex items-center gap-2 border px-4 py-2 text-sm transition-colors ${active === a.slug ? 'border-nova bg-nova text-night' : 'border-bone/25 hover:border-nova'}`}
+                            className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm transition-colors ${active === a.slug ? 'border-graphite bg-lemon text-graphite' : 'border-graphite/25 hover:border-graphite'}`}
                           >
                             <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                             {a.name}
@@ -152,21 +152,23 @@ export default function ServiceAreas() {
         </div>
       </section>
 
-      <section aria-labelledby="outside-title" className="relative overflow-hidden border-t border-rule">
-        <Img src={photos.piedmont.src} alt={photos.piedmont.alt} sizes="100vw" className="absolute inset-0 h-full w-full opacity-45" />
-        <div className="absolute inset-0 bg-gradient-to-r from-night via-night/80 to-night/20" aria-hidden="true" />
-        <div className="frame relative py-20 sm:py-28">
+      <section aria-labelledby="outside-title" className="frame pb-4">
+        <div className="on-dark relative overflow-hidden rounded-[2rem] bg-graphite text-paper sm:rounded-[2.5rem]">
+        <Img src={photos.piedmont.src} alt={photos.piedmont.alt} sizes="100vw" className="absolute inset-0 h-full w-full opacity-50" />
+        <div className="absolute inset-0 bg-gradient-to-r from-graphite via-graphite/75 to-graphite/10" aria-hidden="true" />
+        <div className="relative px-6 py-16 sm:px-12 sm:py-24 lg:px-16">
           <h2 id="outside-title" className="max-w-2xl text-[clamp(2.2rem,4vw,3.6rem)]">Just outside the rings?</h2>
-          <p className="mt-5 max-w-xl text-lg text-bone/80">
+          <p className="mt-5 max-w-xl text-lg text-paper/85">
             Gainesville to The Plains, Aldie or Dumfries is not far. For design-build and hardscape projects, and for neighbors who sign up together, we often travel further. Ask.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/quote" className="btn-nova">
+            <Link to="/quote" className="btn-lemon">
               Check my address <Arrow />
             </Link>
             <a href={site.phoneHref} className="btn-ghost">Call {site.phoneDisplay}</a>
           </div>
         </div>
+  </div>
       </section>
     </>
   );
