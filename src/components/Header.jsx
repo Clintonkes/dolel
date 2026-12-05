@@ -1,30 +1,29 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ArrowRight, Menu, Phone, X } from 'lucide-react';
+import { ArrowUpRight, Phone, X } from 'lucide-react';
 import { site } from '@/config/site';
-import { useStoredState } from '@/lib/hooks';
+import { services } from '@/data/services';
+import { useOpenNow, useStoredState } from '@/lib/hooks';
 import Logo from './Logo';
-import { Spark } from './ui';
 
 function AnnouncementBar() {
-  const [hidden, setHidden] = useStoredState('dcn-announce-v1', false);
-  if (hidden) return null;
+  const [dismissed, setDismissed] = useStoredState('sn-announce-v1', false);
+  if (dismissed) return null;
   const a = site.announcement;
   return (
-    <div className="relative bg-chaparral text-adobe">
-      <div className="frame flex items-center justify-center gap-3 py-2.5 pr-12 text-center text-sm">
-        <Spark className="hidden h-3 w-3 shrink-0 text-poppy sm:block" />
+    <div className="relative bg-nova text-night">
+      <div className="frame flex min-h-[40px] items-center justify-center gap-3 py-2 pr-12 text-center text-[0.82rem] font-medium">
         <p>
           {a.text}{' '}
-          <Link to={a.href} className="font-semibold text-poppy underline decoration-2 underline-offset-4 hover:text-adobe">
-            {a.linkLabel}
+          <Link to={a.href} className="whitespace-nowrap font-semibold underline decoration-1 underline-offset-4 hover:no-underline">
+            {a.linkLabel} →
           </Link>
         </p>
       </div>
       <button
         type="button"
-        onClick={() => setHidden(true)}
-        className="absolute right-2 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full text-adobe/80 hover:text-adobe"
+        onClick={() => setDismissed(true)}
+        className="absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center hover:bg-night/10 focus-visible:outline-night"
         aria-label="Dismiss announcement"
       >
         <X className="h-4 w-4" aria-hidden="true" />
@@ -33,11 +32,31 @@ function AnnouncementBar() {
   );
 }
 
+function OpenStatus() {
+  const { open } = useOpenNow(site.hours, site.timeZone);
+  return (
+    <span className="inline-flex items-center gap-2 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-lichen">
+      <span className={`h-1.5 w-1.5 ${open ? 'bg-nova' : 'bg-lichen/60'}`} aria-hidden="true" />
+      {open ? 'Office open' : 'Office closed'}
+    </span>
+  );
+}
+
+/** Two offset bars, like stripes in a lawn, become an X when open. */
+function MenuGlyph({ open }) {
+  return (
+    <span className="relative block h-3 w-7" aria-hidden="true">
+      <span className={`absolute left-0 h-[2px] w-7 bg-current transition-transform duration-300 ${open ? 'top-[5px] rotate-45' : 'top-0'}`} />
+      <span className={`absolute h-[2px] bg-current transition-all duration-300 ${open ? 'left-0 top-[5px] w-7 -rotate-45' : 'left-2 top-[10px] w-5'}`} />
+    </span>
+  );
+}
+
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
-  const menuRef = useRef(null);
+  const overlayRef = useRef(null);
   const toggleRef = useRef(null);
 
   useEffect(() => setOpen(false), [pathname]);
@@ -49,91 +68,81 @@ export default function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Mobile menu: lock scroll, close on Escape, keep focus inside.
+  // Overlay: lock scroll, trap focus, close on Escape, restore focus.
   useEffect(() => {
-    if (!open) return;
+    if (!open) return undefined;
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    const panel = menuRef.current;
-    panel?.querySelector('a, button')?.focus();
+    const toggle = toggleRef.current;
+    const focusables = () => [toggle, ...overlayRef.current.querySelectorAll('a[href], button')];
+    overlayRef.current.querySelector('a[href]')?.focus();
     const onKey = (e) => {
       if (e.key === 'Escape') {
         setOpen(false);
-        toggleRef.current?.focus();
+        return;
       }
-      if (e.key === 'Tab' && panel) {
-        const els = panel.querySelectorAll('a, button');
-        const first = els[0];
-        const last = els[els.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
+      if (e.key !== 'Tab') return;
+      const els = focusables();
+      const first = els[0];
+      const last = els[els.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
       }
     };
     document.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = prev;
       document.removeEventListener('keydown', onKey);
+      toggle?.focus();
     };
   }, [open]);
 
   return (
     <>
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-poppy focus:px-5 focus:py-3 focus:font-semibold">
+      <a href="#main" className="sr-only z-[100] bg-nova px-4 py-3 font-semibold text-night focus:not-sr-only focus:fixed focus:left-3 focus:top-3">
         Skip to content
       </a>
       <AnnouncementBar />
-      <header className="sticky top-0 z-50 px-3 pt-3 sm:px-5">
-        <div
-          className={`mx-auto flex max-w-frame items-center justify-between gap-4 rounded-full border-2 border-chaparral bg-adobe/95 py-2 pl-3 pr-2 backdrop-blur transition-shadow sm:pl-4 ${
-            scrolled ? 'shadow-[0_10px_30px_-12px_rgba(22,33,27,0.35)]' : ''
-          }`}
-        >
-          <Link to="/" aria-label={`${site.name}, home`} className="shrink-0 rounded-full">
+      <header className={`sticky top-0 transition-colors duration-300 ${open ? 'z-[70]' : 'z-50'} ${scrolled || open ? 'border-b border-rule bg-night/95 backdrop-blur' : 'border-b border-transparent bg-night'}`}>
+        <div className="frame flex h-[72px] items-center justify-between gap-4">
+          <Link to="/" className="text-bone" aria-label={`${site.shortName}, home`}>
             <Logo />
           </Link>
 
-          <nav aria-label="Primary" className="hidden lg:block">
-            <ul className="flex items-center gap-1">
-              {site.nav.map((item) => (
-                <li key={item.href}>
-                  <NavLink
-                    to={item.href}
-                    className={({ isActive }) =>
-                      `rounded-full px-3.5 py-2 text-[0.95rem] font-medium transition xl:px-4 ${
-                        isActive ? 'bg-chaparral text-adobe' : 'hover:bg-adobe-2'
-                      }`
-                    }
-                  >
-                    {item.label}
-                  </NavLink>
-                </li>
+          <div className="hidden items-center gap-8 lg:flex">
+            <nav aria-label="Quick links" className="flex items-center gap-7 text-[0.8rem] font-semibold uppercase tracking-[0.16em]">
+              {site.nav.slice(0, 3).map((n) => (
+                <NavLink key={n.href} to={n.href} className={({ isActive }) => `py-2 transition-colors hover:text-nova ${isActive ? 'text-nova' : ''}`}>
+                  {n.label}
+                </NavLink>
               ))}
-            </ul>
-          </nav>
-
-          <div className="flex items-center gap-2">
-            <a href={site.phoneHref} className="hidden items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold hover:bg-adobe-2 xl:inline-flex">
-              <Phone className="h-4 w-4 text-manzanita" aria-hidden="true" />
-              {site.phoneDisplay}
+            </nav>
+            <div className="h-8 w-px bg-rule" aria-hidden="true" />
+            <a href={site.phoneHref} className="group flex flex-col items-start">
+              <OpenStatus />
+              <span className="mt-0.5 font-semibold transition-colors group-hover:text-nova">{site.phoneDisplay}</span>
             </a>
-            <Link to="/quote" className="btn-poppy hidden !min-h-[44px] !px-5 !py-2 sm:inline-flex">
-              Free quote <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </div>
+
+          <div className="flex items-center gap-2 sm:gap-3">
+            <Link to="/quote" className="btn-nova hidden !min-h-[44px] !px-5 sm:inline-flex">
+              Request estimate
             </Link>
             <button
               ref={toggleRef}
               type="button"
-              onClick={() => setOpen(true)}
-              className="grid h-11 w-11 place-items-center rounded-full bg-chaparral text-adobe lg:hidden"
-              aria-label="Open menu"
+              onClick={() => setOpen((o) => !o)}
               aria-expanded={open}
-              aria-controls="mobile-menu"
+              aria-controls="site-menu"
+              className="flex min-h-[44px] items-center gap-3 border border-bone/30 px-4 text-[0.8rem] font-semibold uppercase tracking-[0.16em] transition-colors hover:border-nova hover:text-nova"
             >
-              <Menu className="h-5 w-5" aria-hidden="true" />
+              <span className="hidden xs:inline">{open ? 'Close' : 'Menu'}</span>
+              <span className="sr-only xs:hidden">{open ? 'Close menu' : 'Open menu'}</span>
+              <MenuGlyph open={open} />
             </button>
           </div>
         </div>
@@ -141,51 +150,69 @@ export default function Header() {
 
       {open && (
         <div
-          id="mobile-menu"
-          ref={menuRef}
+          id="site-menu"
+          ref={overlayRef}
           role="dialog"
           aria-modal="true"
           aria-label="Site menu"
-          className="on-dark fixed inset-0 z-[60] flex animate-fade flex-col overflow-y-auto bg-chaparral text-adobe lg:hidden"
+          className="fixed inset-0 z-[60] animate-fade overflow-y-auto bg-night pt-[112px]"
         >
-          <div className="contours-light pointer-events-none absolute inset-0" aria-hidden="true" />
-          <div className="relative flex items-center justify-between px-5 pt-5">
-            <Logo light />
-            <button
-              type="button"
-              onClick={() => {
-                setOpen(false);
-                toggleRef.current?.focus();
-              }}
-              className="grid h-11 w-11 place-items-center rounded-full bg-poppy text-chaparral"
-              aria-label="Close menu"
-            >
-              <X className="h-5 w-5" aria-hidden="true" />
-            </button>
-          </div>
-          <nav aria-label="Mobile" className="relative mt-8 flex-1 px-5">
-            <ul className="space-y-1">
-              {[{ label: 'Home', href: '/' }, ...site.nav, { label: 'FAQ', href: '/faq' }, { label: 'Contact', href: '/contact' }].map((item, i) => (
-                <li key={item.href} className="animate-rise" style={{ animationDelay: `${i * 35}ms` }}>
-                  <NavLink
-                    to={item.href}
-                    end={item.href === '/'}
-                    className={({ isActive }) =>
-                      `flex items-center justify-between border-b border-adobe/15 py-3 font-display text-3xl font-bold ${isActive ? 'text-poppy' : ''}`
-                    }
-                  >
-                    {item.label}
-                    <ArrowRight className="h-5 w-5 opacity-50" aria-hidden="true" />
+          <div className="mow pointer-events-none fixed inset-0" aria-hidden="true" />
+          <div className="frame relative grid gap-12 py-10 lg:grid-cols-12 lg:py-16">
+            <nav aria-label="Main" className="lg:col-span-7">
+              <ol className="border-t border-rule">
+                <li className="border-b border-rule">
+                  <NavLink to="/" end className={({ isActive }) => `group flex items-baseline gap-5 py-4 ${isActive ? 'text-nova' : ''}`}>
+                    <span className="w-8 text-xs font-semibold tracking-[0.18em] text-lichen">00</span>
+                    <span className="font-display text-4xl transition-colors group-hover:text-nova sm:text-5xl">Home</span>
                   </NavLink>
                 </li>
-              ))}
-            </ul>
-          </nav>
-          <div className="relative grid gap-3 p-5">
-            <Link to="/quote" className="btn-poppy">Get a free quote</Link>
-            <a href={site.phoneHref} className="btn-line-light">
-              <Phone className="h-4 w-4" aria-hidden="true" /> Call {site.phoneDisplay}
-            </a>
+                {site.nav.map((n, i) => (
+                  <li key={n.href} className="border-b border-rule" style={{ animationDelay: `${(i + 1) * 40}ms` }}>
+                    <NavLink to={n.href} className={({ isActive }) => `group flex flex-wrap items-baseline gap-x-5 py-4 ${isActive ? 'text-nova' : ''}`}>
+                      <span className="w-8 text-xs font-semibold tracking-[0.18em] text-lichen">{String(i + 1).padStart(2, '0')}</span>
+                      <span className="font-display text-4xl transition-colors group-hover:text-nova sm:text-5xl">{n.label}</span>
+                      <span className="ml-auto hidden text-sm text-lichen md:inline">{n.note}</span>
+                    </NavLink>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+
+            <div className="grid content-start gap-10 sm:grid-cols-2 lg:col-span-4 lg:col-start-9 lg:grid-cols-1">
+              <div>
+                <p className="label text-nova">Services</p>
+                <ul className="mt-4 space-y-2">
+                  {services.map((s) => (
+                    <li key={s.slug}>
+                      <Link to={`/services/${s.slug}`} className="group inline-flex items-center gap-2 text-bone/85 hover:text-nova">
+                        {s.name}
+                        <ArrowUpRight className="h-4 w-4 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <p className="label text-nova">Talk to us</p>
+                <a href={site.phoneHref} className="mt-4 flex items-center gap-3 font-display text-3xl hover:text-nova">
+                  <Phone className="h-6 w-6" strokeWidth={1.4} aria-hidden="true" />
+                  {site.phoneDisplay}
+                </a>
+                <dl className="mt-5 space-y-1 text-sm text-bone/75">
+                  {site.hours.map((h) => (
+                    <div key={h.label} className="flex justify-between gap-4 border-b border-rule py-1.5">
+                      <dt>{h.short}</dt>
+                      <dd>{h.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <Link to="/quote" className="btn-nova">Request estimate</Link>
+                  <Link to="/faq" className="btn-ghost">FAQ</Link>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       )}

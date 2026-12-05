@@ -7,6 +7,7 @@ export default function Lightbox({ items, index, onClose, onIndex }) {
   const dialogRef = useRef(null);
   const closeRef = useRef(null);
   const item = items[index];
+  const go = (d) => onIndex((index + d + items.length) % items.length);
 
   useEffect(() => {
     const returnTo = document.activeElement;
@@ -48,45 +49,30 @@ export default function Lightbox({ items, index, onClose, onIndex }) {
       role="dialog"
       aria-modal="true"
       aria-label={`Photo ${index + 1} of ${items.length}: ${item.title}`}
-      className="fixed inset-0 z-[80] flex animate-fade flex-col bg-chaparral/95 text-adobe backdrop-blur"
-      onClick={(e) => e.target === e.currentTarget && onClose()}
+      className="fixed inset-0 z-[90] grid animate-fade grid-rows-[auto_1fr_auto] bg-night/97 text-bone"
     >
-      <div className="flex items-center justify-between gap-4 p-4">
-        <p className="text-sm text-adobe/80" aria-live="polite">
-          {index + 1} / {items.length}
+      <div className="frame flex items-center justify-between gap-4 py-4">
+        <p className="font-display text-2xl" aria-live="polite">
+          {String(index + 1).padStart(2, '0')}
+          <span className="text-lichen"> / {String(items.length).padStart(2, '0')}</span>
         </p>
-        <button ref={closeRef} type="button" onClick={onClose} aria-label="Close photo viewer" className="grid h-11 w-11 place-items-center rounded-full bg-poppy text-chaparral">
+        <button ref={closeRef} type="button" onClick={onClose} aria-label="Close photo viewer" className="grid h-12 w-12 place-items-center bg-nova text-night hover:bg-bone">
           <X className="h-5 w-5" aria-hidden="true" />
         </button>
       </div>
-      <div className="relative flex min-h-0 flex-1 items-center justify-center px-4 sm:px-20" onClick={(e) => e.target === e.currentTarget && onClose()}>
-        <img
-          key={item.src}
-          src={sized(item.src, 1600)}
-          alt={item.alt}
-          className="max-h-full max-w-full animate-fade rounded-3xl object-contain"
-        />
-        <button
-          type="button"
-          onClick={() => onIndex((index - 1 + items.length) % items.length)}
-          aria-label="Previous photo"
-          className="absolute left-2 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full border-2 border-adobe/40 bg-chaparral/70 hover:border-poppy hover:text-poppy sm:left-5"
-        >
+      <div className="relative flex min-h-0 items-center justify-center px-4 sm:px-24" onClick={(e) => e.target === e.currentTarget && onClose()}>
+        <img key={item.src} src={sized(item.src, 1600)} alt={item.alt} className="max-h-full max-w-full animate-fade object-contain" />
+        <button type="button" onClick={() => go(-1)} aria-label="Previous photo" className="absolute left-2 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center border border-bone/30 bg-night/80 hover:border-nova hover:text-nova sm:left-6">
           <ChevronLeft className="h-6 w-6" aria-hidden="true" />
         </button>
-        <button
-          type="button"
-          onClick={() => onIndex((index + 1) % items.length)}
-          aria-label="Next photo"
-          className="absolute right-2 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full border-2 border-adobe/40 bg-chaparral/70 hover:border-poppy hover:text-poppy sm:right-5"
-        >
+        <button type="button" onClick={() => go(1)} aria-label="Next photo" className="absolute right-2 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center border border-bone/30 bg-night/80 hover:border-nova hover:text-nova sm:right-6">
           <ChevronRight className="h-6 w-6" aria-hidden="true" />
         </button>
       </div>
-      <div className="p-5 text-center">
-        <p className="font-display text-xl font-bold">{item.title}</p>
-        <p className="mt-1 text-sm text-adobe/75">
-          {item.category} · {item.alt}
+      <div className="frame flex flex-col gap-1 py-5 sm:flex-row sm:items-baseline sm:justify-between">
+        <p className="font-display text-2xl">{item.title}</p>
+        <p className="text-sm text-lichen">
+          {item.category} · {item.place}
         </p>
       </div>
     </div>

@@ -21,17 +21,16 @@ export function ScrollManager() {
   return null;
 }
 
-/** Thumb-reach call button on small screens. */
+/** Thumb-reach call button on small screens (square, nova, bottom-left). */
 export function MobileCallButton() {
-  const { pathname } = useLocation();
-  if (pathname === '/quote') return null;
   return (
-    <div className="fixed inset-x-3 bottom-3 z-40 grid grid-cols-[1fr_auto] gap-2 sm:hidden">
-      <Link to="/quote" className="btn-ink !min-h-[52px] shadow-lg">Free quote</Link>
-      <a href={site.phoneHref} className="btn-poppy !min-h-[52px] !px-5 shadow-lg" aria-label={`Call ${site.phoneDisplay}`}>
-        <Phone className="h-5 w-5" aria-hidden="true" /> Call
-      </a>
-    </div>
+    <a
+      href={site.phoneHref}
+      className="fixed bottom-4 left-4 z-40 flex h-14 items-center gap-2 bg-nova px-5 text-[0.8rem] font-semibold uppercase tracking-[0.16em] text-night shadow-[0_10px_30px_-10px_rgba(0,0,0,0.8)] md:hidden"
+      aria-label={`Call Supernova at ${site.phoneDisplay}`}
+    >
+      <Phone className="h-5 w-5" aria-hidden="true" /> Call
+    </a>
   );
 }
 
@@ -52,9 +51,9 @@ export function BackToTop() {
       aria-label="Back to top"
       tabIndex={show ? 0 : -1}
       aria-hidden={!show}
-      className={`fixed bottom-20 right-4 z-40 grid h-12 w-12 place-items-center rounded-full border-2 border-chaparral bg-adobe text-chaparral shadow-lg transition sm:bottom-6 sm:right-6 ${
+      className={`fixed bottom-4 right-4 z-40 grid h-14 w-14 place-items-center border border-bone/30 bg-night text-bone transition duration-300 hover:border-nova hover:text-nova md:bottom-8 md:right-8 ${
         show ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
-      } hover:bg-poppy`}
+      }`}
     >
       <ArrowUp className="h-5 w-5" aria-hidden="true" />
     </button>
@@ -63,21 +62,22 @@ export function BackToTop() {
 
 /** Cookie notice. The site sets no tracking cookies; this records the visitor's choice only. */
 export function CookieBanner() {
-  const [choice, setChoice] = useStoredState('dcn-cookies-v1', null);
+  const [choice, setChoice] = useStoredState('sn-cookies-v1', null);
   if (choice) return null;
   return (
     <section
       aria-label="Cookie notice"
-      className="fixed bottom-20 left-3 right-3 z-50 max-w-md animate-rise rounded-blob border-2 border-chaparral bg-adobe p-5 shadow-2xl sm:bottom-6 sm:left-6 sm:right-auto"
+      className="on-light fixed inset-x-0 bottom-0 z-50 animate-enter border-t-4 border-nova bg-bone text-night shadow-[0_-20px_40px_-20px_rgba(0,0,0,0.6)]"
     >
-      <h2 className="font-display text-xl font-bold">A quick note on cookies</h2>
-      <p className="mt-2 text-sm text-chaparral/80">
-        We only use your browser’s storage to remember small choices, like dismissing this notice. No ad trackers. Read the{' '}
-        <Link to="/privacy" className="link-u">privacy policy</Link>.
-      </p>
-      <div className="mt-4 flex gap-2">
-        <button type="button" onClick={() => setChoice('accepted')} className="btn-ink !min-h-[44px] !py-2">Sounds good</button>
-        <button type="button" onClick={() => setChoice('essential')} className="btn-line !min-h-[44px] !py-2">Essential only</button>
+      <div className="frame flex flex-col gap-4 py-5 md:flex-row md:items-center md:justify-between">
+        <p className="max-w-3xl text-sm sm:text-[0.95rem]">
+          <strong className="font-semibold">Cookies, briefly.</strong> This site uses your browser’s storage only to remember small choices, like closing
+          this notice. No advertising trackers. See the <Link to="/privacy" className="link-u">privacy policy</Link>.
+        </p>
+        <div className="flex shrink-0 gap-2">
+          <button type="button" onClick={() => setChoice('accepted')} className="btn-ink !min-h-[44px] !py-2">Accept</button>
+          <button type="button" onClick={() => setChoice('essential')} className="btn-line !min-h-[44px] !py-2">Essential only</button>
+        </div>
       </div>
     </section>
   );

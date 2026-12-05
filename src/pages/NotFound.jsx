@@ -1,57 +1,45 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Home } from 'lucide-react';
 import Seo from '@/components/Seo';
-import { Spark } from '@/components/ui';
-
-const links = [
-  { label: 'Services', href: '/services' },
-  { label: 'Pricing', href: '/pricing' },
-  { label: 'Service areas', href: '/service-areas' },
-  { label: 'Contact', href: '/contact' },
-];
+import { Arrow } from '@/components/ui';
+import { services } from '@/data/services';
 
 export default function NotFound() {
   return (
     <>
-      <Seo title="Page Not Found" description="That page wandered off the route. Head back to DC Nova lawn care in Ramona, CA." noindex />
+      <Seo title="Page not found" description="This page could not be found on the Supernova LLC website." noindex />
       <section className="relative overflow-hidden">
-        <div className="contours absolute inset-0" aria-hidden="true" />
-        <div className="frame relative grid min-h-[70vh] items-center gap-10 py-16 lg:grid-cols-2">
-          <div>
-            <p className="eyebrow text-manzanita"><Spark className="h-3 w-3 text-poppy" /> Error 404</p>
-            <h1 className="mt-5 text-[clamp(2.8rem,8vw,6rem)] font-extrabold leading-[0.92]">This patch hasn’t been planted.</h1>
-            <p className="mt-6 max-w-md text-lg text-chaparral/80">
-              The page you’re after has moved or never existed. Try one of these instead, or head home.
+        <div className="mow pointer-events-none absolute inset-0" aria-hidden="true" />
+        {/* A lawn with one un-mown stripe: the page that got missed. */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-[12%] hidden w-24 -skew-x-[25deg] bg-[repeating-linear-gradient(0deg,#D9F04E_0_2px,transparent_2px_9px)] opacity-25 md:block" />
+        <div className="frame relative grid gap-12 py-20 sm:py-28 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <p className="label text-nova">Error 404</p>
+            <h1 className="mt-6 text-mega">
+              We missed
+              <br />a stripe.
+            </h1>
+            <p className="mt-8 max-w-xl text-lg text-bone/80">
+              The page you are looking for is not here. It may have moved, or the link may be mistyped. Everything else on the property is in order.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link to="/" className="btn-ink">
-                <Home className="h-4 w-4" aria-hidden="true" /> Back to home
+            <div className="mt-10 flex flex-wrap gap-3">
+              <Link to="/" className="btn-nova">
+                Back to home <Arrow />
               </Link>
-              <Link to="/quote" className="btn-line">Get a quote</Link>
+              <Link to="/contact" className="btn-ghost">Tell us about the broken link</Link>
             </div>
-            <ul className="mt-10 flex flex-wrap gap-2">
-              {links.map((l) => (
-                <li key={l.href}>
-                  <Link to={l.href} className="inline-flex items-center gap-1.5 rounded-full border-2 border-chaparral/25 px-4 py-2 text-sm font-semibold hover:border-chaparral">
-                    {l.label} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </div>
+          <nav aria-label="Popular pages" className="self-end lg:col-span-4">
+            <p className="label-plain text-lichen">Try one of these</p>
+            <ul className="mt-4 border-t border-rule">
+              {[{ name: 'Request an estimate', slug: null, href: '/quote' }, ...services.slice(0, 4)].map((s) => (
+                <li key={s.name} className="border-b border-rule">
+                  <Link to={s.href || `/services/${s.slug}`} className="flex items-center justify-between py-3 hover:text-nova">
+                    {s.name} <span aria-hidden="true">→</span>
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
-          {/* Illustration: bare-soil "404" with a single sprout */}
-          <svg viewBox="0 0 400 300" className="mx-auto w-full max-w-lg" role="img" aria-label="Illustration of the number 404 drawn as soil mounds with a small sprout">
-            <ellipse cx="200" cy="262" rx="190" ry="18" fill="#DFD4BF" />
-            <text x="200" y="230" textAnchor="middle" fontFamily="Bricolage Grotesque, sans-serif" fontWeight="800" fontSize="170" fill="#182B3A" letterSpacing="-8">0</text>
-            <text x="58" y="230" textAnchor="middle" fontFamily="Bricolage Grotesque, sans-serif" fontWeight="800" fontSize="170" fill="#7A5A2C" letterSpacing="-8">4</text>
-            <text x="342" y="230" textAnchor="middle" fontFamily="Bricolage Grotesque, sans-serif" fontWeight="800" fontSize="170" fill="#7A5A2C" letterSpacing="-8">4</text>
-            <g transform="translate(200 72)">
-              <path d="M0 40V0" stroke="#536B7A" strokeWidth="5" strokeLinecap="round" />
-              <path d="M0 14C-4 0-18-6-30-2c4 12 18 18 30 2Z" fill="#536B7A" />
-              <path d="M0 6C4-8 18-14 30-10c-4 12-18 18-30 4Z" fill="#536B7A" />
-            </g>
-            <path d="M200 12 204 26 218 30 204 34 200 48 196 34 182 30 196 26Z" fill="#D4A64A" />
-          </svg>
+          </nav>
         </div>
       </section>
     </>

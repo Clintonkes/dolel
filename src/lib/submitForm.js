@@ -1,6 +1,6 @@
 import { site } from '@/config/site';
 
-const { endpoints, timeoutMs } = site.formSettings;
+const { endpoints, timeoutMs, referencePrefix } = site.formSettings;
 const apiUrl = import.meta.env.VITE_API_URL || site.formSettings.apiUrl;
 
 export class SubmitError extends Error {
@@ -45,9 +45,9 @@ export async function submitForm(type, payload) {
   if (!path) throw new SubmitError(`Unknown form type: ${type}`);
 
   if (!apiUrl) {
-    if (import.meta.env.DEV) console.info(`[DC Nova] ${type} submission (no backend; set VITE_API_URL to send for real)`, payload);
+    if (import.meta.env.DEV) console.info(`[Supernova] ${type} submission (no backend; set VITE_API_URL to send for real)`, payload);
     await new Promise((r) => setTimeout(r, 1100));
-    return { demo: true, reference: type === 'quote' ? `DCN${Date.now().toString().slice(-9)}` : undefined };
+    return { demo: true, reference: type === 'quote' ? `${referencePrefix}${Date.now().toString().slice(-9)}` : undefined };
   }
 
   const controller = new AbortController();

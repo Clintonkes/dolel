@@ -19,22 +19,23 @@ from email_service import (
     booking_status_html, contact_confirmation_html, contact_admin_notification_html,
 )
 
-app = FastAPI(title="DC Nova LLC API", version="1.0.0")
+app = FastAPI(title="Supernova LLC API", version="1.0.0")
 
-DEFAULT_ADMIN_EMAIL = "dcnovallc@proton.me"
+# Placeholder until the real business inbox is confirmed: set ADMIN_EMAIL.
+DEFAULT_ADMIN_EMAIL = "hello@supernovallc.com"
 
 origins = [
     "http://localhost:5173",
     "http://localhost:3000",
     "http://localhost:4028",
+    "http://localhost:4173",  # vite preview
     "http://127.0.0.1:5173",
     "http://127.0.0.1:4028",
+    "http://127.0.0.1:4173",
     # GitHub Pages default URL (the site is served from /<repo> there; an
     # origin has no path, so this one entry covers it).
     "https://clintonkes.github.io",
-    # Production domain.
-    "https://dcnovallc.com",
-    "https://www.dcnovallc.com",
+    # The custom domain is added through CORS_ORIGINS once it is live.
 ]
 render_url = os.getenv("RENDER_EXTERNAL_URL")
 if render_url:
@@ -90,7 +91,7 @@ def _seed_admin():
 def _generate_reference():
     ts = str(int(time.time()))[-6:]
     rand = "".join(random.choices(string.digits, k=3))
-    return f"DCN{ts}{rand}"
+    return f"SNV{ts}{rand}"
 
 
 # ── Public Endpoints ──────────────────────────────────────────────
@@ -126,7 +127,7 @@ def create_booking(data: BookingCreate, background_tasks: BackgroundTasks, db: S
     background_tasks.add_task(
         send_email,
         to_email=data.email,
-        subject=f"Your DC Nova quote request {reference}",
+        subject=f"Your Supernova estimate request {reference}",
         html_body=booking_confirmation_html(
             name=data.name,
             reference=reference,
@@ -140,7 +141,7 @@ def create_booking(data: BookingCreate, background_tasks: BackgroundTasks, db: S
     background_tasks.add_task(
         send_email,
         to_email=os.getenv("ADMIN_EMAIL", DEFAULT_ADMIN_EMAIL),
-        subject=f"New Quote Request {reference}: {data.service or 'Service TBD'}",
+        subject=f"New Estimate Request {reference}: {data.service or 'Service TBD'}",
         html_body=booking_admin_notification_html(booking),
         reply_to=data.email,
     )
@@ -165,7 +166,7 @@ def create_contact(data: ContactCreate, background_tasks: BackgroundTasks, db: S
     background_tasks.add_task(
         send_email,
         to_email=data.email,
-        subject="Thank you for contacting DC Nova",
+        subject="Thank you for contacting Supernova",
         html_body=contact_confirmation_html(
             name=data.name,
             subject=data.subject,
@@ -237,7 +238,7 @@ def update_booking_status(
     background_tasks.add_task(
         send_email,
         to_email=booking.email,
-        subject=f"DC Nova service update: {booking.reference}",
+        subject=f"Supernova service update: {booking.reference}",
         html_body=booking_status_html(
             name=booking.name,
             reference=booking.reference,

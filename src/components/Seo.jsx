@@ -8,7 +8,7 @@ const DAY = { Mo: 'Monday', Tu: 'Tuesday', We: 'Wednesday', Th: 'Thursday', Fr: 
 /** Per-page title, description, canonical, Open Graph and optional JSON-LD. */
 export default function Seo({ title, description, image, type = 'website', jsonLd, noindex = false }) {
   const { pathname } = useLocation();
-  const fullTitle = title ? `${title} | ${site.shortName}` : `${site.shortName} | Lawn Care in Ramona, CA`;
+  const fullTitle = title ? `${title} | ${site.shortName}` : `${site.shortName} | Lawn Care & Landscaping in Gainesville, VA`;
   const url = absoluteUrl(pathname);
   const ogImage = image || `${SITE_URL}/og-image.png`;
   return (
@@ -44,10 +44,9 @@ export function LocalBusinessSchema() {
     description: site.description,
     url: `${SITE_URL}/`,
     telephone: site.phone,
-    email: site.email,
+    ...(site.emailPlaceholder ? {} : { email: site.email }),
     image: `${SITE_URL}/og-image.png`,
     logo: `${SITE_URL}/apple-touch-icon.png`,
-    priceRange: '$$',
     address: {
       '@type': 'PostalAddress',
       streetAddress: a.street,
@@ -57,7 +56,7 @@ export function LocalBusinessSchema() {
       addressCountry: a.country,
     },
     geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
-    areaServed: site.serviceArea.map((s) => ({ '@type': 'Place', name: `${s.name.replace(/ \(.*\)$/, '')}, CA` })),
+    areaServed: site.serviceArea.map((s) => ({ '@type': 'City', name: `${s.name}, VA` })),
     openingHoursSpecification: site.hours
       .filter((h) => h.open)
       .map((h) => ({
@@ -66,7 +65,6 @@ export function LocalBusinessSchema() {
         opens: h.open,
         closes: h.close,
       })),
-    sameAs: site.social.filter((s) => !s.placeholder).map((s) => s.href),
   };
   return (
     <Helmet>

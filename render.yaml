@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: dcnova-backend
+    name: supernova-backend
     runtime: docker
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/health

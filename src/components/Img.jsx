@@ -3,17 +3,18 @@ import { sized, srcSet } from '@/lib/img';
 
 /**
  * Lazy, responsive photo. If an image ever fails to load it is swapped for a
- * branded sun-and-contour gradient, so the layout never shows a broken image.
+ * branded mowing-stripe panel, so the layout never shows a broken image.
  */
 export default function Img({ src, alt, sizes = '100vw', className = '', priority = false, width = 1600, height = 1067, style }) {
   const [failed, setFailed] = useState(false);
   if (!src || failed) {
     return (
       <div
-        role="img"
-        aria-label={alt}
-        style={{ ...style, backgroundImage: 'radial-gradient(circle at 70% 30%, #D4A64A 0 12%, transparent 13%), linear-gradient(160deg, #EDE6D8, #DFD4BF 55%, #536B7A)' }}
-        className={`contours ${className}`}
+        role={alt ? 'img' : undefined}
+        aria-label={alt || undefined}
+        aria-hidden={alt ? undefined : true}
+        style={style}
+        className={`mow bg-loam ${className}`}
       />
     );
   }
@@ -30,7 +31,7 @@ export default function Img({ src, alt, sizes = '100vw', className = '', priorit
       fetchpriority={priority ? 'high' : undefined}
       onError={() => setFailed(true)}
       style={style}
-      className={`bg-adobe-3 object-cover ${className}`}
+      className={`bg-loam object-cover ${className}`}
     />
   );
 }

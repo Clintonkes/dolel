@@ -1,115 +1,115 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Check } from 'lucide-react';
 import Seo from '@/components/Seo';
 import Img from '@/components/Img';
-import { Breadcrumbs, CtaBand, Eyebrow, Reveal, SectionHead, Spark } from '@/components/ui';
-import { services, serviceBySlug } from '@/data/services';
+import { Arrow, Icon, PageHead, Reveal } from '@/components/ui';
+import { services } from '@/data/services';
+import { absoluteUrl } from '@/lib/paths';
+import { site } from '@/config/site';
 
-const symptoms = [
-  { says: 'The lawn is thin, pale or full of weeds', slugs: ['fertilization-weed-control', 'aeration-overseeding'] },
-  { says: 'The water bill keeps climbing', slugs: ['irrigation', 'water-wise-conversions'] },
-  { says: 'There are brown patches in a green lawn', slugs: ['irrigation', 'aeration-overseeding'] },
-  { says: 'Dry grass and brush near the house', slugs: ['brush-clearance'] },
-  { says: 'Hedges are swallowing the windows', slugs: ['hedge-shrub-care'] },
-  { says: 'I just want the yard handled', slugs: ['lawn-mowing', 'seasonal-cleanups'] },
+const NEEDS = [
+  { need: 'The lawn needs cutting every week and I do not want to think about it', slug: 'weekly-lawn-maintenance' },
+  { need: 'My beds are full of weeds and the edges have disappeared', slug: 'bed-care-mulching' },
+  { need: 'The builder’s planting is tired, sparse or dying', slug: 'landscape-design-installation' },
+  { need: 'I want a patio, or my walkway has sunk and heaved', slug: 'hardscape-pavers' },
+  { need: 'Shrubs are covering the windows and the hedge is shapeless', slug: 'hedge-shrub-shaping' },
+  { need: 'There are leaves everywhere and the lawn is underneath them', slug: 'seasonal-cleanups' },
+  { need: 'I manage an HOA, office or retail property', slug: 'commercial-grounds' },
 ];
 
 export default function Services() {
+  const bySlug = Object.fromEntries(services.map((s) => [s.slug, s]));
   return (
     <>
       <Seo
-        title="Lawn Care Services"
-        description="Mowing, fertilization and weed control, aeration, irrigation repair, water-wise conversions, brush clearance, hedge care and seasonal cleanups in Ramona and inland San Diego County."
+        title="Lawn Care & Landscaping Services"
+        description="Weekly lawn maintenance, landscape design and installation, bed care and mulching, hardscape and pavers, hedge shaping, seasonal cleanups and commercial grounds care in Gainesville, VA."
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          itemListElement: services.map((s, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            url: absoluteUrl(`/services/${s.slug}`),
+            name: s.name,
+          })),
+        }}
       />
+      <PageHead
+        index="07"
+        label="Services"
+        title="Seven disciplines. One crew that knows your property."
+        intro="Most clients start with one service and add others as they get to know us. Everything below is done by Supernova, scoped in writing and scheduled around the Virginia seasons."
+      >
+        <Link to="/quote" className="btn-nova">
+          Request an estimate <Arrow />
+        </Link>
+      </PageHead>
 
-      <section className="frame pb-14 pt-10 lg:pt-14">
-        <Breadcrumbs items={[{ label: 'Services' }]} />
-        <div className="mt-10 grid items-end gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-8">
-            <Eyebrow>Services</Eyebrow>
-            <h1 className="mt-5 text-[clamp(2.6rem,7vw,5.6rem)] font-extrabold leading-[0.95]">Everything the yard needs, from turf to fire line.</h1>
+      <section aria-label="All services" className="py-16 sm:py-24">
+        <div className="frame">
+        <div className="grid gap-px border border-rule bg-rule md:grid-cols-2">
+          {services.map((s, i) => (
+            <Reveal as="article" key={s.slug} delay={(i % 2) * 100} className={`group relative flex flex-col bg-night ${i === 0 ? 'md:col-span-2 md:grid md:grid-cols-2' : ''}`}>
+              <div className={`relative overflow-hidden ${i === 0 ? 'aspect-[16/10] md:aspect-auto md:h-full' : 'aspect-[16/10]'}`}>
+                <Img src={s.image} alt={s.alt} sizes={i === 0 ? '(min-width:768px) 50vw, 100vw' : '(min-width:768px) 45vw, 100vw'} className="h-full w-full transition-transform duration-700 group-hover:scale-[1.03]" />
+                <span className="absolute left-0 top-0 bg-nova px-3 py-2 text-xs font-semibold tracking-[0.18em] text-night">{s.no}</span>
+              </div>
+              <div className="flex flex-1 flex-col p-6 sm:p-10">
+                <div className="flex items-start justify-between gap-6">
+                  <h2 className="text-[2rem] sm:text-[2.4rem]">
+                    <Link to={`/services/${s.slug}`} className="after:absolute after:inset-0 hover:text-nova">
+                      {s.name}
+                    </Link>
+                  </h2>
+                  <Icon name={s.icon} className="h-8 w-8 shrink-0 text-nova" />
+                </div>
+                <p className="mt-4 text-bone/75">{s.summary}</p>
+                <ul className="mt-6 space-y-2 text-sm">
+                  {s.includes.slice(0, 3).map((inc) => (
+                    <li key={inc} className="flex gap-3">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-nova" aria-hidden="true" />
+                      {inc}
+                    </li>
+                  ))}
+                </ul>
+                <span className="mt-auto inline-flex items-center gap-2 pt-8 text-[0.8rem] font-semibold uppercase tracking-[0.16em] text-nova">
+                  Service details <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                </span>
+              </div>
+            </Reveal>
+          ))}
+          <div className="on-light flex flex-col justify-between gap-8 bg-nova p-6 text-night sm:p-10 md:col-span-2 md:flex-row md:items-end">
+            <div>
+              <p className="label-plain">Not sure where to start?</p>
+              <p className="mt-4 font-display text-[2rem] leading-tight">Tell us what is bothering you about the property. We will tell you which services fix it.</p>
+            </div>
+            <a href={site.phoneHref} className="btn-ink self-start md:self-auto">Call {site.phoneDisplay}</a>
           </div>
-          <p className="text-lg text-chaparral/80 lg:col-span-4">
-            Book a regular plan or a single job. Each service has its own page with what’s included, when we do it, and answers to common questions.
-          </p>
+        </div>
         </div>
       </section>
 
-      {/* Bento grid of services */}
-      <section className="frame pb-20" aria-label="All services">
-        <ul className="grid auto-rows-[minmax(0,1fr)] gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {services.map((s, i) => {
-            const Icon = s.icon;
-            const big = i === 0 || i === 5;
-            return (
-              <Reveal
-                as="li"
-                key={s.slug}
-                delay={(i % 4) * 60}
-                className={i === 0 ? 'sm:col-span-2 lg:row-span-2' : big ? 'sm:col-span-2' : ''}
-              >
-                <Link
-                  to={`/services/${s.slug}`}
-                  className={`group relative flex h-full min-h-[18rem] flex-col justify-between overflow-hidden rounded-blob border-2 border-chaparral p-6 transition sm:p-7 ${
-                    big ? 'text-adobe' : 'bg-adobe hover:bg-adobe-2'
-                  }`}
-                >
-                  {big && (
-                    <>
-                      <Img src={s.image} alt="" sizes="(min-width:1024px) 50vw, 100vw" className="absolute inset-0 h-full w-full transition duration-700 group-hover:scale-105" />
-                      <span className="absolute inset-0 bg-gradient-to-t from-chaparral via-chaparral/60 to-chaparral/10" aria-hidden="true" />
-                    </>
-                  )}
-                  <span className="relative flex items-start justify-between">
-                    <span className={`grid h-12 w-12 place-items-center rounded-full ${big ? 'bg-poppy text-chaparral' : 'bg-chaparral text-poppy'}`}>
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <ArrowUpRight className="h-6 w-6 transition group-hover:-translate-y-1 group-hover:translate-x-1" aria-hidden="true" />
-                  </span>
-                  <span className="relative mt-10 block">
-                    <span className={`block font-display font-bold ${big ? 'text-3xl sm:text-4xl' : 'text-2xl'}`}>{s.name}</span>
-                    <span className={`mt-3 block ${big ? 'max-w-md text-adobe/85' : 'text-chaparral/75'}`}>{s.summary}</span>
+      <section aria-labelledby="needs-title" className="on-light bg-bone py-20 text-night sm:py-28">
+        <div className="frame grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <p className="label text-nova-deep">Quick finder</p>
+            <h2 id="needs-title" className="mt-5 text-[clamp(2.2rem,4vw,3.4rem)]">If this sounds like your yard…</h2>
+          </div>
+          <ul className="border-t border-rule-light lg:col-span-8">
+            {NEEDS.map((n) => (
+              <li key={n.slug} className="border-b border-rule-light">
+                <Link to={`/services/${n.slug}`} className="group grid gap-2 py-5 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-8">
+                  <span className="text-lg">“{n.need}”</span>
+                  <span className="inline-flex items-center gap-2 text-[0.8rem] font-semibold uppercase tracking-[0.16em] text-nova-deep group-hover:text-night">
+                    {bySlug[n.slug].short} <Arrow />
                   </span>
                 </Link>
-              </Reveal>
-            );
-          })}
-        </ul>
-      </section>
-
-      {/* Symptom finder */}
-      <section className="bg-adobe-2 py-20 lg:py-28" aria-labelledby="symptoms-h">
-        <div className="frame">
-          <SectionHead
-            eyebrow="Not sure where to start?"
-            title={<span id="symptoms-h">Start with what you’re seeing</span>}
-            intro="Find the line that sounds like your yard. We confirm on the walk-through, so there’s no risk in picking the wrong one."
-          />
-          <ul className="mt-12 divide-y-2 divide-chaparral/15 border-y-2 border-chaparral">
-            {symptoms.map((row) => (
-              <li key={row.says} className="grid gap-4 py-6 md:grid-cols-[1fr_auto] md:items-center">
-                <p className="flex items-center gap-3 font-display text-xl font-bold sm:text-2xl">
-                  <Spark className="h-4 w-4 shrink-0 text-poppy" /> “{row.says}”
-                </p>
-                <ul className="flex flex-wrap gap-2">
-                  {row.slugs.map((slug) => {
-                    const s = serviceBySlug(slug);
-                    return (
-                      <li key={slug}>
-                        <Link to={`/services/${slug}`} className="inline-flex items-center gap-1.5 rounded-full bg-chaparral px-4 py-2 text-sm font-semibold text-adobe hover:bg-poppy hover:text-chaparral">
-                          {s.short} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
               </li>
             ))}
           </ul>
         </div>
       </section>
-
-      <CtaBand title="Bundle it into one plan." body="Most clients combine weekly mowing with feeding, irrigation checks and a yearly clearance. One visit day, one monthly bill." />
     </>
   );
 }

@@ -1,101 +1,114 @@
-import { Link } from 'react-router-dom';
-import { ArrowUpRight, Clock, Mail, MapPin, Phone } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import { Mail, MapPin, Phone } from 'lucide-react';
 import { site } from '@/config/site';
+import { services } from '@/data/services';
 import Logo from './Logo';
-import { Placeholder, Spark } from './ui';
+import { Arrow, Ph, StripeRule } from './ui';
+
+const { address: a } = site;
 
 export default function Footer() {
-  const a = site.address;
+  const { pathname } = useLocation();
   const year = new Date().getFullYear();
+  // Home, quote and contact carry their own closing call to action.
+  const hidePrompt = ['/', '/quote', '/contact'].includes(pathname);
   return (
-    <footer className="on-dark relative overflow-hidden bg-chaparral text-adobe">
-      {/* Ridge line: the contour motif at the top of the footer */}
-      <svg viewBox="0 0 1440 80" preserveAspectRatio="none" className="block h-12 w-full text-adobe sm:h-16" aria-hidden="true">
-        <path d="M0 0h1440v34c-120 26-240 40-380 22S820 2 680 12 420 64 280 62 80 30 0 40Z" fill="currentColor" />
-        <path d="M0 52c80-10 200 18 300 18s240-46 380-52 260 40 380 46 260-12 380-30" fill="none" stroke="#D4A64A" strokeWidth="2" />
-      </svg>
+    <footer className="on-light relative bg-bone text-night">
+      {!hidePrompt && (
+        <section aria-labelledby="footer-cta" className="border-b border-rule-light">
+          <div className="frame grid items-end gap-10 py-16 sm:py-24 lg:grid-cols-12">
+            <div className="lg:col-span-8">
+              <p className="label text-nova-deep">The first visit is a walk</p>
+              <h2 id="footer-cta" className="mt-5 text-huge">
+                Let’s walk your grounds together.
+              </h2>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row lg:col-span-4 lg:flex-col lg:items-stretch">
+              <Link to="/quote" className="btn-ink">
+                Request an estimate <Arrow />
+              </Link>
+              <a href={site.phoneHref} className="btn-line">
+                <Phone className="h-4 w-4" aria-hidden="true" /> {site.phoneDisplay}
+              </a>
+            </div>
+          </div>
+        </section>
+      )}
 
-      <div className="frame relative grid gap-12 pb-10 pt-10 lg:grid-cols-12 lg:pt-14">
+      <div className="frame grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <Logo light />
-          <p className="mt-6 max-w-sm text-adobe/75">{site.description}</p>
-          <ul className="mt-6 flex flex-wrap gap-2" aria-label="Social profiles">
-            {site.social.map((s) => (
-              <li key={s.label}>
-                <a
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-full border border-adobe/25 px-3 py-1.5 text-sm hover:border-poppy hover:text-poppy"
-                >
-                  {s.label}
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span className="sr-only">(opens in a new tab{s.placeholder ? ', placeholder link' : ''})</span>
-                </a>
-              </li>
-            ))}
+          <Link to="/" aria-label={`${site.shortName}, home`}>
+            <Logo />
+          </Link>
+          <p className="mt-6 max-w-sm text-night/75">{site.promise} Based in Gainesville, serving western Prince William County.</p>
+          <ul className="mt-6 space-y-3 text-[0.95rem]">
+            <li className="flex gap-3">
+              <MapPin className="mt-1 h-4 w-4 shrink-0" aria-hidden="true" />
+              <address className="not-italic">
+                {a.street}
+                <br />
+                {a.city}, {a.region} {a.postal}
+              </address>
+            </li>
+            <li className="flex gap-3">
+              <Phone className="mt-1 h-4 w-4 shrink-0" aria-hidden="true" />
+              <a href={site.phoneHref} className="link-u">{site.phoneDisplay}</a>
+            </li>
+            <li className="flex flex-wrap items-center gap-3">
+              <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <a href={site.emailHref} className="link-u">{site.email}</a>
+              {site.emailPlaceholder && <Ph />}
+            </li>
           </ul>
-          <p className="mt-3 text-xs text-adobe/75">Social links are placeholders until profiles are live.</p>
         </div>
 
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-5">
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-2 lg:col-span-5">
           {site.footerNav.map((col) => (
             <div key={col.heading}>
-              <h2 className="font-sans text-xs font-semibold uppercase tracking-label text-poppy">{col.heading}</h2>
+              <h2 className="label-plain font-sans text-night/60">{col.heading}</h2>
               <ul className="mt-4 space-y-2.5">
                 {col.links.map((l) => (
                   <li key={l.href}>
-                    <Link to={l.href} className="text-adobe/85 hover:text-poppy hover:underline">
-                      {l.label}
-                    </Link>
+                    <Link to={l.href} className="hover:underline hover:decoration-1 hover:underline-offset-4">{l.label}</Link>
                   </li>
                 ))}
               </ul>
             </div>
           ))}
+          <div className="col-span-2 sm:col-span-3">
+            <h2 className="label-plain font-sans text-night/60">Services</h2>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {services.map((s) => (
+                <li key={s.slug}>
+                  <Link to={`/services/${s.slug}`} className="inline-block border border-rule-light px-3 py-1.5 text-sm transition-colors hover:border-night hover:bg-night hover:text-bone">
+                    {s.short}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </nav>
 
-        <div className="space-y-5 lg:col-span-3">
-          <h2 className="font-sans text-xs font-semibold uppercase tracking-label text-poppy">Reach us</h2>
-          <a href={site.phoneHref} className="flex items-center gap-3 font-display text-2xl font-bold hover:text-poppy">
-            <Phone className="h-5 w-5" aria-hidden="true" /> {site.phoneDisplay}
-          </a>
-          <a href={site.emailHref} className="flex items-center gap-3 break-all hover:text-poppy">
-            <Mail className="h-5 w-5 shrink-0" aria-hidden="true" /> {site.email}
-          </a>
-          <p className="flex gap-3">
-            <MapPin className="mt-1 h-5 w-5 shrink-0" aria-hidden="true" />
-            <span>
-              {a.street}
-              <br />
-              {a.city}, {a.region} {a.postal}
-            </span>
-          </p>
-          <div className="flex gap-3">
-            <Clock className="mt-1 h-5 w-5 shrink-0" aria-hidden="true" />
-            <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
-              {site.hours.map((h) => (
-                <div key={h.label} className="contents">
-                  <dt className="text-adobe/70">{h.short}</dt>
-                  <dd>{h.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-          {site.hoursPlaceholder && <Placeholder className="text-poppy">Hours: placeholder</Placeholder>}
+        <div className="lg:col-span-3">
+          <h2 className="label-plain font-sans text-night/60">Office hours</h2>
+          <dl className="mt-4 text-[0.95rem]">
+            {site.hours.map((h) => (
+              <div key={h.label} className="flex justify-between gap-4 border-b border-rule-light py-2">
+                <dt>{h.label}</dt>
+                <dd className="text-right font-semibold">{h.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
 
-      <div className="frame relative flex flex-col gap-3 border-t border-adobe/15 py-6 text-sm text-adobe/70 sm:flex-row sm:items-center sm:justify-between">
-        <p>
-          © {year} {site.legalName}. {a.city}, {a.county}, California.
-        </p>
-        <p className="flex items-center gap-2">
-          <Link to="/privacy" className="hover:text-poppy">Privacy</Link>
-          <Spark className="h-2 w-2 text-poppy" />
-          <Link to="/terms" className="hover:text-poppy">Terms</Link>
-          <Spark className="h-2 w-2 text-poppy" />
-          <a href="#main" className="hover:text-poppy">Back to top</a>
+      <StripeRule tone="ink" />
+      <div className="frame flex flex-col gap-3 py-6 text-sm text-night/70 sm:flex-row sm:items-center sm:justify-between">
+        <p>© {year} {site.legalName}. All rights reserved.</p>
+        <p className="flex gap-5">
+          <Link to="/privacy" className="hover:text-night hover:underline">Privacy</Link>
+          <Link to="/terms" className="hover:text-night hover:underline">Terms</Link>
+          <a href="#main" className="hover:text-night hover:underline">Top of page</a>
         </p>
       </div>
     </footer>

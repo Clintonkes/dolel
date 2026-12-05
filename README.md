@@ -1,58 +1,54 @@
-# DC Nova LLC
+# Supernova LLC
 
-Marketing site for **DC Nova LLC**, a lawn care company at 1512 San Vicente Rd, Ramona, California (inland San Diego County). Live domain: **https://dcnovallc.com**.
+Marketing site for **Supernova LLC**, a lawn care and landscaping company at 7501 Godfrey St Apt 301, Gainesville, Virginia 20155 (western Prince William County). Phone (571) 247-5677.
 
 - **Frontend**: React 18, Vite, React Router, Tailwind and react-helmet-async, in `src/`. Deployed to GitHub Pages by `.github/workflows/frontend.yml` on every push to `main`.
-- **Backend (optional)**: FastAPI and SQLAlchemy, in `backend/`. Deployable to Render from `render.yaml` and the `Dockerfile`. The site works without it (see *Forms*).
+- **Backend**: FastAPI and SQLAlchemy, in `backend/`. Stores estimate requests and contact messages and sends emails. Deployable to Render from `render.yaml` and the `Dockerfile`.
+
+Repository: https://github.com/Clintonkes/supernova
 
 ## Design system
 
 | | |
 | --- | --- |
-| Identity | Sun-country groundskeeping: water-wise, fire-aware lawn care for the Ramona backcountry |
-| Palette | Cream `#F6F1E8` · Navy `#182B3A` · Slate `#536B7A` · Ochre `#7A5A2C` · **Sun `#D4A64A`** (accent) |
-| Type | Bricolage Grotesque (display) + Instrument Sans (body) |
-| Layout | Editorial · floating pill nav · asymmetric hero · organic shapes (arch frames, pill buttons) |
-| Motif | Topographic contour lines + the four-point “nova spark” (bullets, dividers, loader) |
-| Logo | Nova rising over two ridge contours: `src/components/Logo.jsx`, `public/favicon.svg` |
+| Identity | Estate groundskeeping for the Virginia Piedmont: premium, precise, calm |
+| Palette | Night `#11130F` · Loam `#1D201A` · Bone `#EDE8DC` · Lichen `#A2A893` · **Nova `#D9F04E`** (the one bold accent) |
+| Type | Gloock (display serif) + Hanken Grotesk (body) |
+| Layout | Dark premium · overlay menu · diagonal hero · sharp shapes (square buttons, notched cards) |
+| Motif | Mowing stripes: diagonal bands on the hero, dividers, progress bar, loader, footer and 404 |
+| Logo | Cut-stone diamond holding mowing stripes, with a four-point nova: `src/components/Logo.jsx`, `public/favicon.svg` |
 
 ## Where things live
 
 | What | File |
 | --- | --- |
-| Business details, colours, fonts, nav, hours, service areas, trust signals, form settings | `src/config/site.js` (read by Tailwind and Vite too) |
-| Services (cards and `/services/:slug` detail pages) | `src/data/services.js` |
-| Gallery, testimonials, FAQ, team, credentials, pricing plans | `src/data/content.js` |
+| Business details, colours, fonts, nav, hours, service areas, trust signals, form settings, deploy paths | `src/config/site.js` (Tailwind and Vite read it too) |
+| Services (cards and `/services/:slug` pages) | `src/data/services.js` |
+| Photos, gallery, process, FAQ, team, credentials, pricing, journal posts | `src/data/content.js` |
 | Form submission (the single submit function) | `src/lib/submitForm.js` |
 
 ## Before launch: placeholders to replace
 
-Everything below is marked **Placeholder** on the site:
+Everything below is marked with a dashed **Placeholder** chip on the site:
 
-- **Hours** (`site.hours`, `hoursPlaceholder: true`)
-- **Trust signals**: insurance, re-service promise, years in business, star rating (`site.trust`)
-- **Testimonials**: sample text only. Replace with real, verified reviews (`content.js`)
-- **Team names/photos and credentials** (`content.js`)
-- **Prices** in the pricing table and starting rates (`content.js`)
-- **Social links** (`site.social`)
-- The founder’s quote on `/about`
+- **Email address**: none was supplied. `site.email` is `hello@supernovallc.com` with `emailPlaceholder: true`. Set the real address and flip the flag (it is then also added to the JSON-LD). Set `ADMIN_EMAIL` on the backend too.
+- **Trust signals**: insurance, workmanship guarantee terms, years in business, star rating (`site.trust`)
+- **Team** names, roles, bios and photos; **credentials** (`content.js`)
+- **Company story** details on `/about`
+- **Legal pages**: have them reviewed before launch
 
-The photos are verified Pexels images used as representative photography until DC Nova job photos are available.
+Photos are verified Pexels images used as representative photography until Supernova job photos are available. Maintenance plan prices are deliberately not published; the pricing page explains how quotes work.
 
 ## Routes
 
-`/`, `/about`, `/services`, `/services/:slug` (8 services), `/pricing`, `/gallery`, `/service-areas`, `/testimonials`, `/faq`, `/quote`, `/contact`, `/privacy`, `/terms`, and a custom 404. `sitemap.xml` and `robots.txt` are generated at build time from the `routes` list in `src/config/site.js`.
+`/`, `/about`, `/services`, `/services/:slug` (7 services), `/pricing`, `/gallery`, `/service-areas`, `/faq`, `/blog`, `/blog/:slug` (2 posts), `/quote`, `/contact`, `/privacy`, `/terms`, and a custom 404. `sitemap.xml` and `robots.txt` are generated at build time from `routes` in `src/config/site.js`.
 
 ## Forms
 
-Both forms validate in the browser, show a loading state and finish on a success screen. They go through one function, `submitForm()` in `src/lib/submitForm.js`:
+Both forms validate in the browser, show a loading state and finish on a success screen. They go through `submitForm()` in `src/lib/submitForm.js`:
 
-- **`VITE_API_URL` not set** (default): placeholder mode. The function waits about a second and resolves successfully. Nothing is stored or sent.
-- **`VITE_API_URL` set**: the quote wizard posts to `/api/bookings` and the contact form to `/api/contacts` on the FastAPI backend.
-
-To use a different service (Formspree, a CRM webhook, etc.), change only `submitForm()`.
-
-> Note: if your local `.env` sets `VITE_API_URL=http://localhost:8000`, the forms show an error unless the backend is running. Remove the value, or start the backend.
+- **`VITE_API_URL` set**: the estimate wizard posts to `/api/bookings` and the contact form to `/api/contacts` on the FastAPI backend. Wizard answers that have no dedicated column (property type, condition, hardscape details, mulch, budget, HOA, preferred contact) are written into `notes`.
+- **`VITE_API_URL` not set**: placeholder mode. The function waits about a second and resolves successfully. Nothing is stored or sent.
 
 ## Local development
 
@@ -60,10 +56,10 @@ To use a different service (Formspree, a CRM webhook, etc.), change only `submit
 npm install
 npm run dev        # http://localhost:5173
 npm run lint
-npm run build && npm run preview
+npm run build && npm run preview   # http://localhost:4173
 ```
 
-Optional backend:
+Backend (needed when `.env` sets `VITE_API_URL=http://localhost:8000`):
 
 ```bash
 cd backend
@@ -72,20 +68,24 @@ pip install -r requirements.txt
 ADMIN_PASSWORD=devpass123 uvicorn main:app --reload   # http://localhost:8000/docs
 ```
 
-## Deploying (GitHub Pages + dcnovallc.com)
+## Deploying
+
+### Frontend (GitHub Pages, works on github.io and a custom domain)
 
 1. Repo → Settings → Pages → Source: **GitHub Actions**.
 2. Repo → Settings → Secrets and variables → Actions → **Variables**:
-   - `CUSTOM_DOMAIN` = `dcnovallc.com` (canonical URLs, Open Graph, sitemap, CNAME)
-   - `VITE_API_URL` = backend URL (optional)
-3. At the domain registrar, add DNS records:
-   - `A` records for `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - `CNAME` for `www`: `clintonkes.github.io`
-4. Repo → Settings → Pages → **Custom domain**: `dcnovallc.com`, then tick **Enforce HTTPS** once the certificate is issued.
-5. Push to `main`.
+   - `VITE_API_URL` = the Render backend URL, e.g. `https://supernova-backend.onrender.com`
+   - `CUSTOM_DOMAIN` = e.g. `supernovallc.com` (optional; sets canonical URLs, Open Graph, sitemap and writes `CNAME`)
+3. Push to `main`.
 
-The same build also works at `https://clintonkes.github.io/dcnova/`: the router base and asset URLs are resolved at runtime (`src/lib/paths.js`, `vite.config.js`), and `public/404.html` handles deep links.
+Without a custom domain the site is served at `https://clintonkes.github.io/supernova/`. One build works there and at a domain root: the router base is detected at runtime (`src/lib/paths.js`), assets use relative URLs (`base: './'`), and `public/404.html` + the script at the end of `index.html` restore deep links. If you rename the repo, update `site.deploy` and `REPO` in `public/404.html`.
 
-### Backend (optional, Render)
+For a custom domain, add DNS records at the registrar:
+- `A` records for `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+- `CNAME` for `www`: `clintonkes.github.io`
 
-Render → New → Blueprint → pick this repo; it creates `dcnova-backend` from `render.yaml`. Set `DATABASE_URL`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and optionally `RESEND_API_KEY`/`EMAIL_FROM`. `https://dcnovallc.com` and `https://www.dcnovallc.com` are already allowed for CORS in `backend/main.py`.
+Then Settings → Pages → **Custom domain**, and tick **Enforce HTTPS** once the certificate is issued.
+
+### Backend (Render)
+
+Render → New → Blueprint → pick this repo; it creates `supernova-backend` from `render.yaml`. Set `DATABASE_URL`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and optionally `RESEND_API_KEY`/`EMAIL_FROM`. `https://clintonkes.github.io` is already allowed for CORS; once the custom domain is live, add it via `CORS_ORIGINS` (e.g. `https://supernovallc.com,https://www.supernovallc.com`).

@@ -6,13 +6,13 @@ logger = logging.getLogger(__name__)
 
 # Email configuration: Resend API
 RESEND_API_KEY = os.getenv("RESEND_API_KEY")
-EMAIL_FROM = os.getenv("EMAIL_FROM", "DC Nova LLC <onboarding@resend.dev>")
+EMAIL_FROM = os.getenv("EMAIL_FROM", "Supernova LLC <onboarding@resend.dev>")
 EMAIL_ENABLED = bool(RESEND_API_KEY)
 
-BUSINESS_NAME = "DC NOVA"
-BUSINESS_LOCATION = "RAMONA, CA"
-PINE = "#121410"
-GOLD = "#55601a"
+BUSINESS_NAME = "SUPERNOVA"
+BUSINESS_LOCATION = "GAINESVILLE, VA"
+PINE = "#11130F"
+GOLD = "#4A5410"
 
 
 def send_email(to_email: str, subject: str, html_body: str, reply_to: str = None) -> bool:
@@ -59,7 +59,7 @@ def _details(rows: list[tuple[str, str]]) -> str:
     )
 
 
-def _layout(heading: str, body: str, header_tagline: str = "LAWN & LANDSCAPE", reference: str = None) -> str:
+def _layout(heading: str, body: str, header_tagline: str = "GROUNDS & LANDSCAPE", reference: str = None) -> str:
     ref_html = f'<div class="ref">REF · {_e(reference)}</div>' if reference else ""
     return f"""
     <!DOCTYPE html>
@@ -70,7 +70,7 @@ def _layout(heading: str, body: str, header_tagline: str = "LAWN & LANDSCAPE", r
             .container {{ max-width: 600px; margin: 0 auto; background: white; border: 1px solid #ddd5c4; border-radius: 2px; overflow: hidden; }}
             .header {{ background: {PINE}; padding: 40px; text-align: center; }}
             .header h1 {{ color: #ffffff; font-family: Georgia, 'Times New Roman', serif; font-size: 28px; font-weight: 600; letter-spacing: 2px; margin: 0; }}
-            .header p {{ color: #d7f25c; font-size: 11px; letter-spacing: 3px; margin-top: 8px; }}
+            .header p {{ color: #D9F04E; font-size: 11px; letter-spacing: 3px; margin-top: 8px; }}
             .body {{ padding: 40px; }}
             .body h2 {{ color: {PINE}; font-size: 22px; font-weight: 600; margin-bottom: 20px; }}
             .body p {{ color: #2a2620; line-height: 1.7; font-size: 15px; }}
@@ -106,7 +106,7 @@ def _layout(heading: str, body: str, header_tagline: str = "LAWN & LANDSCAPE", r
 def booking_confirmation_html(name: str, reference: str, address: str, service: str = None, frequency: str = None, preferred_date=None, preferred_time: str = None) -> str:
     date_display = preferred_date.strftime("%B %-d, %Y") if preferred_date else "To be scheduled"
     body = f"""
-        <p>Your quote request has been received. The owner reviews every request personally and will contact you within one business day to arrange a free on-site walk-through.</p>
+        <p>Your estimate request has been received. We review every request personally and will contact you within one business day to arrange a free walk-through of your property.</p>
         <div class="details">
             {_details([
                 ("Service", service or "To be determined"),
@@ -117,7 +117,7 @@ def booking_confirmation_html(name: str, reference: str, address: str, service: 
                 ("Status", "Pending Review"),
             ])}
         </div>
-        <p>Thank you for considering DC Nova for your property.</p>
+        <p>Thank you for considering Supernova for your grounds.</p>
     """
     return _layout(f"Thank you, {_e(name)}.", body, reference=reference)
 
@@ -139,7 +139,7 @@ def booking_admin_notification_html(booking) -> str:
         </div>
         <p>Reply to this email to respond to the customer directly.</p>
     """
-    return _layout(f"New quote request from {_e(booking.name)}", body, header_tagline="NEW QUOTE REQUEST", reference=booking.reference)
+    return _layout(f"New estimate request from {_e(booking.name)}", body, header_tagline="NEW ESTIMATE REQUEST", reference=booking.reference)
 
 
 def booking_status_html(name: str, reference: str, status: str, address: str) -> str:
@@ -152,7 +152,7 @@ def booking_status_html(name: str, reference: str, status: str, address: str) ->
         "confirmed": "Your service request has been <strong>confirmed</strong>. We look forward to caring for your property.",
         "approved": "Your service request has been <strong>approved</strong>. Our team will contact you shortly to schedule your first visit.",
         "cancelled": "Your service request has been <strong>cancelled</strong>. If you believe this is an error, please contact us.",
-        "completed": "Your service has been <strong>completed</strong>. Thank you for trusting DC Nova with your property.",
+        "completed": "Your service has been <strong>completed</strong>. Thank you for trusting Supernova with your property.",
     }
 
     status_colors = {

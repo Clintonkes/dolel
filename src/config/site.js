@@ -1,108 +1,110 @@
 /**
- * DC Nova LLC: single source of truth.
+ * Supernova LLC: single source of truth.
  * Business details, brand colours, fonts, navigation and form settings all
- * live here. tailwind.config.js and vite.config.js read this file too, so a
- * change here flows through the whole site (plus sitemap and JSON-LD) on the
- * next build. Keep this file free of imports: Node loads it at build time.
+ * live here. tailwind.config.js and vite.config.js import this file as well,
+ * so a change here flows through the whole site (plus sitemap and JSON-LD) on
+ * the next build. Keep this file free of imports: Node loads it at build time.
  */
 
 export const site = {
-  name: 'DC Nova LLC',
-  shortName: 'DC Nova',
-  legalName: 'DC Nova LLC',
-  industry: 'Lawn care',
-  tagline: 'Lawn care for the Ramona backcountry',
-  promise: 'Healthy lawns, lean water bills, clean fire lines.',
+  name: 'Supernova LLC',
+  shortName: 'Supernova',
+  legalName: 'Supernova LLC',
+  industry: 'Lawn care & landscaping',
+  tagline: 'Grounds kept to an estate standard',
+  promise: 'Lawns, beds and stonework kept with the care of a private estate.',
   description:
-    'DC Nova is a lawn care company in Ramona, California. Mowing, fertilization, aeration, irrigation repair, water-wise conversions and defensible-space brush clearance across inland San Diego County.',
+    'Supernova LLC is a lawn care and landscaping company in Gainesville, Virginia: weekly lawn maintenance, landscape design and installation, bed care and mulching, hardscape and paver work, hedge shaping, seasonal cleanups and commercial grounds care across western Prince William County.',
 
-  phone: '+1 (760) 315-2870',
-  phoneDisplay: '(760) 315-2870',
-  phoneHref: 'tel:+17603152870',
-  email: 'dcnovallc@proton.me',
-  emailHref: 'mailto:dcnovallc@proton.me',
+  phone: '+1 (571) 247-5677',
+  phoneDisplay: '(571) 247-5677',
+  phoneHref: 'tel:+15712475677',
+  /** PLACEHOLDER email: no address was supplied. Owner to confirm before launch. */
+  email: 'hello@supernovallc.com',
+  emailPlaceholder: true,
+  get emailHref() {
+    return `mailto:${this.email}`;
+  },
 
   address: {
-    street: '1512 San Vicente Rd',
-    city: 'Ramona',
-    region: 'CA',
-    postal: '92065',
+    street: '7501 Godfrey St Apt 301',
+    city: 'Gainesville',
+    region: 'VA',
+    postal: '20155-4804',
     country: 'US',
-    county: 'San Diego County',
+    county: 'Prince William County',
   },
-  // Approximate location of the street address, used for JSON-LD geo only.
-  geo: { lat: 33.0303, lng: -116.8698 },
-  timeZone: 'America/Los_Angeles',
+  // Approximate centre of Gainesville, VA 20155. Used for JSON-LD geo only.
+  geo: { lat: 38.7957, lng: -77.6139 },
+  timeZone: 'America/New_York',
 
-  /** PLACEHOLDER hours: owner to confirm before launch. */
-  hoursPlaceholder: true,
   hours: [
-    { label: 'Monday to Friday', short: 'Mon–Fri', days: ['Mo', 'Tu', 'We', 'Th', 'Fr'], open: '07:00', close: '17:00', value: '7:00 am – 5:00 pm' },
-    { label: 'Saturday', short: 'Sat', days: ['Sa'], open: '08:00', close: '13:00', value: '8:00 am – 1:00 pm' },
+    { label: 'Monday – Friday', short: 'Mon–Fri', days: ['Mo', 'Tu', 'We', 'Th', 'Fr'], open: '08:00', close: '18:00', value: '8:00 am – 6:00 pm' },
+    { label: 'Saturday', short: 'Sat', days: ['Sa'], open: '09:00', close: '14:00', value: '9:00 am – 2:00 pm' },
     { label: 'Sunday', short: 'Sun', days: ['Su'], open: null, close: null, value: 'Closed' },
   ],
 
-  /** Service area. Distances are approximate road miles from the Ramona yard. */
+  /**
+   * Service area. Distances are approximate road miles from Gainesville.
+   * ring 1 = weekly routes, ring 2 = weekly routes on set days, ring 3 = projects.
+   */
   serviceArea: [
-    { name: 'Ramona', slug: 'ramona', distance: 0, zone: 'core', note: 'Home yard. Weekly routes run every weekday.' },
-    { name: 'San Diego Country Estates', slug: 'sdce', distance: 5, zone: 'core', note: 'Weekly routes, slopes and HOA frontages.' },
-    { name: 'Santa Ysabel', slug: 'santa-ysabel', distance: 14, zone: 'extended', note: 'Acreage, brush clearance and seasonal visits.' },
-    { name: 'Poway', slug: 'poway', distance: 15, zone: 'extended', note: 'Maintenance routes and water-wise conversions.' },
-    { name: 'Escondido (east)', slug: 'escondido', distance: 17, zone: 'extended', note: 'Maintenance routes and irrigation work.' },
-    { name: 'Lakeside', slug: 'lakeside', distance: 18, zone: 'extended', note: 'Defensible space and seasonal cleanups.' },
-    { name: 'Rancho Bernardo', slug: 'rancho-bernardo', distance: 19, zone: 'extended', note: 'Irrigation tune-ups and turf replacement.' },
-    { name: 'Valley Center', slug: 'valley-center', distance: 22, zone: 'project', note: 'Projects and brush clearance by arrangement.' },
-    { name: 'Julian', slug: 'julian', distance: 23, zone: 'project', note: 'Fire-season clearance and fall cleanups by arrangement.' },
-  ],
-
-  social: [
-    { label: 'Instagram', href: 'https://www.instagram.com/', placeholder: true },
-    { label: 'Facebook', href: 'https://www.facebook.com/', placeholder: true },
-    { label: 'Google Business Profile', href: 'https://www.google.com/business/', placeholder: true },
-    { label: 'Nextdoor', href: 'https://nextdoor.com/', placeholder: true },
+    { name: 'Gainesville', slug: 'gainesville', miles: 0, ring: 1, note: 'Home base. Maintenance crews are on Gainesville streets every weekday.' },
+    { name: 'Haymarket', slug: 'haymarket', miles: 4, ring: 1, note: 'Weekly routes, HOA communities and larger lots off Route 15.' },
+    { name: 'Linton Hall', slug: 'linton-hall', miles: 5, ring: 1, note: 'Weekly maintenance, bed care and paver patios.' },
+    { name: 'Bristow', slug: 'bristow', miles: 7, ring: 1, note: 'Weekly maintenance and landscape installs in newer neighborhoods.' },
+    { name: 'Catharpin', slug: 'catharpin', miles: 6, ring: 2, note: 'Acreage mowing, fence-line trimming and seasonal cleanups.' },
+    { name: 'Manassas', slug: 'manassas', miles: 9, ring: 2, note: 'Residential and commercial grounds on scheduled route days.' },
+    { name: 'Nokesville', slug: 'nokesville', miles: 11, ring: 2, note: 'Larger properties, hedges and fall leaf removal.' },
+    { name: 'Centreville', slug: 'centreville', miles: 12, ring: 2, note: 'Maintenance routes and commercial frontages.' },
+    { name: 'Warrenton', slug: 'warrenton', miles: 14, ring: 3, note: 'Design-build projects, hardscape and estate cleanups by arrangement.' },
+    { name: 'Chantilly', slug: 'chantilly', miles: 17, ring: 3, note: 'Commercial grounds contracts and landscape projects.' },
   ],
 
   announcement: {
-    text: 'Fire-season brush clearance is booking now for Ramona and the backcountry.',
-    linkLabel: 'Get on the schedule',
-    href: '/services/brush-clearance',
+    text: 'Fall aeration, overseeding and leaf removal routes are filling for Gainesville and Haymarket.',
+    linkLabel: 'Reserve a slot',
+    href: '/quote',
   },
 
   /** Brand palette. Tailwind utilities are generated from these names. */
   colors: {
-    adobe: '#F6F1E8', // canvas: warm cream
-    chaparral: '#182B3A', // ink: deep navy
-    sage: '#536B7A', // secondary text, rules
-    manzanita: '#7A5A2C', // sun-warmed ochre
-    poppy: '#D4A64A', // golden accent
+    night: '#11130F', // canvas: field at night
+    loam: '#1D201A', // raised surfaces on dark
+    bone: '#EDE8DC', // light canvas and text on dark
+    lichen: '#A2A893', // secondary text, rules
+    nova: '#D9F04E', // the one bold accent
   },
 
   fonts: {
-    display: 'Bricolage Grotesque',
-    body: 'Instrument Sans',
+    display: 'Gloock',
+    body: 'Hanken Grotesk',
     googleHref:
-      'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap',
+      'https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap',
   },
 
+  /** Primary navigation (overlay menu, numbered). */
   nav: [
-    { label: 'Services', href: '/services' },
-    { label: 'Pricing', href: '/pricing' },
-    { label: 'Work', href: '/gallery' },
-    { label: 'Areas', href: '/service-areas' },
-    { label: 'About', href: '/about' },
+    { label: 'Services', href: '/services', note: 'Seven disciplines, one crew' },
+    { label: 'Our work', href: '/gallery', note: 'Lawns, beds and stone' },
+    { label: 'Pricing', href: '/pricing', note: 'How quotes are built' },
+    { label: 'Service areas', href: '/service-areas', note: 'Western Prince William and beyond' },
+    { label: 'About', href: '/about', note: 'Who looks after your grounds' },
+    { label: 'Journal', href: '/blog', note: 'Seasonal notes for Virginia yards' },
+    { label: 'Contact', href: '/contact', note: 'Ask a question' },
   ],
 
   footerNav: [
     {
       heading: 'Company',
       links: [
-        { label: 'About DC Nova', href: '/about' },
+        { label: 'About Supernova', href: '/about' },
         { label: 'Our work', href: '/gallery' },
-        { label: 'Testimonials', href: '/testimonials' },
+        { label: 'Journal', href: '/blog' },
       ],
     },
     {
-      heading: 'Lawn care',
+      heading: 'Grounds care',
       links: [
         { label: 'All services', href: '/services' },
         { label: 'Pricing', href: '/pricing' },
@@ -113,7 +115,7 @@ export const site = {
     {
       heading: 'Start here',
       links: [
-        { label: 'Get a quote', href: '/quote' },
+        { label: 'Request an estimate', href: '/quote' },
         { label: 'Contact', href: '/contact' },
         { label: 'Privacy policy', href: '/privacy' },
         { label: 'Terms of service', href: '/terms' },
@@ -130,25 +132,30 @@ export const site = {
     apiUrl: '',
     endpoints: { quote: '/api/bookings', contact: '/api/contacts' },
     timeoutMs: 75000,
+    // Render's free tier can take a while to wake; tell the visitor after this long.
     slowNoticeMs: 6000,
     minMessageLength: 15,
-    replyPromise: 'A real person at DC Nova reads every message and replies within one business day.',
+    referencePrefix: 'SNV',
+    replyPromise: 'Every message is read by a person at Supernova and answered within one business day.',
   },
 
   /** Trust signals. Everything marked placeholder must be confirmed by the owner. */
   trust: [
-    { key: 'insured', label: 'Licensed & insured', detail: 'Certificates on request', placeholder: true },
-    { key: 'guarantee', label: '48-hour re-service promise', detail: 'Missed a spot? We return free', placeholder: true },
-    { key: 'years', label: '[X] years in Ramona', detail: 'Owner to confirm', placeholder: true },
-    { key: 'stars', label: '[X.X] ★ average rating', detail: 'Link verified reviews', placeholder: true },
+    { key: 'insured', label: 'Licensed & insured', detail: 'Certificate of insurance on request', placeholder: true },
+    { key: 'guarantee', label: 'Workmanship guarantee', detail: 'Owner to confirm terms', placeholder: true },
+    { key: 'years', label: '[X] years in Prince William', detail: 'Owner to confirm', placeholder: true },
+    { key: 'stars', label: '[X.X] ★ client rating', detail: 'Link verified reviews', placeholder: true },
   ],
 
   deploy: {
-    // GitHub Pages project path. The router and 404.html use this so one build
-    // works on https://clintonkes.github.io/dcnova/ and on the custom domain.
-    repoBase: 'dcnova',
-    githubUrl: 'https://clintonkes.github.io/dcnova',
-    domain: 'https://dcnovallc.com',
+    // GitHub Pages project path. The router and public/404.html use this so
+    // one build works on https://clintonkes.github.io/supernova/ and at the
+    // root of a custom domain.
+    repoBase: 'supernova',
+    githubUrl: 'https://clintonkes.github.io/supernova',
+    // Custom domain (e.g. 'https://supernovallc.com'). Leave empty until the
+    // domain is live; the CUSTOM_DOMAIN repo variable overrides it at build.
+    domain: '',
   },
 };
 
@@ -157,19 +164,20 @@ export const routes = [
   '/',
   '/about',
   '/services',
-  '/services/lawn-mowing',
-  '/services/fertilization-weed-control',
-  '/services/aeration-overseeding',
-  '/services/irrigation',
-  '/services/water-wise-conversions',
-  '/services/brush-clearance',
-  '/services/hedge-shrub-care',
+  '/services/weekly-lawn-maintenance',
+  '/services/landscape-design-installation',
+  '/services/bed-care-mulching',
+  '/services/hardscape-pavers',
+  '/services/hedge-shrub-shaping',
   '/services/seasonal-cleanups',
+  '/services/commercial-grounds',
   '/pricing',
   '/gallery',
   '/service-areas',
-  '/testimonials',
   '/faq',
+  '/blog',
+  '/blog/aerate-overseed-tall-fescue-northern-virginia',
+  '/blog/mulch-depth-timing-volcano-problem',
   '/quote',
   '/contact',
   '/privacy',

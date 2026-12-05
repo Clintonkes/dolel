@@ -1,81 +1,96 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AlertCircle, ArrowRight, ArrowUpRight, Clock, Loader2, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
+import { AlertCircle, ArrowRight, Check, Clock, Mail, MapPin, Phone } from 'lucide-react';
 import Seo from '@/components/Seo';
-import { Breadcrumbs, Placeholder, Spark } from '@/components/ui';
-import { Mark } from '@/components/Logo';
+import { Loading, Ph } from '@/components/ui';
 import { site } from '@/config/site';
-import { useOpenNow } from '@/lib/hooks';
 import { submitForm } from '@/lib/submitForm';
-import { formatPhone, isEmail, isPhone } from '@/lib/validate';
+import { formatPhone, isEmail, isPhone, required } from '@/lib/validate';
+import { useOpenNow } from '@/lib/hooks';
 
-const TOPICS = ['General question', 'I’m an existing client', 'Billing', 'Feedback', 'Work with us'];
-const empty = { name: '', email: '', phone: '', topic: TOPICS[0], message: '', website: '' };
+const TOPICS = ['General question', 'Existing client', 'Feedback on a visit', 'Commercial or HOA enquiry', 'Careers', 'Something else'];
+const { minMessageLength } = site.formSettings;
+const a = site.address;
 
+function validate(f) {
+  const e = {};
+  if (!required(f.name)) e.name = 'Please enter your name.';
+  if (!isEmail(f.email)) e.email = 'Please enter a valid email address.';
+  if (f.phone && !isPhone(f.phone)) e.phone = 'Enter a 10-digit US number, or leave this blank.';
+  if (String(f.message).trim().length < minMessageLength) e.message = `Please write at least ${minMessageLength} characters.`;
+  return e;
+}
+
+/** Stylised location card standing in for an embedded map. */
 function MapPlaceholder() {
-  const a = site.address;
   const q = encodeURIComponent(`${a.street}, ${a.city}, ${a.region} ${a.postal}`);
   return (
-    <div className="relative overflow-hidden rounded-blob border-2 border-chaparral bg-adobe-2">
-      <svg viewBox="0 0 400 260" className="block h-auto w-full" role="img" aria-label={`Stylized map placeholder showing ${a.street}, ${a.city}`}>
-        <rect width="400" height="260" fill="#EDE6D8" />
-        <g fill="none" stroke="#182B3A" strokeOpacity=".12" strokeWidth="1.2">
-          {Array.from({ length: 9 }).map((_, i) => (
-            <path key={i} d={`M-10 ${40 + i * 26}c70-30 120-40 190-18s120 32 230-10`} />
-          ))}
+    <figure className="relative overflow-hidden border border-rule bg-night-2">
+      <svg viewBox="0 0 600 340" className="h-auto w-full" aria-hidden="true">
+        <defs>
+          <pattern id="cm" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(25)">
+            <rect width="9" height="18" fill="#EDE8DC" opacity=".03" />
+          </pattern>
+        </defs>
+        <rect width="600" height="340" fill="url(#cm)" />
+        <g fill="none" stroke="#34392E" strokeWidth="10" strokeLinecap="round">
+          <path d="M-20 250 C120 230 220 190 320 180 S520 150 640 90" />
+          <path d="M180 -20 C200 80 230 160 260 360" />
         </g>
-        <path d="M0 150 C80 140 140 120 200 128 S320 160 400 140" stroke="#F6F1E8" strokeWidth="14" fill="none" />
-        <path d="M0 150 C80 140 140 120 200 128 S320 160 400 140" stroke="#536B7A" strokeWidth="1.5" strokeDasharray="8 8" fill="none" />
-        <path d="M210 0 C205 60 200 100 200 128 S196 200 186 260" stroke="#F6F1E8" strokeWidth="10" fill="none" />
-        <text x="18" y="140" fontSize="11" fontWeight="600" fill="#182B3A" opacity=".7">Main St / SR-67</text>
-        <text x="216" y="40" fontSize="11" fontWeight="600" fill="#182B3A" opacity=".7">San Vicente Rd</text>
-        <circle cx="203" cy="160" r="22" fill="#D4A64A" opacity=".25" />
-        <path d="M203 168c-10-12-16-20-16-28a16 16 0 1 1 32 0c0 8-6 16-16 28Z" fill="#182B3A" />
-        <circle cx="203" cy="140" r="6" fill="#D4A64A" />
+        <g fill="none" stroke="#272B23" strokeWidth="4">
+          <path d="M40 40 L560 300" />
+          <path d="M420 -10 L380 360" />
+          <path d="M-10 120 L610 140" />
+        </g>
+        <text x="40" y="236" fill="#A2A893" fontSize="12" fontFamily="Hanken Grotesk, sans-serif" letterSpacing="2">US-29</text>
+        <text x="270" y="40" fill="#A2A893" fontSize="12" fontFamily="Hanken Grotesk, sans-serif" letterSpacing="2" transform="rotate(80 270 40)">RTE 15</text>
+        <g transform="translate(330 170)">
+          <circle r="34" fill="#D9F04E" opacity=".12" />
+          <path d="M0 -18 4 -4 18 0 4 4 0 18 -4 4 -18 0 -4 -4Z" fill="#D9F04E" />
+        </g>
       </svg>
-      <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-adobe/95 p-3 text-sm">
-        <span className="font-semibold">{a.street}, {a.city}</span>
-        <a href={`https://www.google.com/maps/search/?api=1&query=${q}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold link-u">
-          Open in Maps <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          <span className="sr-only">(opens in a new tab)</span>
+      <figcaption className="flex flex-wrap items-center justify-between gap-3 border-t border-rule p-4 text-sm">
+        <span className="text-lichen">Map placeholder · {a.city}, {a.region}</span>
+        <a href={`https://www.google.com/maps/search/?api=1&query=${q}`} target="_blank" rel="noopener noreferrer" className="link-u">
+          Open in Google Maps<span className="sr-only"> (opens in a new tab)</span>
         </a>
-      </div>
-      <span className="absolute right-3 top-3"><Placeholder className="bg-adobe text-manzanita">Map placeholder</Placeholder></span>
-    </div>
+      </figcaption>
+    </figure>
   );
 }
 
 export default function Contact() {
-  const [d, setD] = useState(empty);
+  const [f, setF] = useState({ name: '', email: '', phone: '', subject: TOPICS[0], message: '' });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle');
   const [serverError, setServerError] = useState('');
-  const { open, today } = useOpenNow(site.hours);
-  const min = site.formSettings.minMessageLength;
+  const { open } = useOpenNow(site.hours, site.timeZone);
 
-  const set = (k) => (e) => {
+  const on = (k) => (e) => {
     const v = k === 'phone' ? formatPhone(e.target.value) : e.target.value;
-    setD((x) => ({ ...x, [k]: v }));
+    setF((p) => ({ ...p, [k]: v }));
     if (errors[k]) setErrors((x) => ({ ...x, [k]: undefined }));
   };
 
-  const onSubmit = async (e) => {
+  const submit = async (e) => {
     e.preventDefault();
-    if (d.website) return; // honeypot
-    const errs = {};
-    if (d.name.trim().length < 2) errs.name = 'Enter your name.';
-    if (!isEmail(d.email)) errs.email = 'Enter a valid email address.';
-    if (d.phone && !isPhone(d.phone)) errs.phone = 'Enter a 10-digit number, or leave it blank.';
-    if (d.message.trim().length < min) errs.message = `Tell us a little more (at least ${min} characters).`;
+    const errs = validate(f);
     setErrors(errs);
-    if (Object.keys(errs).length) {
-      document.getElementById(`c-${Object.keys(errs)[0]}`)?.focus();
+    const firstBad = Object.keys(errs)[0];
+    if (firstBad) {
+      document.getElementById(`c-${firstBad}`)?.focus();
       return;
     }
     setStatus('sending');
     setServerError('');
     try {
-      await submitForm('contact', { name: d.name.trim(), email: d.email.trim(), phone: d.phone.trim() || null, subject: d.topic, message: d.message.trim() });
+      await submitForm('contact', {
+        name: f.name.trim(),
+        email: f.email.trim(),
+        phone: f.phone || null,
+        subject: f.subject,
+        message: f.message.trim(),
+      });
       setStatus('done');
     } catch (err) {
       setServerError(err.message);
@@ -83,12 +98,24 @@ export default function Contact() {
     }
   };
 
-  const field = (k, label, props = {}) => (
+  const field = (k, label, props = {}, opt = false) => (
     <div>
-      <label htmlFor={`c-${k}`} className="field-label">{label}</label>
-      <input id={`c-${k}`} value={d[k]} onChange={set(k)} aria-invalid={!!errors[k]} aria-describedby={errors[k] ? `c-${k}-err` : undefined} className="field" {...props} />
+      <label htmlFor={`c-${k}`} className="mb-2 block text-sm font-semibold">
+        {label} {opt && <span className="font-normal text-night/55">(optional)</span>}
+      </label>
+      <input
+        id={`c-${k}`}
+        className="box-field"
+        value={f[k]}
+        onChange={on(k)}
+        aria-invalid={errors[k] ? 'true' : undefined}
+        aria-describedby={errors[k] ? `c-${k}-err` : undefined}
+        {...props}
+      />
       {errors[k] && (
-        <p id={`c-${k}-err`} className="field-error"><AlertCircle className="h-4 w-4" aria-hidden="true" /> {errors[k]}</p>
+        <p id={`c-${k}-err`} className="mt-2 flex items-center gap-1.5 text-sm font-medium text-ember-deep">
+          <AlertCircle className="h-4 w-4" aria-hidden="true" /> {errors[k]}
+        </p>
       )}
     </div>
   );
@@ -96,156 +123,148 @@ export default function Contact() {
   return (
     <>
       <Seo
-        title="Contact"
-        description={`Call ${site.phoneDisplay} or email ${site.email}. DC Nova lawn care, ${site.address.street}, Ramona, CA ${site.address.postal}. Hours, directions and a quick message form.`}
+        title="Contact Supernova LLC"
+        description={`Call ${site.phoneDisplay} or send a message to Supernova LLC, lawn care and landscaping in Gainesville, VA. Office hours Mon–Fri 8–6, Sat 9–2.`}
       />
 
-      <section className="frame pb-10 pt-10 lg:pt-14">
-        <Breadcrumbs items={[{ label: 'Contact' }]} />
-        <div className="mt-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <h1 className="text-[clamp(2.6rem,7vw,5.4rem)] font-extrabold leading-[0.95]">Say hello.</h1>
-          <p className="max-w-md text-lg text-chaparral/80">
-            Quick question, existing account or feedback? Use the form or reach us directly. Looking for a price? The{' '}
-            <Link to="/quote" className="link-u font-semibold">quote form</Link> gets you one faster.
+      <div className="grid lg:grid-cols-2">
+        {/* Left: direct lines, dark */}
+        <section aria-labelledby="contact-title" className="mow px-4 py-14 sm:px-10 sm:py-20 lg:px-16 xl:pl-[max(3rem,calc((100vw_-_90rem)/2_+_3rem))]">
+          <p className="label text-nova">Contact</p>
+          <h1 id="contact-title" className="mt-6 text-huge">Talk to a person.</h1>
+          <p className="mt-6 max-w-md text-lg text-bone/80">
+            Questions, an existing visit, feedback, or just checking we cover your street. For a price, the <Link to="/quote" className="link-u">estimate request</Link> is quicker.
           </p>
-        </div>
-      </section>
 
-      {/* Tap-to-reach tiles */}
-      <section className="frame grid gap-4 pb-14 md:grid-cols-3" aria-label="Ways to reach us">
-        <a href={site.phoneHref} className="group flex flex-col justify-between gap-10 rounded-blob bg-poppy p-7 transition hover:-translate-y-1">
-          <Phone className="h-8 w-8" aria-hidden="true" />
-          <span>
-            <span className="block text-sm font-semibold uppercase tracking-label">Tap to call</span>
-            <span className="mt-1 block font-display text-3xl font-extrabold">{site.phoneDisplay}</span>
-          </span>
-        </a>
-        <a href={`sms:${site.phoneHref.replace('tel:', '')}`} className="group flex flex-col justify-between gap-10 rounded-blob bg-chaparral p-7 text-adobe transition hover:-translate-y-1">
-          <MessageCircle className="h-8 w-8 text-poppy" aria-hidden="true" />
-          <span>
-            <span className="block text-sm font-semibold uppercase tracking-label text-poppy">Tap to text</span>
-            <span className="mt-1 block font-display text-3xl font-extrabold">Send a photo</span>
-            <span className="mt-1 block text-sm text-adobe/75">Texting a picture of the problem helps.</span>
-          </span>
-        </a>
-        <a href={site.emailHref} className="group flex flex-col justify-between gap-10 rounded-blob border-2 border-chaparral p-7 transition hover:-translate-y-1 hover:bg-adobe-2">
-          <Mail className="h-8 w-8 text-manzanita" aria-hidden="true" />
-          <span>
-            <span className="block text-sm font-semibold uppercase tracking-label text-manzanita">Tap to email</span>
-            <span className="mt-1 block break-all font-display text-2xl font-extrabold">{site.email}</span>
-          </span>
-        </a>
-      </section>
-
-      <section className="border-t-2 border-chaparral bg-adobe-2 py-16 lg:py-20">
-        <div className="frame grid gap-12 lg:grid-cols-12">
-          {/* Short form */}
-          <div className="lg:col-span-6">
-            {status === 'done' ? (
-              <div className="rounded-blob border-2 border-chaparral bg-adobe p-8 sm:p-10" role="status">
-                <Mark className="h-14 w-14 text-chaparral" />
-                <h2 tabIndex={-1} ref={(el) => el?.focus()} className="mt-6 text-4xl font-extrabold outline-none">Message sent. Thank you.</h2>
-                <p className="mt-4 text-chaparral/80">{site.formSettings.replyPromise} We’ll reply to <strong>{d.email}</strong>.</p>
-                <button type="button" onClick={() => { setD(empty); setStatus('idle'); }} className="btn-line mt-8">
-                  Send another message
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={onSubmit} noValidate className="rounded-blob border-2 border-chaparral bg-adobe p-6 sm:p-9" aria-labelledby="form-h">
-                <h2 id="form-h" className="text-3xl font-extrabold">Send a message</h2>
-                <p className="mt-2 text-sm text-chaparral/75">{site.formSettings.replyPromise}</p>
-                <div className="mt-8 grid gap-5">
-                  <div className="grid gap-5 sm:grid-cols-2">
-                    {field('name', 'Name', { autoComplete: 'name' })}
-                    {field('email', 'Email', { type: 'email', autoComplete: 'email', inputMode: 'email' })}
-                  </div>
-                  <div className="grid gap-5 sm:grid-cols-2">
-                    {field('phone', 'Phone (optional)', { type: 'tel', autoComplete: 'tel', inputMode: 'tel' })}
-                    <div>
-                      <label htmlFor="c-topic" className="field-label">Topic</label>
-                      <select id="c-topic" value={d.topic} onChange={set('topic')} className="field">
-                        {TOPICS.map((t) => <option key={t}>{t}</option>)}
-                      </select>
-                    </div>
-                  </div>
-                  <div>
-                    <label htmlFor="c-message" className="field-label">Message</label>
-                    <textarea
-                      id="c-message"
-                      rows={5}
-                      value={d.message}
-                      onChange={set('message')}
-                      aria-invalid={!!errors.message}
-                      aria-describedby={`c-message-count${errors.message ? ' c-message-err' : ''}`}
-                      className="field"
-                    />
-                    <div className="mt-1 flex items-start justify-between gap-4">
-                      {errors.message ? (
-                        <p id="c-message-err" className="field-error !mt-0"><AlertCircle className="h-4 w-4" aria-hidden="true" /> {errors.message}</p>
-                      ) : <span />}
-                      <span id="c-message-count" className="shrink-0 text-xs tabular-nums text-chaparral/70">{d.message.trim().length} characters</span>
-                    </div>
-                  </div>
-                  {/* Honeypot for bots; hidden from people and assistive tech */}
-                  <div className="hidden" aria-hidden="true">
-                    <label htmlFor="c-website">Website</label>
-                    <input id="c-website" tabIndex={-1} autoComplete="off" value={d.website} onChange={set('website')} />
-                  </div>
-                </div>
-                {status === 'error' && (
-                  <p role="alert" className="mt-5 rounded-2xl border-2 border-alert bg-poppy-soft/50 p-3 text-sm font-medium">{serverError}</p>
-                )}
-                <button type="submit" disabled={status === 'sending'} aria-busy={status === 'sending'} className="btn-ink mt-7 w-full sm:w-auto disabled:opacity-70">
-                  {status === 'sending' ? (<><Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Sending…</>) : (<>Send message <Send className="h-4 w-4" aria-hidden="true" /></>)}
-                </button>
-              </form>
-            )}
+          <div className="mt-10 grid gap-3 sm:grid-cols-2">
+            <a href={site.phoneHref} className="group flex flex-col justify-between gap-6 bg-nova p-5 text-night">
+              <Phone className="h-6 w-6" strokeWidth={1.5} aria-hidden="true" />
+              <span>
+                <span className="block text-xs font-semibold uppercase tracking-[0.18em]">Tap to call</span>
+                <span className="mt-1 block font-display text-2xl">{site.phoneDisplay}</span>
+              </span>
+            </a>
+            <a href={site.emailHref} className="group flex flex-col justify-between gap-6 border border-bone/30 p-5 hover:border-nova">
+              <Mail className="h-6 w-6 text-nova" strokeWidth={1.5} aria-hidden="true" />
+              <span>
+                <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-lichen">
+                  Tap to email {site.emailPlaceholder && <Ph />}
+                </span>
+                <span className="mt-1 block break-all font-display text-xl group-hover:text-nova">{site.email}</span>
+              </span>
+            </a>
           </div>
 
-          {/* Details, hours, map */}
-          <div className="space-y-6 lg:col-span-5 lg:col-start-8">
-            <div className="rounded-blob bg-chaparral p-7 text-adobe">
-              <div className="flex items-center justify-between gap-3">
-                <h2 className="flex items-center gap-2 font-display text-2xl font-bold"><Clock className="h-5 w-5 text-poppy" aria-hidden="true" /> Hours</h2>
-                <span className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold ${open ? 'bg-poppy text-chaparral' : 'bg-adobe/10 text-adobe'}`}>
-                  <span className={`h-2 w-2 rounded-full ${open ? 'bg-chaparral' : 'bg-adobe/60'}`} aria-hidden="true" />
-                  {open ? 'Open now' : 'Closed now'}
-                </span>
-              </div>
-              <dl className="mt-5 divide-y divide-adobe/10">
+          <div className="mt-10 grid gap-8 sm:grid-cols-2">
+            <div>
+              <p className="label-plain flex items-center gap-2 text-lichen">
+                <Clock className="h-4 w-4" aria-hidden="true" /> Office hours
+              </p>
+              <p className="mt-2 flex items-center gap-2 text-sm">
+                <span className={`h-2 w-2 ${open ? 'bg-nova' : 'bg-lichen/60'}`} aria-hidden="true" />
+                {open ? 'Open now' : 'Closed right now'}
+              </p>
+              <dl className="mt-3 text-sm">
                 {site.hours.map((h) => (
-                  <div key={h.label} className={`flex justify-between py-3 ${today?.label === h.label ? 'font-semibold text-poppy' : ''}`}>
-                    <dt>{h.label}</dt>
+                  <div key={h.label} className="flex justify-between gap-4 border-b border-rule py-2">
+                    <dt className="text-bone/75">{h.short}</dt>
                     <dd>{h.value}</dd>
                   </div>
                 ))}
               </dl>
-              <p className="mt-3 text-xs text-adobe/70">Pacific Time. Messages after hours are answered the next business day.</p>
-              {site.hoursPlaceholder && <Placeholder className="mt-3 text-poppy">Hours: placeholder</Placeholder>}
             </div>
-
-            <MapPlaceholder />
-
-            <address className="flex gap-3 not-italic">
-              <MapPin className="mt-1 h-5 w-5 shrink-0 text-manzanita" aria-hidden="true" />
-              <span>
-                <strong>{site.legalName}</strong>
+            <div>
+              <p className="label-plain flex items-center gap-2 text-lichen">
+                <MapPin className="h-4 w-4" aria-hidden="true" /> Office
+              </p>
+              <address className="mt-2 not-italic leading-relaxed">
+                {site.legalName}
                 <br />
-                {site.address.street}, {site.address.city}, {site.address.region} {site.address.postal}
-              </span>
-            </address>
+                {a.street}
+                <br />
+                {a.city}, {a.region} {a.postal}
+              </address>
+              <p className="mt-3 text-sm text-lichen">By appointment only. Crews work from the field.</p>
+            </div>
           </div>
-        </div>
-      </section>
 
-      <section className="frame flex flex-col items-start justify-between gap-5 py-14 sm:flex-row sm:items-center">
-        <p className="flex items-center gap-3 font-display text-2xl font-bold">
-          <Spark className="h-4 w-4 text-poppy" /> Need a price for your yard?
-        </p>
-        <Link to="/quote" className="btn-poppy">
-          Start the quote wizard <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </Link>
-      </section>
+          <div className="mt-10">
+            <MapPlaceholder />
+          </div>
+        </section>
+
+        {/* Right: short form, light */}
+        <section aria-labelledby="form-title" className="on-light bg-bone px-4 py-14 text-night sm:px-10 sm:py-20 lg:px-16 xl:pr-[max(3rem,calc((100vw_-_90rem)/2_+_3rem))]">
+          {status === 'done' ? (
+            <div role="status" className="flex h-full flex-col justify-center">
+              <span className="grid h-14 w-14 place-items-center bg-night text-nova" aria-hidden="true">
+                <Check className="h-7 w-7" strokeWidth={2.5} />
+              </span>
+              <h2 id="form-title" className="mt-8 text-[clamp(2.2rem,4vw,3.4rem)]">Message received.</h2>
+              <p className="mt-4 max-w-md text-lg text-night/75">
+                Thanks, {f.name.split(' ')[0]}. {site.formSettings.replyPromise} If it is urgent, call {site.phoneDisplay}.
+              </p>
+              <button
+                type="button"
+                className="btn-line mt-8 self-start"
+                onClick={() => {
+                  setF({ name: '', email: '', phone: '', subject: TOPICS[0], message: '' });
+                  setStatus('idle');
+                }}
+              >
+                Send another message
+              </button>
+            </div>
+          ) : (
+            <>
+              <h2 id="form-title" className="text-[clamp(2rem,3.5vw,3rem)]">Send a message</h2>
+              <p className="mt-3 text-night/70">{site.formSettings.replyPromise}</p>
+              <form noValidate onSubmit={submit} className="mt-10 space-y-6">
+                {field('name', 'Your name', { autoComplete: 'name' })}
+                <div className="grid gap-6 sm:grid-cols-2">
+                  {field('email', 'Email', { type: 'email', autoComplete: 'email', inputMode: 'email' })}
+                  {field('phone', 'Phone', { type: 'tel', autoComplete: 'tel', inputMode: 'tel' }, true)}
+                </div>
+                <div>
+                  <label htmlFor="c-subject" className="mb-2 block text-sm font-semibold">What is it about?</label>
+                  <select id="c-subject" className="box-field cursor-pointer" value={f.subject} onChange={on('subject')}>
+                    {TOPICS.map((t) => (
+                      <option key={t}>{t}</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="c-message" className="mb-2 block text-sm font-semibold">Message</label>
+                  <textarea
+                    id="c-message"
+                    rows={6}
+                    className="box-field resize-y"
+                    value={f.message}
+                    onChange={on('message')}
+                    maxLength={3000}
+                    aria-invalid={errors.message ? 'true' : undefined}
+                    aria-describedby={`c-message-help${errors.message ? ' c-message-err' : ''}`}
+                  />
+                  <p id="c-message-help" className="mt-1.5 text-xs text-night/55">{f.message.trim().length} / at least {minMessageLength} characters</p>
+                  {errors.message && (
+                    <p id="c-message-err" className="mt-1 flex items-center gap-1.5 text-sm font-medium text-ember-deep">
+                      <AlertCircle className="h-4 w-4" aria-hidden="true" /> {errors.message}
+                    </p>
+                  )}
+                </div>
+                {status === 'error' && (
+                  <p role="alert" className="flex gap-2 border border-ember-deep/50 bg-ember-deep/5 p-4 text-sm text-ember-deep">
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" /> {serverError}
+                  </p>
+                )}
+                <button type="submit" className="btn-ink w-full disabled:cursor-wait disabled:opacity-80 sm:w-auto" disabled={status === 'sending'} aria-busy={status === 'sending'}>
+                  {status === 'sending' ? <Loading>Sending…</Loading> : <>Send message <ArrowRight className="arrow h-4 w-4" aria-hidden="true" /></>}
+                </button>
+              </form>
+            </>
+          )}
+        </section>
+      </div>
     </>
   );
 }

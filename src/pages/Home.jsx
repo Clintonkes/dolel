@@ -1,84 +1,92 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Droplets, Flame, Phone, Quote as QuoteIcon, Sprout } from 'lucide-react';
+import { ArrowUpRight, Phone } from 'lucide-react';
 import Seo from '@/components/Seo';
 import Img from '@/components/Img';
-import { AccordionItem, Arch, ArrowLink, CtaBand, Eyebrow, Placeholder, Reveal, SectionHead, Spark, TrustBar } from '@/components/ui';
+import { AccordionItem, Arrow, ArrowLink, Ph, Reveal, StripeRule, WipeFrame } from '@/components/ui';
 import { site } from '@/config/site';
-import { services } from '@/data/services';
-import { faqGroups, gallery, process, testimonials } from '@/data/content';
-import { pexels } from '@/lib/img';
+import { services, MONTHS } from '@/data/services';
+import { faqGroups, gallery, photos, process } from '@/data/content';
+
+const YEAR = [
+  { m: [0, 1], title: 'Winter', text: 'Design season. Plans drawn, hardscape booked, hedges assessed while the structure is bare.' },
+  { m: [2, 3], title: 'Early spring', text: 'Cleanups, bed edging, pre-emergent and the first cut of the year.' },
+  { m: [4, 5, 6, 7], title: 'Growing season', text: 'Weekly cuts held high for fescue, hedges shaped, patios built.' },
+  { m: [8, 9], title: 'Early fall', text: 'Aeration and overseeding, planting season reopens, fall bed refresh.' },
+  { m: [10, 11], title: 'Late fall', text: 'Two or three leaf passes, final cut, beds put to sleep.' },
+];
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden">
-      <div className="contours pointer-events-none absolute inset-x-0 top-0 h-[80%]" aria-hidden="true" />
-      <div className="frame relative grid items-center gap-12 pb-16 pt-12 lg:grid-cols-12 lg:gap-8 lg:pb-24 lg:pt-16">
-        <div className="lg:col-span-7">
-          <Eyebrow>Lawn care · {site.address.city}, California</Eyebrow>
-          <h1 className="mt-6 text-[clamp(2.9rem,8.4vw,6.6rem)] font-extrabold leading-[0.95]">
-            Lawns that thrive in{' '}
-            <span className="relative inline-block whitespace-nowrap">
-              <span className="relative z-10">backcountry</span>
-              <svg viewBox="0 0 300 24" preserveAspectRatio="none" className="absolute -bottom-1 left-0 z-0 h-[0.32em] w-full text-poppy" aria-hidden="true">
-                <path d="M2 16c50-10 100-14 150-10s100 8 146-4" fill="none" stroke="currentColor" strokeWidth="9" strokeLinecap="round" />
-              </svg>
-            </span>{' '}
-            sun.
+    <section aria-labelledby="hero-title" className="relative overflow-hidden">
+      <div className="mow pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="relative grid lg:min-h-[calc(100svh-112px)] lg:grid-cols-12">
+        <div className="frame relative z-10 flex flex-col justify-center pb-12 pt-12 sm:pt-16 lg:col-span-7 lg:mr-0 lg:max-w-none lg:pb-20 lg:pl-12 lg:pr-0 xl:pl-[max(3rem,calc((100vw_-_90rem)/2_+_3rem))]">
+          <p className="label animate-enter text-nova">Lawn care &amp; landscaping · Gainesville, Virginia</p>
+          <h1 id="hero-title" className="mt-7 animate-enter text-mega [animation-delay:80ms]">
+            Grounds kept
+            <br />
+            to an <em className="text-nova">estate</em>
+            <br />
+            standard.
           </h1>
-          <p className="mt-8 max-w-xl text-lg text-chaparral/80 sm:text-xl">
-            DC Nova keeps Ramona yards green on less water and clear of fire fuel: mowing, feeding, irrigation, water-wise conversions and brush clearance, from one local crew.
+          <p className="mt-8 max-w-xl animate-enter text-lg text-bone/80 [animation-delay:160ms] sm:text-xl">
+            Weekly lawn care, planting, stonework and seasonal cleanups for homes and properties across western Prince William County. One crew, one standard, every visit.
           </p>
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <Link to="/quote" className="btn-poppy">
-              Get a free quote <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          <div className="mt-10 flex animate-enter flex-wrap gap-3 [animation-delay:240ms]">
+            <Link to="/quote" className="btn-nova">
+              Request an estimate <Arrow />
             </Link>
-            <a href={site.phoneHref} className="btn-line">
-              <Phone className="h-4 w-4" aria-hidden="true" /> {site.phoneDisplay}
-            </a>
+            <Link to="/services" className="btn-ghost">Explore services</Link>
           </div>
-          <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-chaparral/80">
-            {['Free on-site walk-through', 'Written quote in one business day', 'Month-to-month plans'].map((t) => (
-              <li key={t} className="flex items-center gap-2">
-                <Spark className="h-3 w-3 text-poppy" /> {t}
-              </li>
-            ))}
-          </ul>
+          <dl className="mt-12 grid max-w-xl animate-enter grid-cols-2 gap-6 border-t border-rule pt-6 text-sm [animation-delay:320ms]">
+            <div>
+              <dt className="label-plain text-lichen">Call the office</dt>
+              <dd className="mt-1">
+                <a href={site.phoneHref} className="font-display text-2xl hover:text-nova">{site.phoneDisplay}</a>
+              </dd>
+            </div>
+            <div>
+              <dt className="label-plain text-lichen">Hours</dt>
+              <dd className="mt-1 text-bone/85">
+                Mon–Fri 8–6
+                <br />
+                Sat 9–2 · Sun closed
+              </dd>
+            </div>
+          </dl>
         </div>
 
-        <div className="relative lg:col-span-5">
-          <div className="relative mx-auto max-w-md lg:ml-auto lg:mr-0">
-            <Arch className="aspect-[4/5] border-2 border-chaparral">
-              <Img
-                src={pexels(6728925)}
-                alt="Low view across sunlit grass toward a push mower in warm evening light"
-                priority
-                sizes="(min-width:1024px) 34vw, 90vw"
-                className="h-full w-full"
-              />
-            </Arch>
-            {/* Rotating nova seal */}
-            <div className="absolute -left-2 top-6 grid h-28 w-28 place-items-center rounded-full bg-poppy text-chaparral shadow-xl sm:-left-10 sm:h-36 sm:w-36" aria-hidden="true">
-              <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full animate-spin-slow">
-                <defs>
-                  <path id="seal" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0" />
-                </defs>
-                <text fontSize="8.6" fontWeight="700" letterSpacing="1.5" fill="currentColor">
-                  <textPath href="#seal">WATER-WISE · FIRE-AWARE · RAMONA CA ·</textPath>
-                </text>
-              </svg>
-              <Spark className="h-9 w-9 text-chaparral" />
-            </div>
-            <div className="absolute -bottom-6 right-3 max-w-[15rem] rounded-blob border-2 border-chaparral bg-adobe p-4 shadow-xl sm:-right-6">
-              <p className="text-xs font-semibold uppercase tracking-label text-manzanita">Next step</p>
-              <p className="mt-1 font-display text-lg font-bold leading-snug">We walk the yard, then quote in writing.</p>
-              <Link to="/quote" className="mt-2 inline-flex items-center gap-1 text-sm font-semibold link-u">
-                Book a walk-through
-              </Link>
-            </div>
+        <div className="relative h-[60vw] max-h-[560px] min-h-[300px] lg:col-span-5 lg:h-auto lg:max-h-none">
+          <div className="absolute inset-0 animate-fade lg:clip-diag">
+            <Img src={photos.hero.src} alt={photos.hero.alt} priority sizes="(min-width:1024px) 45vw, 100vw" className="h-full w-full" />
+            <div className="absolute inset-0 bg-gradient-to-t from-night/70 via-transparent to-transparent" aria-hidden="true" />
+          </div>
+          {/* A diagonal band of mowing stripes cuts across the photo edge. */}
+          <div aria-hidden="true" className="mow-nova absolute -left-6 bottom-24 hidden h-5 w-48 -rotate-[25deg] opacity-90 lg:block" />
+          <div className="absolute bottom-4 right-4 max-w-[17rem] border border-bone/20 bg-night/85 p-5 backdrop-blur sm:bottom-8 sm:right-8">
+            <p className="label-plain text-nova">How we work</p>
+            <p className="mt-2 font-display text-xl leading-snug">Same crew. Same day. Written scope.</p>
           </div>
         </div>
       </div>
+    </section>
+  );
+}
+
+function TrustBar() {
+  return (
+    <section aria-label="Why clients trust Supernova" className="border-y border-rule bg-night-2">
+      <ul className="frame grid grid-cols-2 lg:grid-cols-4">
+        {site.trust.map((t, i) => (
+          <li key={t.key} className={`flex flex-col gap-1 py-6 pr-4 ${i % 2 ? 'border-l border-rule pl-4 sm:pl-6' : ''} ${i > 1 ? 'border-t border-rule lg:border-t-0' : ''} ${i === 2 ? 'lg:border-l lg:pl-6' : ''}`}>
+            <span className="flex flex-wrap items-center gap-2 font-display text-lg sm:text-xl">
+              {t.label} {t.placeholder && <Ph className="text-lichen" />}
+            </span>
+            <span className="text-sm text-lichen">{t.detail}</span>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
@@ -87,84 +95,48 @@ function ServicesIndex() {
   const [active, setActive] = useState(0);
   const s = services[active];
   return (
-    <section className="frame py-20 lg:py-28" aria-labelledby="services-h">
-      <div className="grid gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <div className="lg:sticky lg:top-32">
-            <SectionHead
-              eyebrow="What we do"
-              title={<span id="services-h">Eight services. One crew that knows your yard.</span>}
-              intro="Start with weekly mowing or book a single job. Either way, the people who quote it are the people who do it."
-            />
-            <div className="mt-10 hidden lg:block" aria-hidden="true">
-              <Arch className="aspect-[5/4] border-2 border-chaparral">
-                <Img key={s.slug} src={s.image} alt="" sizes="34vw" className="h-full w-full animate-fade" />
-              </Arch>
-            </div>
-          </div>
+    <section aria-labelledby="svc-title" className="py-20 sm:py-28">
+      <div className="frame">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <Reveal>
+            <p className="label text-nova">Seven disciplines</p>
+            <h2 id="svc-title" className="mt-5 max-w-3xl text-huge">Everything the grounds need, under one name.</h2>
+          </Reveal>
+          <ArrowLink to="/services" className="text-nova">All services</ArrowLink>
         </div>
-        <ol className="lg:col-span-7">
-          {services.map((svc, i) => {
-            const Icon = svc.icon;
-            return (
-              <li key={svc.slug} className="border-b-2 border-chaparral/15 first:border-t-2">
+
+        <div className="mt-14 grid gap-10 lg:grid-cols-12">
+          <ol className="border-t border-rule lg:col-span-7">
+            {services.map((svc, i) => (
+              <li key={svc.slug} className="border-b border-rule">
                 <Link
                   to={`/services/${svc.slug}`}
                   onMouseEnter={() => setActive(i)}
                   onFocus={() => setActive(i)}
-                  className="group grid grid-cols-[auto_1fr_auto] items-start gap-5 py-6 sm:gap-7"
+                  className="group grid grid-cols-[3rem_1fr_auto] items-baseline gap-x-4 py-6 sm:grid-cols-[4rem_1fr_auto]"
                 >
-                  <span className="font-display text-sm font-bold tabular-nums text-sage">{String(i + 1).padStart(2, '0')}</span>
+                  <span className={`text-sm font-semibold tracking-[0.18em] ${active === i ? 'text-nova' : 'text-lichen'}`}>{svc.no}</span>
                   <span>
-                    <span className="flex items-center gap-3">
-                      <Icon className="h-6 w-6 text-manzanita" aria-hidden="true" />
-                      <span className="font-display text-2xl font-bold transition group-hover:text-manzanita sm:text-3xl">{svc.name}</span>
-                    </span>
-                    <span className="mt-2 block max-w-lg text-chaparral/75">{svc.summary}</span>
+                    <span className={`block font-display text-2xl transition-colors sm:text-[2rem] ${active === i ? 'text-nova' : ''}`}>{svc.name}</span>
+                    <span className="mt-2 block max-w-xl text-[0.95rem] text-bone/70">{svc.summary}</span>
                   </span>
-                  <span className="mt-1 grid h-10 w-10 place-items-center rounded-full border-2 border-chaparral transition group-hover:bg-poppy">
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </span>
+                  <ArrowUpRight className={`h-6 w-6 transition-transform ${active === i ? 'translate-x-1 -translate-y-1 text-nova' : 'text-lichen'}`} aria-hidden="true" />
                 </Link>
               </li>
-            );
-          })}
-        </ol>
-      </div>
-    </section>
-  );
-}
-
-function Climate() {
-  const pillars = [
-    { icon: Droplets, title: 'Less water, still green', body: 'Tuned sprinklers, cycle-and-soak schedules and higher mowing heights that cut waste without browning the lawn.' },
-    { icon: Flame, title: 'Clear fire lines', body: 'Defensible-space clearance to current CAL FIRE guidance, timed for spring cure and the fall Santa Anas.' },
-    { icon: Sprout, title: 'Soil that drinks', body: 'Aeration and feeding for compacted clay and decomposed granite, so water soaks in instead of running off.' },
-  ];
-  return (
-    <section className="on-dark relative overflow-hidden bg-manzanita text-adobe">
-      <div className="contours-light absolute inset-0" aria-hidden="true" />
-      <div className="frame relative grid gap-12 py-20 lg:grid-cols-12 lg:py-28">
-        <SectionHead
-          light
-          className="lg:col-span-5"
-          eyebrow="Built for this climate"
-          title="Hot summers, dry winds, clay soil. We plan for all three."
-          intro="Ramona sits around 1,400 feet up, with summer heat, cold winter nights and Santa Ana winds. Coastal lawn routines don’t work up here, so ours are built for the backcountry."
-        />
-        <ul className="grid gap-4 lg:col-span-7 lg:col-start-6">
-          {pillars.map((p, i) => (
-            <Reveal as="li" delay={i * 90} key={p.title} className="flex gap-5 rounded-blob bg-adobe/10 p-6 ring-1 ring-adobe/20 sm:p-7">
-              <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-poppy text-chaparral">
-                <p.icon className="h-6 w-6" aria-hidden="true" />
-              </span>
-              <span>
-                <span className="block font-display text-2xl font-bold">{p.title}</span>
-                <span className="mt-2 block text-adobe/80">{p.body}</span>
-              </span>
-            </Reveal>
-          ))}
-        </ul>
+            ))}
+          </ol>
+          <div className="hidden lg:col-span-5 lg:block">
+            <div className="sticky top-28">
+              <div className="relative aspect-[4/5] overflow-hidden">
+                <Img key={s.slug} src={s.image} alt={s.alt} sizes="40vw" className="h-full w-full animate-fade" />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-night via-night/60 to-transparent p-6 pt-20">
+                  <p className="label-plain text-nova">{s.no} / 07</p>
+                  <p className="mt-2 font-display text-2xl">{s.lede}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -172,20 +144,24 @@ function Climate() {
 
 function Process() {
   return (
-    <section className="frame py-20 lg:py-28" aria-labelledby="process-h">
-      <SectionHead align="center" eyebrow="How it works" title={<span id="process-h">From first call to first cut</span>} />
-      <div className="relative mt-16">
-        <svg viewBox="0 0 1200 60" preserveAspectRatio="none" className="absolute left-0 right-0 top-7 hidden h-14 w-full text-chaparral/25 lg:block" aria-hidden="true">
-          <path d="M0 30c150-30 300-30 450 0s300 30 450 0 200-20 300-10" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="6 8" />
-        </svg>
-        <ol className="relative grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+    <section aria-labelledby="process-title" className="on-light bg-bone py-20 text-night sm:py-28">
+      <div className="frame">
+        <div className="grid gap-8 lg:grid-cols-12">
+          <Reveal className="lg:col-span-5">
+            <p className="label text-nova-deep">From first call to first cut</p>
+            <h2 id="process-title" className="mt-5 text-huge">A process you can see coming.</h2>
+          </Reveal>
+          <Reveal delay={120} className="self-end text-lg text-night/75 lg:col-span-5 lg:col-start-8">
+            No surprise invoices and no guessing what was included. Every property starts the same way, whether it is a townhouse lawn or a four-acre lot in Nokesville.
+          </Reveal>
+        </div>
+        <ol className="mt-16 grid gap-px bg-rule-light sm:grid-cols-2 lg:grid-cols-4">
           {process.map((p, i) => (
-            <Reveal as="li" delay={i * 100} key={p.n} className="text-center">
-              <span className="mx-auto grid h-16 w-16 place-items-center rounded-full border-2 border-chaparral bg-adobe font-display text-xl font-extrabold">
-                {p.n}
-              </span>
-              <h3 className="mt-6 text-2xl font-bold">{p.title}</h3>
-              <p className="mx-auto mt-3 max-w-xs text-chaparral/75">{p.body}</p>
+            <Reveal as="li" key={p.no} delay={i * 90} className="relative bg-bone p-6 pt-8 sm:p-8">
+              <span className="font-display text-6xl text-night/15" aria-hidden="true">{p.no}</span>
+              <h3 className="mt-6 text-2xl">{p.title}</h3>
+              <p className="mt-3 text-night/75">{p.text}</p>
+              <span className="mow-ink absolute left-0 top-0 h-1.5 w-16" aria-hidden="true" />
             </Reveal>
           ))}
         </ol>
@@ -195,93 +171,113 @@ function Process() {
 }
 
 function GalleryTeaser() {
-  const picks = ['lawn-detail', 'mower', 'hills', 'sprinkler', 'hedge'].map((id) => gallery.find((g) => g.id === id));
+  const picks = [gallery[9], gallery[1], gallery[2]];
   return (
-    <section className="bg-adobe-2 py-20 lg:py-28" aria-labelledby="work-h">
+    <section aria-labelledby="work-title" className="py-20 sm:py-28">
       <div className="frame">
-        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-          <SectionHead eyebrow="The work" title={<span id="work-h">Yards we’d be proud to sign</span>} />
-          <ArrowLink to="/gallery">See the full gallery</ArrowLink>
+        <div className="grid gap-4 md:grid-cols-12 md:grid-rows-[auto_auto]">
+          <div className="flex flex-col justify-between gap-8 md:col-span-4 md:row-span-1">
+            <Reveal>
+              <p className="label text-nova">Our work</p>
+              <h2 id="work-title" className="mt-5 text-[clamp(2.2rem,4vw,3.6rem)]">Lawns, beds and stone, up close.</h2>
+              <p className="mt-5 text-bone/75">A look at the finish we hold ourselves to, from stripe lines to paver joints.</p>
+            </Reveal>
+            <ArrowLink to="/gallery" className="text-nova">View the gallery</ArrowLink>
+          </div>
+          <WipeFrame className="aspect-[4/3] md:col-span-8 md:aspect-auto md:min-h-[420px]">
+            <Img src={picks[0].src} alt={picks[0].alt} sizes="(min-width:768px) 66vw, 100vw" className="h-full w-full" />
+          </WipeFrame>
+          <WipeFrame delay={120} className="aspect-[4/3] md:col-span-5 md:aspect-auto md:h-[360px]">
+            <Img src={picks[1].src} alt={picks[1].alt} sizes="(min-width:768px) 40vw, 100vw" className="h-full w-full" />
+          </WipeFrame>
+          <WipeFrame delay={220} className="aspect-[4/3] md:col-span-7 md:aspect-auto md:h-[360px]">
+            <Img src={picks[2].src} alt={picks[2].alt} sizes="(min-width:768px) 58vw, 100vw" className="h-full w-full" />
+          </WipeFrame>
         </div>
-        <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-12 lg:grid-rows-2">
-          {picks.map((g, i) => {
-            const layout = [
-              'col-span-2 aspect-[4/3] lg:col-span-5 lg:row-span-2 lg:aspect-auto rounded-arch',
-              'aspect-square lg:col-span-4 lg:aspect-[4/3] rounded-blob',
-              'aspect-square lg:col-span-3 lg:aspect-auto rounded-blob',
-              'aspect-square lg:col-span-3 lg:aspect-auto rounded-full',
-              'aspect-square lg:col-span-4 lg:aspect-[4/3] rounded-blob',
-            ][i];
-            return (
-              <Reveal key={g.id} delay={i * 70} className={`group relative overflow-hidden border-2 border-chaparral ${layout}`}>
-                <Img src={g.src} alt={g.alt} sizes="(min-width:1024px) 33vw, 50vw" className="h-full w-full transition duration-700 group-hover:scale-105" />
-                <span className={`absolute bottom-3 rounded-full bg-adobe px-3 py-1 text-xs font-semibold ${i === 3 ? 'left-1/2 -translate-x-1/2' : 'left-3'}`}>{g.category}</span>
-              </Reveal>
-            );
-          })}
-        </div>
-        <p className="mt-4 text-sm text-chaparral/70">Representative photography. Project photos from DC Nova jobs will replace these.</p>
+        <p className="mt-4 text-xs text-lichen">Representative photography. Supernova project photos to follow.</p>
       </div>
     </section>
   );
 }
 
-function Testimonials() {
-  const [i, setI] = useState(0);
-  const t = testimonials[i];
-  const go = (d) => setI((i + d + testimonials.length) % testimonials.length);
+function Year() {
   return (
-    <section className="frame py-20 lg:py-28" aria-labelledby="voices-h" aria-roledescription="carousel">
-      <div className="grid gap-10 lg:grid-cols-12">
-        <div className="lg:col-span-4">
-          <SectionHead eyebrow="Client voices" title={<span id="voices-h">What neighbors say</span>} titleClass="text-4xl sm:text-5xl" />
-          <Placeholder className="mt-5 text-manzanita">Placeholder reviews: replace with verified ones</Placeholder>
-          <div className="mt-8 flex gap-2">
-            <button type="button" onClick={() => go(-1)} className="grid h-12 w-12 place-items-center rounded-full border-2 border-chaparral hover:bg-poppy" aria-label="Previous review">
-              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-            </button>
-            <button type="button" onClick={() => go(1)} className="grid h-12 w-12 place-items-center rounded-full border-2 border-chaparral hover:bg-poppy" aria-label="Next review">
-              <ChevronRight className="h-5 w-5" aria-hidden="true" />
-            </button>
+    <section aria-labelledby="year-title" className="py-20 sm:py-28">
+      <div className="frame">
+        <Reveal className="max-w-3xl">
+          <p className="label text-nova">The Supernova year</p>
+          <h2 id="year-title" className="mt-5 text-huge">Twelve months, planned ahead.</h2>
+          <p className="mt-6 text-lg text-bone/75">Virginia grounds run on a calendar. This is roughly how a full-service property moves through ours.</p>
+        </Reveal>
+        <div className="mt-14 overflow-x-auto no-scrollbar">
+          <div className="min-w-[760px]">
+            <div className="grid grid-cols-12 border-b border-rule pb-3 text-center text-xs font-semibold uppercase tracking-[0.16em] text-lichen">
+              {MONTHS.map((m) => (
+                <span key={m}>{m}</span>
+              ))}
+            </div>
+            <ol className="mt-4 space-y-2">
+              {YEAR.map((y, idx) => (
+                <Reveal as="li" key={y.title} delay={idx * 80} className="grid grid-cols-12 items-center">
+                  <div className="mow-nova relative h-12" style={{ gridRow: 1, gridColumn: `${y.m[0] + 1} / span ${y.m.length}` }}>
+                    <span className="absolute inset-y-0 left-0 flex items-center bg-nova px-3 text-sm font-semibold text-night">{y.title}</span>
+                  </div>
+                  {/* Description sits on whichever side of the bar has room. */}
+                  <p
+                    className={`text-sm text-bone/70 ${y.m[0] >= 6 ? 'pr-4 text-right' : 'pl-4'}`}
+                    style={{ gridRow: 1, gridColumn: y.m[0] >= 6 ? `1 / ${y.m[0] + 1}` : `${y.m[y.m.length - 1] + 2} / 13` }}
+                  >
+                    {y.text}
+                  </p>
+                </Reveal>
+              ))}
+            </ol>
           </div>
         </div>
-        <figure className="relative rounded-blob bg-chaparral p-8 text-adobe sm:p-12 lg:col-span-8" aria-live="polite" aria-roledescription="slide" aria-label={`Review ${i + 1} of ${testimonials.length}`}>
-          <QuoteIcon className="h-10 w-10 text-poppy" aria-hidden="true" />
-          <blockquote key={i} className="mt-6 animate-fade font-display text-2xl font-semibold leading-snug sm:text-4xl">“{t.quote}”</blockquote>
-          <figcaption className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-adobe/20 pt-6">
-            <span>
-              <span className="block font-semibold">{t.name}, {t.place}</span>
-              <span className="text-sm text-adobe/70">{t.service}</span>
-            </span>
-            <span className="text-sm text-adobe/70 tabular-nums">
-              {String(i + 1).padStart(2, '0')} / {String(testimonials.length).padStart(2, '0')}
-            </span>
-          </figcaption>
-        </figure>
-      </div>
-      <div className="mt-8 text-right">
-        <ArrowLink to="/testimonials">All testimonials</ArrowLink>
       </div>
     </section>
   );
 }
 
 function FaqTeaser() {
-  const items = [faqGroups[0].items[0], faqGroups[1].items[2], faqGroups[2].items[1], faqGroups[0].items[2]];
+  const items = faqGroups.flatMap((g) => g.items).slice(0, 4);
   return (
-    <section className="border-t-2 border-chaparral bg-adobe-2 py-20 lg:py-28" aria-labelledby="faq-h">
+    <section aria-labelledby="faq-title" className="on-light bg-bone-2 py-20 text-night sm:py-28">
       <div className="frame grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <SectionHead eyebrow="Questions" title={<span id="faq-h">Good to know</span>} titleClass="text-4xl sm:text-5xl" />
-          <p className="mt-5 text-chaparral/80">Straight answers to what people ask on the first call.</p>
-          <ArrowLink to="/faq" className="mt-6">Read every FAQ</ArrowLink>
+          <p className="label text-nova-deep">Questions</p>
+          <h2 id="faq-title" className="mt-5 text-[clamp(2.2rem,4vw,3.6rem)]">Asked often, answered plainly.</h2>
+          <Link to="/faq" className="btn-line mt-8">
+            Read the full FAQ <Arrow />
+          </Link>
         </div>
-        <div className="lg:col-span-8">
+        <div className="border-t border-rule-light lg:col-span-7 lg:col-start-6">
           {items.map((f, i) => (
-            <AccordionItem key={f.q} q={f.q} defaultOpen={i === 0}>
+            <AccordionItem key={f.q} q={f.q} tone="light" defaultOpen={i === 0}>
               <p>{f.a}</p>
             </AccordionItem>
           ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ClosingCta() {
+  return (
+    <section aria-labelledby="close-title" className="relative overflow-hidden">
+      <Img src={photos.golden.src} alt="" sizes="100vw" className="absolute inset-0 h-full w-full opacity-40" />
+      <div className="absolute inset-0 bg-gradient-to-r from-night via-night/85 to-night/30" aria-hidden="true" />
+      <div className="frame relative py-24 sm:py-32">
+        <StripeRule className="w-24" />
+        <h2 id="close-title" className="mt-8 max-w-3xl text-huge">Fall routes are filling. Get on the schedule before the leaves do.</h2>
+        <div className="mt-10 flex flex-wrap gap-3">
+          <Link to="/quote" className="btn-nova">
+            Start your estimate <Arrow />
+          </Link>
+          <a href={site.phoneHref} className="btn-ghost">
+            <Phone className="h-4 w-4" aria-hidden="true" /> Call {site.phoneDisplay}
+          </a>
         </div>
       </div>
     </section>
@@ -292,17 +288,16 @@ export default function Home() {
   return (
     <>
       <Seo
-        description="DC Nova is a lawn care company in Ramona, CA. Mowing, fertilization, aeration, irrigation repair, water-wise conversions and defensible-space brush clearance. Free on-site quotes."
+        description="Supernova LLC keeps lawns, beds, hedges and stonework across Gainesville, Haymarket, Bristow and western Prince William County to an estate standard. Free estimates: (571) 247-5677."
       />
       <Hero />
       <TrustBar />
       <ServicesIndex />
-      <Climate />
       <Process />
       <GalleryTeaser />
-      <Testimonials />
+      <Year />
       <FaqTeaser />
-      <CtaBand />
+      <ClosingCta />
     </>
   );
 }

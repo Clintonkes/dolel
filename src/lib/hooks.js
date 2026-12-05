@@ -47,20 +47,20 @@ export function useReveal() {
   return ref;
 }
 
-/** True when the business is open right now (America/Los_Angeles). */
-export function useOpenNow(hours) {
-  const [state, setState] = useState(() => computeOpen(hours));
+/** True when the business is open right now, in the business's own time zone. */
+export function useOpenNow(hours, timeZone) {
+  const [state, setState] = useState(() => computeOpen(hours, timeZone));
   useEffect(() => {
-    const t = setInterval(() => setState(computeOpen(hours)), 60_000);
+    const t = setInterval(() => setState(computeOpen(hours, timeZone)), 60_000);
     return () => clearInterval(t);
-  }, [hours]);
+  }, [hours, timeZone]);
   return state;
 }
 
-function computeOpen(hours) {
+function computeOpen(hours, timeZone) {
   try {
     const parts = new Intl.DateTimeFormat('en-US', {
-      timeZone: 'America/Los_Angeles',
+      timeZone,
       weekday: 'short',
       hour: '2-digit',
       minute: '2-digit',

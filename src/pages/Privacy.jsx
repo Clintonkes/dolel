@@ -1,19 +1,35 @@
+import LegalPage from '@/components/LegalPage';
 import { site } from '@/config/site';
-import Legal from './Legal';
+
+const a = site.address;
 
 const sections = [
+  {
+    id: 'summary',
+    title: 'The short version',
+    body: (
+      <>
+        <p>
+          {site.legalName} (“Supernova”, “we”) collects only the information you choose to send us through this website or by phone, and uses it to reply to you and to
+          quote, schedule and carry out work. We do not sell your information, and this site does not use advertising or cross-site tracking cookies.
+        </p>
+      </>
+    ),
+  },
   {
     id: 'collect',
     title: 'What we collect',
     body: (
       <>
-        <p>We only collect what you choose to send us:</p>
-        <ul>
-          <li><strong>Quote requests:</strong> your name, email, phone, property address, the services you’re interested in, details about the yard, and your preferred visit time.</li>
-          <li><strong>Contact messages:</strong> your name, email, optional phone number, topic and message.</li>
-          <li><strong>Calls, texts and emails</strong> you send us directly, including any photos.</li>
-        </ul>
-        <p>We don’t ask for payment details on this website.</p>
+        <h3>Estimate requests</h3>
+        <p>Your name, email, phone number, property address, the services you are interested in, lot size, property details, timing preferences and any notes you add.</p>
+        <h3>Contact messages</h3>
+        <p>Your name, email, optional phone number, the topic you choose and your message.</p>
+        <h3>Technical information</h3>
+        <p>
+          Our hosting provider may keep standard server logs (such as IP address, browser type and pages requested) for security and reliability. Fonts are loaded from Google
+          Fonts and photographs from Pexels, which receive your IP address when your browser requests those files.
+        </p>
       </>
     ),
   },
@@ -22,55 +38,65 @@ const sections = [
     title: 'How we use it',
     body: (
       <ul>
-        <li>To respond to your request, schedule a walk-through and prepare a quote.</li>
-        <li>To provide and bill for services you have agreed to.</li>
-        <li>To send service notes and updates about visits to your property.</li>
-        <li>To keep basic business records as required by law.</li>
+        <li>To reply to your enquiry and arrange a walk-through.</li>
+        <li>To prepare estimates, schedule visits and invoice for work you approve.</li>
+        <li>To send service notes about your property and confirmations of your requests.</li>
+        <li>To keep records required for tax, insurance and legal purposes.</li>
       </ul>
     ),
   },
   {
-    id: 'share',
-    title: 'Who we share it with',
-    body: (
-      <>
-        <p>We do not sell or rent your personal information, and we do not share it for advertising.</p>
-        <p>We share information only with service providers that help us run the business, such as email delivery and website hosting, under terms that limit how they use it. We may also share it when the law requires.</p>
-      </>
-    ),
-  },
-  {
-    id: 'cookies',
-    title: 'Cookies and browser storage',
+    id: 'storage',
+    title: 'Browser storage and cookies',
     body: (
       <p>
-        This website does not use advertising or cross-site tracking cookies. It uses your browser’s local storage to remember small choices, like dismissing the announcement bar or this site’s cookie notice. You can clear this at any time in your browser settings. Fonts and images are loaded from Google Fonts and Pexels, which may receive your IP address as part of delivering those files.
+        This site stores a few small values in your browser’s local storage: whether you have dismissed the announcement bar and your choice on the cookie notice. These stay on your
+        device and are not used to track you. You can clear them at any time in your browser settings.
       </p>
     ),
   },
   {
-    id: 'rights',
-    title: 'Your California privacy rights',
+    id: 'sharing',
+    title: 'Who we share it with',
     body: (
       <>
-        <p>
-          California residents may have the right to know what personal information we hold about them, to ask us to correct or delete it, and to opt out of its sale or sharing. We don’t sell or share personal information as defined by California law.
-        </p>
-        <p>To make a request, email <a href={site.emailHref}>{site.email}</a> or call <a href={site.phoneHref}>{site.phoneDisplay}</a>. We will verify the request and respond within the time the law requires.</p>
+        <p>We share information only with service providers who help us run the business, and only as much as they need:</p>
+        <ul>
+          <li>Website and form hosting, and the database that stores form submissions.</li>
+          <li>An email delivery provider, to send confirmations and replies.</li>
+          <li>Accounting and payment providers, if you become a client.</li>
+        </ul>
+        <p>We may also disclose information where the law requires it.</p>
       </>
     ),
   },
   {
     id: 'retention',
     title: 'How long we keep it',
-    body: <p>We keep quote and contact details for as long as needed to respond and, for clients, for the length of the relationship plus the period required for tax and business records. Requests that don’t become jobs are deleted periodically.</p>,
+    body: <p>Enquiries that do not become work are deleted within 24 months. Client records are kept as long as needed for the work and for tax and legal requirements.</p>,
+  },
+  {
+    id: 'rights',
+    title: 'Your choices',
+    body: (
+      <p>
+        You can ask us what information we hold about you, ask us to correct it, or ask us to delete it, subject to records we must keep by law. Virginia residents may have
+        additional rights under the Virginia Consumer Data Protection Act where it applies. Contact us using the details below.
+      </p>
+    ),
+  },
+  {
+    id: 'children',
+    title: 'Children',
+    body: <p>This site is intended for adults arranging services for a property. We do not knowingly collect information from children under 13.</p>,
   },
   {
     id: 'contact',
     title: 'Contact',
     body: (
       <p>
-        {site.legalName}, {site.address.street}, {site.address.city}, {site.address.region} {site.address.postal}. Email <a href={site.emailHref}>{site.email}</a>.
+        {site.legalName}, {a.street}, {a.city}, {a.region} {a.postal}. Phone <a href={site.phoneHref}>{site.phoneDisplay}</a>, email{' '}
+        <a href={site.emailHref}>{site.email}</a>.
       </p>
     ),
   },
@@ -78,12 +104,13 @@ const sections = [
 
 export default function Privacy() {
   return (
-    <Legal
-      title="Privacy Policy"
-      description="How DC Nova LLC collects, uses and protects the information you share through our website, quote requests and contact form."
-      updated="2026-11-16"
-      intro={`This policy explains what information ${site.legalName} collects through this website and how we use it. In short: we use your details to answer you and look after your property, and nothing else.`}
+    <LegalPage
+      title="Privacy policy"
+      seoTitle="Privacy Policy"
+      description="How Supernova LLC collects, uses and protects information submitted through this website."
+      updated="2026-12-04"
       sections={sections}
+      other={{ href: '/terms', label: 'Read the terms of service' }}
     />
   );
 }

@@ -1,65 +1,94 @@
+import { Link } from 'react-router-dom';
+import LegalPage from '@/components/LegalPage';
 import { site } from '@/config/site';
-import Legal from './Legal';
 
 const sections = [
   {
-    id: 'website',
-    title: 'Using this website',
-    body: <p>The content on this site is general information about our services and about lawn care in inland San Diego County. It is not professional, legal or fire-safety advice for your specific property. Requirements such as defensible-space rules are set by government agencies and can change.</p>,
+    id: 'about',
+    title: 'About these terms',
+    body: (
+      <p>
+        These terms cover your use of this website, operated by {site.legalName} of {site.address.city}, Virginia. Work we carry out on your property is governed by the written
+        estimate, proposal or service agreement you accept, which takes precedence over anything on this site.
+      </p>
+    ),
   },
   {
-    id: 'quotes',
-    title: 'Quotes and prices',
+    id: 'estimates',
+    title: 'Estimates and information on this site',
     body: (
       <>
-        <p>Prices shown on this website are starting points for illustration only. A quote is binding only once we have seen the property and sent it to you in writing.</p>
-        <p>Written quotes are valid for 30 days unless stated otherwise. If the scope of work changes once we start, we agree any price change with you before doing the extra work.</p>
+        <p>
+          Descriptions of services, seasonal timing, plan inclusions and advice in the journal are general information. They are not a quote and may not suit every property.
+          Prices are given only in a written estimate after we have assessed the property.
+        </p>
+        <p>Submitting an estimate request does not create a contract or reserve a slot. A booking is confirmed only when you accept a written scope and we confirm a date.</p>
       </>
     ),
   },
   {
-    id: 'plans',
-    title: 'Maintenance plans',
+    id: 'scheduling',
+    title: 'Scheduling and weather',
     body: (
-      <ul>
-        <li>Plans are month to month. You can pause or cancel with notice before your next scheduled visit.</li>
-        <li>Visits missed because of weather, holidays or unsafe conditions (including red-flag fire days) are rescheduled, not skipped.</li>
-        <li>We may decline to work on any day when conditions make the work unsafe.</li>
-      </ul>
+      <p>
+        Outdoor work depends on weather and ground conditions. We may move a visit to the next suitable day to avoid damaging turf, beds or hardscape bases, and will let you know when
+        we do.
+      </p>
     ),
   },
   {
     id: 'access',
-    title: 'Property access and safety',
+    title: 'Property access and utilities',
     body: (
       <ul>
-        <li>Please give us safe access on visit days and secure pets.</li>
-        <li>Tell us about hidden hazards such as shallow lines, buried cables, sprinkler heads or soft ground. We aren’t responsible for damage to unmarked items we couldn’t reasonably have known about.</li>
-        <li>If we damage something through our own error, we will repair or replace it.</li>
+        <li>You agree to give our crews safe access on scheduled days, and to tell us about pets, gate codes and hazards.</li>
+        <li>Please mark private lines that VA811 does not locate, such as irrigation, invisible pet fences, low-voltage lighting and private gas or power lines.</li>
+        <li>You are responsible for any HOA or architectural approvals the work requires; we will supply drawings and specifications to support your application.</li>
       </ul>
     ),
   },
   {
     id: 'guarantee',
-    title: 'Re-service promise',
-    body: <p>If something in the agreed scope was missed, tell us within 48 hours of the visit and we will return to fix it at no charge. (Placeholder: the owner is to confirm these terms.)</p>,
+    title: 'Satisfaction and guarantees',
+    body: (
+      <p>
+        If something on a maintenance visit is not right, tell us within 48 hours and we will return to put it right. Plant warranties and hardscape workmanship guarantees, where
+        offered, are set out in writing in the relevant proposal.
+      </p>
+    ),
   },
   {
-    id: 'payment',
-    title: 'Payment',
-    body: <p>Maintenance plans are billed monthly. Projects and one-off jobs are invoiced on completion unless your written quote says otherwise. Payment terms are stated on each invoice.</p>,
+    id: 'billing',
+    title: 'Billing',
+    body: <p>Maintenance is invoiced monthly for completed visits. Projects are invoiced in the stages written into the proposal. Payment terms appear on each invoice.</p>,
+  },
+  {
+    id: 'site-use',
+    title: 'Using this website',
+    body: (
+      <p>
+        Content on this site, including text, the Supernova name and logo, is owned by {site.legalName} or used with permission. Photographs are representative stock images
+        used under the Pexels license. Please do not copy site content for commercial use without permission.
+      </p>
+    ),
   },
   {
     id: 'liability',
-    title: 'Limits of liability',
-    body: <p>To the extent permitted by law, our liability for any claim related to our services is limited to the amount you paid for the service in question. Nothing in these terms limits rights you have under California law that cannot be waived.</p>,
-  },
-  {
-    id: 'contact',
-    title: 'Contact',
+    title: 'Limitation of liability',
     body: (
       <p>
-        Questions about these terms: <a href={site.emailHref}>{site.email}</a> or <a href={site.phoneHref}>{site.phoneDisplay}</a>.
+        This website is provided as is. To the extent allowed by law, {site.legalName} is not liable for losses arising from use of information on this site. Nothing in these terms
+        limits liability that cannot be limited under Virginia law.
+      </p>
+    ),
+  },
+  {
+    id: 'law',
+    title: 'Governing law and changes',
+    body: (
+      <p>
+        These terms are governed by the laws of the Commonwealth of Virginia. We may update them from time to time; the date at the top shows the latest version. Questions?{' '}
+        <Link to="/contact">Contact us</Link>.
       </p>
     ),
   },
@@ -67,12 +96,13 @@ const sections = [
 
 export default function Terms() {
   return (
-    <Legal
-      title="Terms of Service"
-      description="The terms that apply to DC Nova LLC’s website, quotes, maintenance plans and lawn care services in Ramona and inland San Diego County."
-      updated="2026-11-16"
-      intro={`These terms cover your use of this website and the services ${site.legalName} provides. Your written quote or service agreement takes priority where it says something different.`}
+    <LegalPage
+      title="Terms of service"
+      seoTitle="Terms of Service"
+      description="Terms for using the Supernova LLC website and how estimates, scheduling, access and billing work."
+      updated="2026-12-04"
       sections={sections}
+      other={{ href: '/privacy', label: 'Read the privacy policy' }}
     />
   );
 }

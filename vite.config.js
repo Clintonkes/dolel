@@ -13,7 +13,7 @@ const SITE_URL = (process.env.SITE_URL || site.deploy.domain || site.deploy.gith
 /** Emits sitemap.xml and robots.txt from the route list in src/config/site.js. */
 function seoFiles() {
   return {
-    name: 'dcnova-seo-files',
+    name: 'supernova-seo-files',
     apply: 'build',
     generateBundle() {
       const today = new Date().toISOString().slice(0, 10);
@@ -39,7 +39,7 @@ function seoFiles() {
 
 export default defineConfig({
   // Relative asset paths: the same build works at the domain root and under
-  // /dcnova/ on github.io. public/404.html always lands visitors on the
+  // /supernova/ on github.io. public/404.html always lands visitors on the
   // base index.html, so relative URLs resolve correctly on deep links.
   base: './',
   plugins: [react(), seoFiles()],
