@@ -1,16 +1,15 @@
 import { Link } from 'react-router-dom';
-import { BadgeCheck } from 'lucide-react';
 import Seo from '@/components/Seo';
 import Img from '@/components/Img';
 import { Arrow, Ph, Reveal, StripeRule, WipeFrame } from '@/components/ui';
-import { credentials, photos, team, values } from '@/data/content';
+import { photos, values } from '@/data/content';
 
 export default function About() {
   return (
     <>
       <Seo
         title="About Supernova LLC"
-        description="Supernova LLC is a lawn care and landscaping company based in Gainesville, Virginia. Who we are, how we work, the crew behind it and our credentials."
+        description="Supernova LLC is a lawn care and landscaping company based in Gainesville, Virginia. Who we are, why the name, and the rules every crew works by."
       />
 
       {/* Opening: a split statement, photo on the left this time. */}
@@ -65,52 +64,6 @@ export default function About() {
               </Reveal>
             ))}
           </ol>
-        </div>
-      </section>
-
-      <section aria-labelledby="team-title" className="py-20 sm:py-28">
-        <div className="frame">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <p className="label text-stone">The people</p>
-              <h2 id="team-title" className="mt-5 text-[clamp(2.2rem,4vw,3.6rem)]">Who will be on your property.</h2>
-            </div>
-            <Ph className="text-stone">Team names, roles &amp; photos to be supplied</Ph>
-          </div>
-          <ul className="mt-12 grid gap-4 md:grid-cols-3">
-            {team.map((m, i) => (
-              <Reveal as="li" key={m.role} delay={i * 100} className="overflow-hidden rounded-card bg-ash-2">
-                <div className="halo relative grid aspect-[4/3] place-items-center bg-ash" aria-hidden="true">
-                  <span className="font-display text-7xl text-graphite">{m.initials}</span>
-                </div>
-                <div className="p-6 sm:p-8">
-                  <p className="label-plain text-stone">{m.role}</p>
-                  <h3 className="mt-2 text-2xl">{m.name}</h3>
-                  <p className="mt-3 text-sm text-graphite/70">{m.bio}</p>
-                </div>
-              </Reveal>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section aria-labelledby="cred-title" className="bg-ash py-20 sm:py-24">
-        <div className="frame grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <p className="label text-stone">Credentials</p>
-            <h2 id="cred-title" className="mt-5 text-[clamp(2rem,3.5vw,3rem)]">Paperwork, in order.</h2>
-            <p className="mt-5 text-graphite/75">Ask for any of these at your walk-through. We would rather you check.</p>
-          </div>
-          <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-8">
-            {credentials.map((c) => (
-              <li key={c.title} className="rounded-card bg-paper p-6">
-                <BadgeCheck className="h-7 w-7 text-graphite" strokeWidth={1.4} aria-hidden="true" />
-                <h3 className="mt-4 font-sans text-lg font-semibold">{c.title}</h3>
-                <p className="mt-2 text-sm text-graphite/70">{c.text}</p>
-                {c.placeholder && <Ph className="mt-4 text-stone">To confirm</Ph>}
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 

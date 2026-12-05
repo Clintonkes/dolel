@@ -90,21 +90,6 @@ export const values = [
   { title: 'Say it in writing', text: 'Scopes, prices and schedules are written down before work starts, so expectations are the same on both sides.' },
 ];
 
-/** PLACEHOLDER team: names, roles and bios to be supplied by the owner. */
-export const team = [
-  { initials: 'SN', name: '[Owner name]', role: 'Founder & owner', bio: 'Owner to supply a short bio: background, how Supernova started and what they still do on site every week.', placeholder: true },
-  { initials: 'CL', name: '[Crew lead name]', role: 'Maintenance crew lead', bio: 'Crew lead bio placeholder: years on the tools, the routes they run, a detail clients will recognise.', placeholder: true },
-  { initials: 'PL', name: '[Project lead name]', role: 'Design & hardscape lead', bio: 'Project lead bio placeholder: training, the kind of builds they enjoy, any certifications held.', placeholder: true },
-];
-
-/** PLACEHOLDER credentials: confirm each before launch. */
-export const credentials = [
-  { title: 'Virginia business registration', text: 'Supernova LLC. Registration details to be confirmed by the owner.', placeholder: true },
-  { title: 'General liability insurance', text: 'Certificate of insurance available on request. Carrier and limits to be confirmed.', placeholder: true },
-  { title: 'Hardscape installer training', text: 'Manufacturer or industry installer certification, if held. Owner to confirm.', placeholder: true },
-  { title: 'Pesticide applicator certification', text: 'Virginia certified applicator status, if held. Owner to confirm.', placeholder: true },
-];
-
 /* ── Pricing ─────────────────────────────────────────────────────────────── */
 export const pricingFactors = [
   { title: 'Turf area & terrain', text: 'Square footage matters, but so do slopes, ditches and how many obstacles there are to trim around.' },

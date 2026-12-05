@@ -24,7 +24,7 @@ Repository: https://github.com/Clintonkes/supernova
 | --- | --- |
 | Business details, colours, fonts, nav, hours, service areas, trust signals, form settings, deploy paths | `src/config/site.js` (Tailwind and Vite read it too) |
 | Services (cards and `/services/:slug` pages) | `src/data/services.js` |
-| Photos, gallery, process, FAQ, team, credentials, pricing, journal posts | `src/data/content.js` |
+| Photos, gallery, process, FAQ, values, pricing, journal posts | `src/data/content.js` |
 | Form submission (the single submit function) | `src/lib/submitForm.js` |
 
 ## Before launch: placeholders to replace
@@ -33,7 +33,6 @@ Everything below is marked with a dashed **Placeholder** chip on the site:
 
 - **Email address**: none was supplied. `site.email` is `hello@supernovallc.com` with `emailPlaceholder: true`. Set the real address and flip the flag (it is then also added to the JSON-LD). Set `ADMIN_EMAIL` on the backend too.
 - **Trust signals**: insurance, workmanship guarantee terms, years in business, star rating (`site.trust`)
-- **Team** names, roles, bios and photos; **credentials** (`content.js`)
 - **Company story** details on `/about`
 - **Legal pages**: have them reviewed before launch
 
