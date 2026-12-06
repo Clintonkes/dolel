@@ -153,14 +153,14 @@
 }
 .js .reveal.is-in { opacity: 1; transform: none; }
 
-/* Image reveal: frames scale and fade in when they enter view. */
+/* Image reveal: frames settle from a slight zoom when they enter view.
+   Images stay visible throughout, so a photo shows the moment it loads. */
 .js .wipe > * {
-  opacity: 0;
   transform: scale(1.06);
-  transition: opacity 1s ease, transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
   transition-delay: var(--d, 0ms);
 }
-.js .wipe.is-in > * { opacity: 1; transform: none; }
+.js .wipe.is-in > * { transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

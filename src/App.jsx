@@ -4,20 +4,45 @@ import Layout from '@/components/Layout';
 import Home from '@/pages/Home';
 
 // Home ships in the main bundle; every other page is split into its own chunk.
-const About = lazy(() => import('@/pages/About'));
-const Services = lazy(() => import('@/pages/Services'));
-const ServiceDetail = lazy(() => import('@/pages/ServiceDetail'));
-const Pricing = lazy(() => import('@/pages/Pricing'));
-const Gallery = lazy(() => import('@/pages/Gallery'));
-const ServiceAreas = lazy(() => import('@/pages/ServiceAreas'));
-const Faq = lazy(() => import('@/pages/Faq'));
-const Blog = lazy(() => import('@/pages/Blog'));
-const BlogPost = lazy(() => import('@/pages/BlogPost'));
-const Quote = lazy(() => import('@/pages/Quote'));
-const Contact = lazy(() => import('@/pages/Contact'));
-const Privacy = lazy(() => import('@/pages/Privacy'));
-const Terms = lazy(() => import('@/pages/Terms'));
-const NotFound = lazy(() => import('@/pages/NotFound'));
+const loaders = {
+  About: () => import('@/pages/About'),
+  Services: () => import('@/pages/Services'),
+  ServiceDetail: () => import('@/pages/ServiceDetail'),
+  Pricing: () => import('@/pages/Pricing'),
+  Gallery: () => import('@/pages/Gallery'),
+  ServiceAreas: () => import('@/pages/ServiceAreas'),
+  Faq: () => import('@/pages/Faq'),
+  Blog: () => import('@/pages/Blog'),
+  BlogPost: () => import('@/pages/BlogPost'),
+  Quote: () => import('@/pages/Quote'),
+  Contact: () => import('@/pages/Contact'),
+  Privacy: () => import('@/pages/Privacy'),
+  Terms: () => import('@/pages/Terms'),
+  NotFound: () => import('@/pages/NotFound'),
+};
+const About = lazy(loaders.About);
+const Services = lazy(loaders.Services);
+const ServiceDetail = lazy(loaders.ServiceDetail);
+const Pricing = lazy(loaders.Pricing);
+const Gallery = lazy(loaders.Gallery);
+const ServiceAreas = lazy(loaders.ServiceAreas);
+const Faq = lazy(loaders.Faq);
+const Blog = lazy(loaders.Blog);
+const BlogPost = lazy(loaders.BlogPost);
+const Quote = lazy(loaders.Quote);
+const Contact = lazy(loaders.Contact);
+const Privacy = lazy(loaders.Privacy);
+const Terms = lazy(loaders.Terms);
+const NotFound = lazy(loaders.NotFound);
+
+// Fetch every page chunk once the first page has loaded, so later
+// navigation renders straight away instead of showing a loader.
+if (typeof window !== 'undefined') {
+  const warm = () => Object.values(loaders).forEach((load) => load().catch(() => {}));
+  const idle = window.requestIdleCallback || ((cb) => setTimeout(cb, 1500));
+  if (document.readyState === 'complete') idle(warm);
+  else window.addEventListener('load', () => idle(warm), { once: true });
+}
 
 function PageFallback() {
   return (

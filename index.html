@@ -9,6 +9,25 @@
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="preconnect" href="https://images.pexels.com" />
+    <link rel="dns-prefetch" href="https://images.pexels.com" />
+    <script>
+      // On the home page, start downloading the hero photo before the app's
+      // JavaScript arrives. Must match photos.hero in src/data/content.js and
+      // the sizes used by the hero <Img> in src/pages/Home.jsx.
+      (function () {
+        var p = location.pathname.replace(/\/supernova\/?$/, '/');
+        if (p !== '/' || location.search.indexOf('?/') === 0) return;
+        var u = 'https://images.pexels.com/photos/259588/pexels-photo-259588.jpeg?auto=compress&cs=tinysrgb&w=';
+        var l = document.createElement('link');
+        l.rel = 'preload';
+        l.as = 'image';
+        l.setAttribute('fetchpriority', 'high');
+        l.setAttribute('imagesrcset', [480, 800, 1200, 1600, 2200].map(function (w) { return u + w + ' ' + w + 'w'; }).join(', '));
+        l.setAttribute('imagesizes', '(min-width:1400px) 86rem, 100vw');
+        l.href = u + 1200;
+        document.head.appendChild(l);
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />

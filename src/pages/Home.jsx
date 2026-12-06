@@ -20,7 +20,7 @@ function Hero() {
   return (
     <section aria-labelledby="hero-title" className="frame pt-3 sm:pt-4">
       <div className="on-dark relative flex min-h-[620px] overflow-hidden rounded-[2rem] bg-graphite text-paper sm:rounded-[2.5rem] lg:min-h-[calc(100svh-150px)]">
-        <Img src={photos.hero.src} alt={photos.hero.alt} priority sizes="(min-width:1400px) 86rem, 100vw" className="absolute inset-0 h-full w-full animate-fade" />
+        <Img src={photos.hero.src} alt={photos.hero.alt} priority sizes="(min-width:1400px) 86rem, 100vw" className="absolute inset-0 h-full w-full" />
         <div className="absolute inset-0 bg-gradient-to-t from-graphite/90 via-graphite/55 to-graphite/10 lg:bg-gradient-to-r lg:from-graphite/90 lg:via-graphite/50 lg:to-transparent" aria-hidden="true" />
         <div className="relative grid w-full gap-10 p-6 pb-8 pt-24 sm:p-12 lg:grid-cols-12 lg:items-end lg:p-16">
           <div className="lg:col-span-7">
