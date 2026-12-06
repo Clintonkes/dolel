@@ -44,6 +44,7 @@ export function LocalBusinessSchema() {
     description: site.description,
     url: `${SITE_URL}/`,
     telephone: site.phone,
+    email: site.email,
     image: `${SITE_URL}/og-image.png`,
     logo: `${SITE_URL}/apple-touch-icon.png`,
     address: {

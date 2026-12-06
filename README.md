@@ -1,6 +1,6 @@
 # Supernova LLC
 
-Marketing site for **Supernova LLC**, a lawn care and landscaping company at 7501 Godfrey St Apt 301, Gainesville, Virginia 20155 (western Prince William County). Phone (571) 247-5677.
+Marketing site for **Supernova LLC**, a lawn care and landscaping company at 7501 Godfrey St Apt 301, Gainesville, Virginia 20155 (western Prince William County). Phone (571) 247-5677, email supernovaxl@proton.me. Live at https://supernovacare.org.
 
 - **Frontend**: React 18, Vite, React Router, Tailwind and react-helmet-async, in `src/`. Deployed to GitHub Pages by `.github/workflows/frontend.yml` on every push to `main`.
 - **Backend**: FastAPI and SQLAlchemy, in `backend/`. Stores estimate requests and contact messages and sends emails. Deployable to Render from `render.yaml` and the `Dockerfile`.
@@ -31,7 +31,6 @@ Repository: https://github.com/Clintonkes/supernova
 
 Everything below is marked with a dashed **Placeholder** chip on the site:
 
-- **Email**: the site shows no email address (none was supplied). Set `ADMIN_EMAIL` on the backend to receive new-request notifications; without it, requests are still stored but no notification is sent.
 - **Trust signals**: insurance, workmanship guarantee terms, years in business, star rating (`site.trust`)
 - **Company story** details on `/about`
 - **Legal pages**: have them reviewed before launch
@@ -74,17 +73,17 @@ ADMIN_PASSWORD=devpass123 uvicorn main:app --reload   # http://localhost:8000/do
 1. Repo → Settings → Pages → Source: **GitHub Actions**.
 2. Repo → Settings → Secrets and variables → Actions → **Variables**:
    - `VITE_API_URL` = the Render backend URL, e.g. `https://supernova-backend.onrender.com`
-   - `CUSTOM_DOMAIN` = e.g. `supernovallc.com` (optional; sets canonical URLs, Open Graph, sitemap and writes `CNAME`)
+   - `CUSTOM_DOMAIN` (optional): overrides the default `supernovacare.org` used for canonical URLs, Open Graph, sitemap and `CNAME`
 3. Push to `main`.
 
-Without a custom domain the site is served at `https://clintonkes.github.io/supernova/`. One build works there and at a domain root: the router base is detected at runtime (`src/lib/paths.js`), assets use relative URLs (`base: './'`), and `public/404.html` + the script at the end of `index.html` restore deep links. If you rename the repo, update `site.deploy` and `REPO` in `public/404.html`.
+Until the domain is connected the site is served at `https://clintonkes.github.io/supernova/`. One build works there and at a domain root: the router base is detected at runtime (`src/lib/paths.js`), assets use relative URLs (`base: './'`), and `public/404.html` + the script at the end of `index.html` restore deep links. If you rename the repo, update `site.deploy` and `REPO` in `public/404.html`.
 
-For a custom domain, add DNS records at the registrar:
+To connect `supernovacare.org`, add DNS records at the registrar:
 - `A` records for `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
 - `CNAME` for `www`: `clintonkes.github.io`
 
-Then Settings → Pages → **Custom domain**, and tick **Enforce HTTPS** once the certificate is issued.
+Then Settings → Pages → **Custom domain** → `supernovacare.org`, and tick **Enforce HTTPS** once the certificate is issued.
 
 ### Backend (Render)
 
-Render → New → Blueprint → pick this repo; it creates `supernova-backend` from `render.yaml`. Set `DATABASE_URL`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and optionally `RESEND_API_KEY`/`EMAIL_FROM`. `https://clintonkes.github.io` is already allowed for CORS; once the custom domain is live, add it via `CORS_ORIGINS` (e.g. `https://supernovallc.com,https://www.supernovallc.com`).
+Render → New → Blueprint → pick this repo; it creates `supernova-backend` from `render.yaml`. Set `DATABASE_URL`, `ADMIN_PASSWORD`, `ADMIN_EMAIL` (defaults to supernovaxl@proton.me), and optionally `RESEND_API_KEY`/`EMAIL_FROM`. `https://clintonkes.github.io`, `https://supernovacare.org` and `https://www.supernovacare.org` are already allowed for CORS; add any others via `CORS_ORIGINS`.

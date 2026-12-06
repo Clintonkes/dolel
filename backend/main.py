@@ -23,7 +23,7 @@ app = FastAPI(title="Supernova LLC API", version="1.0.0")
 
 # Business inbox for new-request notifications and the admin login.
 # No default: set ADMIN_EMAIL in the environment.
-ADMIN_EMAIL = os.getenv("ADMIN_EMAIL")
+ADMIN_EMAIL = os.getenv("ADMIN_EMAIL", "supernovaxl@proton.me")
 
 origins = [
     "http://localhost:5173",
@@ -36,7 +36,9 @@ origins = [
     # GitHub Pages default URL (the site is served from /<repo> there; an
     # origin has no path, so this one entry covers it).
     "https://clintonkes.github.io",
-    # The custom domain is added through CORS_ORIGINS once it is live.
+    # Custom domain.
+    "https://supernovacare.org",
+    "https://www.supernovacare.org",
 ]
 render_url = os.getenv("RENDER_EXTERNAL_URL")
 if render_url:

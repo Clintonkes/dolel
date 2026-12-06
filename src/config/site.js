@@ -20,6 +20,11 @@ export const site = {
   phoneDisplay: '(571) 247-5677',
   phoneHref: 'tel:+15712475677',
 
+  email: 'supernovaxl@proton.me',
+  get emailHref() {
+    return `mailto:${this.email}`;
+  },
+
   address: {
     street: '7501 Godfrey St Apt 301',
     city: 'Gainesville',
@@ -147,9 +152,9 @@ export const site = {
     // root of a custom domain.
     repoBase: 'supernova',
     githubUrl: 'https://clintonkes.github.io/supernova',
-    // Custom domain (e.g. 'https://supernovallc.com'). Leave empty until the
-    // domain is live; the CUSTOM_DOMAIN repo variable overrides it at build.
-    domain: '',
+    // Custom domain. Canonical URLs, Open Graph, sitemap and CNAME use it;
+    // the CUSTOM_DOMAIN repo variable overrides it at build.
+    domain: 'https://supernovacare.org',
   },
 };
 

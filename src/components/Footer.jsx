@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { MapPin, Phone } from 'lucide-react';
+import { Mail, MapPin, Phone } from 'lucide-react';
 import { site } from '@/config/site';
 import { services } from '@/data/services';
 import Logo from './Logo';
@@ -54,6 +54,10 @@ export default function Footer() {
               <li className="flex gap-3">
                 <Phone className="mt-1 h-4 w-4 shrink-0 text-lemon" aria-hidden="true" />
                 <a href={site.phoneHref} className="link-u">{site.phoneDisplay}</a>
+              </li>
+              <li className="flex gap-3">
+                <Mail className="mt-1 h-4 w-4 shrink-0 text-lemon" aria-hidden="true" />
+                <a href={site.emailHref} className="link-u break-all">{site.email}</a>
               </li>
             </ul>
           </div>
