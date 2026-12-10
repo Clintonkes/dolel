@@ -3,7 +3,7 @@ import { sized, srcSet } from '@/lib/img';
 
 /**
  * Responsive photo. Lazy by default; pass priority for above-the-fold images.
- * If a photo ever fails to load it becomes a striped swath panel with the same
+ * If a photo ever fails to load it becomes a striped fronds panel with the same
  * accessible name, so the layout never shows a broken image.
  */
 export default function Img({ src, alt, sizes = '100vw', className = '', priority = false, width = 1600, height = 1067, style }) {
@@ -15,7 +15,7 @@ export default function Img({ src, alt, sizes = '100vw', className = '', priorit
         aria-label={alt || undefined}
         aria-hidden={alt ? undefined : true}
         style={style}
-        className={`swath ${className}`}
+        className={`fronds ${className}`}
       />
     );
   }
@@ -32,7 +32,7 @@ export default function Img({ src, alt, sizes = '100vw', className = '', priorit
       fetchpriority={priority ? 'high' : 'auto'}
       onError={() => setFailed(true)}
       style={style}
-      className={`bg-fern object-cover ${className}`}
+      className={`bg-paper object-cover ${className}`}
     />
   );
 }

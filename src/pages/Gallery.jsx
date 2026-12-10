@@ -22,7 +22,7 @@ export default function Gallery() {
         eyebrow="Gallery"
         title={
           <>
-            Look closely. <span className="text-flare">That’s the point.</span>
+            Look closely. <span className="text-lagoon">That’s the point.</span>
           </>
         }
         lede="Stripes, edges, beds and turf, filed by the kind of work. Tap any photo to see it full size."
@@ -43,16 +43,16 @@ export default function Gallery() {
                   type="button"
                   aria-pressed={on}
                   onClick={() => setFilter(c)}
-                  className={`cut inline-flex min-h-[44px] items-center gap-2 px-4 text-[0.95rem] font-semibold transition-colors ${on ? 'text-oak' : 'text-shell hover:text-flare'}`}
-                  style={{ '--cut': '8px', '--c': on ? '#FF6B2C' : '#1E2B24' }}
+                  className={`leaf inline-flex min-h-[44px] items-center gap-2 px-4 text-[0.95rem] font-semibold transition-colors ${on ? 'text-canvas' : 'text-ink hover:text-lagoon'}`}
+                  style={{ '--r': '8px', '--c': on ? '#0A6A62' : '#FFFDF8' }}
                 >
                   {c}
-                  <span className={`text-xs ${on ? 'text-oak/70' : 'text-sage'}`}>{count}</span>
+                  <span className={`text-xs ${on ? 'text-canvas/70' : 'text-muted'}`}>{count}</span>
                 </button>
               );
             })}
           </div>
-          <p className="text-sm text-sage" aria-live="polite">
+          <p className="text-sm text-muted" aria-live="polite">
             Showing {items.length} {items.length === 1 ? 'photo' : 'photos'}
             {filter !== 'All' && ` of ${filter.toLowerCase()}`}
           </p>
@@ -73,12 +73,12 @@ export default function Gallery() {
                   sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 100vw"
                   className={`w-full transition-transform duration-700 group-hover:scale-[1.04] ${g.tall ? 'aspect-[3/4]' : 'aspect-[4/3]'}`}
                 />
-                <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-oak/90 via-oak/40 to-transparent p-4 pt-16">
+                <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-ink/90 via-ink/40 to-transparent p-4 pt-16">
                   <span>
-                    <span className="block text-xs font-semibold uppercase tracking-[0.1em] text-flare-soft">{g.category}</span>
+                    <span className="block text-xs font-semibold uppercase tracking-[0.1em] text-lagoon-soft">{g.category}</span>
                     <span className="mt-1 block font-display text-lg font-semibold leading-tight">{g.caption}</span>
                   </span>
-                  <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center bg-flare text-oak opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                  <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center bg-lagoon text-canvas opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                     <Expand className="h-4 w-4" />
                   </span>
                 </span>
@@ -86,7 +86,7 @@ export default function Gallery() {
             </li>
           ))}
         </ul>
-        <p className="mt-6 text-sm text-sage">
+        <p className="mt-6 text-sm text-muted">
           Representative photography from Pexels. <span className="ph ml-1">Replace with Dolel job photos</span>
         </p>
       </section>

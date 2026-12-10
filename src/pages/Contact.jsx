@@ -29,12 +29,12 @@ function MapPlaceholder() {
       href={site.mapsUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className="group relative block overflow-hidden border border-rule"
+      className="group relative block overflow-hidden border border-line"
       aria-label={`Open ${site.address.street}, ${site.address.city} in Google Maps (new tab)`}
     >
       <svg viewBox="0 0 600 300" className="block h-auto w-full" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-        <rect width="600" height="300" fill="#0A0F0C" />
-        <g stroke="#1E2B24" strokeWidth="1">
+        <rect width="600" height="300" fill="#ECE4D4" />
+        <g stroke="#FFFDF8" strokeWidth="1">
           {Array.from({ length: 14 }, (_, i) => (
             <line key={`v${i}`} x1={i * 46} y1="0" x2={i * 46 - 60} y2="300" />
           ))}
@@ -42,24 +42,24 @@ function MapPlaceholder() {
             <line key={`h${i}`} x1="0" y1={i * 42} x2="600" y2={i * 42 + 18} />
           ))}
         </g>
-        <path d="M600 40 C 520 70, 480 30, 440 90 S 400 200, 470 240 S 560 260, 600 300" fill="none" stroke="#27382F" strokeWidth="38" />
-        <path d="M0 210 L 600 150" stroke="#2E3D35" strokeWidth="6" />
-        <path d="M250 0 L 210 300" stroke="#2E3D35" strokeWidth="6" />
-        <text x="478" y="160" fill="#9DA894" fontSize="12" fontWeight="600" letterSpacing="2">ST. JOHNS RIVER</text>
+        <path d="M600 40 C 520 70, 480 30, 440 90 S 400 200, 470 240 S 560 260, 600 300" fill="none" stroke="#ECE4D4" strokeWidth="38" />
+        <path d="M0 210 L 600 150" stroke="#DCD2BF" strokeWidth="6" />
+        <path d="M250 0 L 210 300" stroke="#DCD2BF" strokeWidth="6" />
+        <text x="478" y="160" fill="#575B74" fontSize="12" fontWeight="600" letterSpacing="2">ST. JOHNS RIVER</text>
         <g transform="translate(236 188)">
-          <circle r="34" fill="#FF6B2C" opacity="0.18" />
-          <path d="M0-30c-11 0-20 9-20 20 0 15 20 34 20 34s20-19 20-34c0-11-9-20-20-20Z" fill="#FF6B2C" />
-          <circle cy="-10" r="7" fill="#0A0F0C" />
+          <circle r="34" fill="#0A6A62" opacity="0.18" />
+          <path d="M0-30c-11 0-20 9-20 20 0 15 20 34 20 34s20-19 20-34c0-11-9-20-20-20Z" fill="#0A6A62" />
+          <circle cy="-10" r="7" fill="#ECE4D4" />
         </g>
       </svg>
-      <span className="absolute bottom-0 left-0 right-0 flex items-center justify-between gap-3 bg-oak/90 px-5 py-4 text-sm">
+      <span className="absolute bottom-0 left-0 right-0 flex items-center justify-between gap-3 bg-canvas/90 px-5 py-4 text-sm">
         <span>
           <span className="block font-semibold">{site.address.street}</span>
-          <span className="text-sage">
+          <span className="text-muted">
             {site.address.city}, {site.address.region} {site.address.postal}
           </span>
         </span>
-        <span className="inline-flex items-center gap-1 font-semibold text-flare group-hover:underline">
+        <span className="inline-flex items-center gap-1 font-semibold text-lagoon group-hover:underline">
           Directions <ArrowUpRight className="h-4 w-4" />
         </span>
       </span>
@@ -73,9 +73,9 @@ function Hours() {
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="flex items-center gap-2 font-display text-xl font-semibold">
-          <Clock className="h-5 w-5 text-flare" aria-hidden="true" /> Office hours
+          <Clock className="h-5 w-5 text-lagoon" aria-hidden="true" /> Office hours
         </h2>
-        <span className={`inline-flex items-center gap-2 px-3 py-1 text-sm font-semibold ${open ? 'bg-flare text-oak' : 'bg-fern text-sage'}`}>
+        <span className={`inline-flex items-center gap-2 px-3 py-1 text-sm font-semibold ${open ? 'bg-lagoon text-canvas' : 'bg-paper text-muted'}`}>
           {open ? 'Open now' : 'Closed now'}
         </span>
       </div>
@@ -83,7 +83,7 @@ function Hours() {
         {site.hours.map((h) => {
           const isToday = today?.label === h.label;
           return (
-            <div key={h.label} className={`flex justify-between gap-4 border-b border-rule py-2.5 ${isToday ? 'text-shell' : 'text-sage'}`}>
+            <div key={h.label} className={`flex justify-between gap-4 border-b border-line py-2.5 ${isToday ? 'text-ink' : 'text-muted'}`}>
               <dt className={isToday ? 'font-semibold' : ''}>
                 {h.label}
                 {isToday && <span className="sr-only"> (today)</span>}
@@ -93,7 +93,7 @@ function Hours() {
           );
         })}
       </dl>
-      <p className="mt-3 text-sm text-sage">
+      <p className="mt-3 text-sm text-muted">
         Eastern Time. Crews work outside these hours; the office answers within them.
         {site.hoursPlaceholder && <span className="ph ml-2">Hours to confirm</span>}
       </p>
@@ -154,36 +154,36 @@ export default function Contact() {
         description={`Call ${site.phoneDisplay}, email ${site.email} or send a message to Dolel LLC, lawn care at ${site.address.street}, ${site.address.city}, FL ${site.address.postal}. Office hours and directions.`}
       />
 
-      <section aria-labelledby="contact-title" className="pb-20 pt-36 sm:pt-44">
+      <section aria-labelledby="contact-title" className="pb-20 pt-10 sm:pt-14">
         <div className="frame">
           <p className="tag">Contact</p>
           <h1 id="contact-title" className="mt-5 max-w-4xl text-mega">
-            Talk to a person, <span className="text-flare">not a call center.</span>
+            Talk to a person, <span className="text-lagoon">not a call center.</span>
           </h1>
-          <p className="mt-6 max-w-2xl text-lg text-sage">
+          <p className="mt-6 max-w-2xl text-lg text-muted">
             Questions, an existing account, a storm mess. For a price on regular service, the{' '}
-            <Link to="/quote" className="link-u text-shell">quote form</Link> is quicker.
+            <Link to="/quote" className="link-u text-ink">quote form</Link> is quicker.
           </p>
         </div>
 
         <div className="frame mt-14 grid gap-10 lg:grid-cols-12">
           <div className="space-y-10 lg:col-span-5">
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
-              <a href={site.phoneHref} className="cut cut-lg group flex items-center gap-5 p-6 hover:[--c:#FF6B2C] hover:text-oak">
-                <span className="grid h-14 w-14 shrink-0 place-items-center bg-flare text-oak group-hover:bg-oak group-hover:text-flare">
+              <a href={site.phoneHref} className="leaf leaf-lg group flex items-center gap-5 p-6 hover:[--c:#0A6A62] hover:text-canvas">
+                <span className="grid h-14 w-14 shrink-0 place-items-center bg-lagoon text-canvas group-hover:bg-canvas group-hover:text-lagoon">
                   <Phone className="h-6 w-6" aria-hidden="true" />
                 </span>
                 <span>
-                  <span className="block text-sm font-semibold uppercase tracking-[0.1em] text-sage group-hover:text-oak">Tap to call</span>
+                  <span className="block text-sm font-semibold uppercase tracking-[0.1em] text-muted group-hover:text-canvas">Tap to call</span>
                   <span className="block font-display text-2xl font-semibold">{site.phoneDisplay}</span>
                 </span>
               </a>
-              <a href={site.emailHref} className="cut cut-lg group flex items-center gap-5 p-6 hover:[--c:#FF6B2C] hover:text-oak">
-                <span className="grid h-14 w-14 shrink-0 place-items-center bg-flare text-oak group-hover:bg-oak group-hover:text-flare">
+              <a href={site.emailHref} className="leaf leaf-lg group flex items-center gap-5 p-6 hover:[--c:#0A6A62] hover:text-canvas">
+                <span className="grid h-14 w-14 shrink-0 place-items-center bg-lagoon text-canvas group-hover:bg-canvas group-hover:text-lagoon">
                   <Mail className="h-6 w-6" aria-hidden="true" />
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-sm font-semibold uppercase tracking-[0.1em] text-sage group-hover:text-oak">Tap to email</span>
+                  <span className="block text-sm font-semibold uppercase tracking-[0.1em] text-muted group-hover:text-canvas">Tap to email</span>
                   <span className="block break-all font-display text-xl font-semibold">{site.email}</span>
                 </span>
               </a>
@@ -191,33 +191,33 @@ export default function Contact() {
             <Hours />
             <div>
               <h2 className="flex items-center gap-2 font-display text-xl font-semibold">
-                <MapPin className="h-5 w-5 text-flare" aria-hidden="true" /> Find us
+                <MapPin className="h-5 w-5 text-lagoon" aria-hidden="true" /> Find us
               </h2>
               <div className="mt-4">
                 <MapPlaceholder />
               </div>
-              <p className="mt-3 text-sm text-sage">Our yard and office. Visits by appointment: crews are usually out on routes.</p>
+              <p className="mt-3 text-sm text-muted">Our yard and office. Visits by appointment: crews are usually out on routes.</p>
             </div>
           </div>
 
           <div className="lg:col-span-7">
-            <div className="cut cut-xl p-6 sm:p-10">
+            <div className="leaf leaf-xl p-6 sm:p-10">
               {status === 'done' ? (
                 <div className="py-6">
-                  <span className="grid h-14 w-14 place-items-center bg-flare text-oak">
+                  <span className="grid h-14 w-14 place-items-center bg-lagoon text-canvas">
                     <MailCheck className="h-7 w-7" aria-hidden="true" />
                   </span>
                   <h2 ref={doneRef} tabIndex={-1} className="mt-6 text-[2.2rem] outline-none sm:text-[2.8rem]">
                     Message sent. Thank you, {f.name.trim().split(' ')[0]}.
                   </h2>
-                  <p className="mt-4 max-w-lg text-lg text-sage">{site.formSettings.replyPromise}</p>
-                  <p className="mt-2 text-sage">
-                    We will reply to <strong className="text-shell">{f.email}</strong>.
+                  <p className="mt-4 max-w-lg text-lg text-muted">{site.formSettings.replyPromise}</p>
+                  <p className="mt-2 text-muted">
+                    We will reply to <strong className="text-ink">{f.email}</strong>.
                   </p>
                   {f.subject === 'Storm or urgent cleanup' && (
-                    <p className="mt-6 border-l-4 border-flare bg-oak p-4">
+                    <p className="mt-6 border-l-4 border-lagoon bg-canvas p-4">
                       For anything urgent, calling is fastest:{' '}
-                      <a href={site.phoneHref} className="font-semibold text-flare underline">
+                      <a href={site.phoneHref} className="font-semibold text-lagoon underline">
                         {site.phoneDisplay}
                       </a>
                     </p>
@@ -225,7 +225,7 @@ export default function Contact() {
                   <div className="mt-10 flex flex-wrap gap-x-7 gap-y-4">
                     <button
                       type="button"
-                      className="btn-shell"
+                      className="btn-ink"
                       onClick={() => {
                         setF(EMPTY);
                         setStatus('idle');
@@ -243,7 +243,7 @@ export default function Contact() {
                   <h2 id="form-title" className="text-[2rem] sm:text-[2.4rem]">
                     Send a message
                   </h2>
-                  <p className="mt-2 text-sage">Five fields. A person replies within one business day.</p>
+                  <p className="mt-2 text-muted">Five fields. A person replies within one business day.</p>
                   <div className="mt-8 grid gap-6">
                     <div className="grid gap-6 sm:grid-cols-2">
                       <Field id="c-name" label="Name" error={errors.name}>
@@ -277,16 +277,16 @@ export default function Contact() {
                     </Field>
                   </div>
                   {submitError && (
-                    <div role="alert" className="mt-6 flex items-start gap-3 border-l-4 border-alert-dark bg-oak p-4 text-alert-dark">
+                    <div role="alert" className="mt-6 flex items-start gap-3 border-l-4 border-alert bg-canvas p-4 text-alert">
                       <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
                       <p>{submitError}</p>
                     </div>
                   )}
                   <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-                    <p className="max-w-xs text-sm text-sage">
-                      By sending, you agree to our <Link to="/privacy" className="link-u text-shell">privacy policy</Link>.
+                    <p className="max-w-xs text-sm text-muted">
+                      By sending, you agree to our <Link to="/privacy" className="link-u text-ink">privacy policy</Link>.
                     </p>
-                    <button type="submit" disabled={sending} className="btn-flare min-w-[11rem] disabled:cursor-wait">
+                    <button type="submit" disabled={sending} className="btn-primary min-w-[11rem] disabled:cursor-wait">
                       {sending ? (
                         <>
                           <Loader2 className="animate-spin" aria-hidden="true" /> Sending…
@@ -301,12 +301,12 @@ export default function Contact() {
                 </form>
               )}
             </div>
-            <Link to="/quote" className="mt-6 flex items-center justify-between gap-4 border border-dashed border-rule p-5 hover:border-flare">
+            <Link to="/quote" className="mt-6 flex items-center justify-between gap-4 border border-dashed border-line p-5 hover:border-lagoon">
               <span>
                 <span className="block font-display text-lg font-semibold">Need a price for regular service?</span>
-                <span className="text-sage">The quote form asks the right questions about your lawn.</span>
+                <span className="text-muted">The quote form asks the right questions about your lawn.</span>
               </span>
-              <ArrowRight className="h-6 w-6 shrink-0 text-flare" aria-hidden="true" />
+              <ArrowRight className="h-6 w-6 shrink-0 text-lagoon" aria-hidden="true" />
             </Link>
           </div>
         </div>

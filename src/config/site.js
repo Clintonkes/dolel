@@ -76,20 +76,19 @@ export const site = {
     href: '/quote',
   },
 
-  /** Brand palette. Tailwind utilities use these names (bg-oak, text-flare…). */
+  /** Brand palette. Tailwind utilities use these names (bg-canvas, text-lagoon…). */
   colors: {
-    oak: '#101814', // night oak: page background, dark panels
-    fern: '#1E2B24', // raised dark surface
-    shell: '#F2ECE1', // coquina shell: light sections and text on dark
-    sage: '#9DA894', // muted text on dark (AA on oak and fern)
-    flare: '#FF6B2C', // the bold accent: late Florida sun
+    canvas: '#F6F2EA', // coquina cream: page background
+    ink: '#1E2140', // indigo dusk: text and dark sections
+    lagoon: '#0A6A62', // deep lagoon teal: buttons, links, highlights
+    sand: '#ECE4D4', // sandbar: secondary surfaces
+    marigold: '#F4B63F', // the bold accent: badges, highlights on ink, the leaf motif
   },
 
   fonts: {
-    display: 'Bricolage Grotesque',
-    body: 'Instrument Sans',
-    googleHref:
-      'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&display=swap',
+    display: 'Montserrat',
+    body: 'Montserrat',
+    googleHref: 'https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400..800;1,500&display=swap',
   },
 
   /** Main links shown inside the floating pill on desktop. */

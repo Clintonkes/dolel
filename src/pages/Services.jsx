@@ -28,7 +28,7 @@ export default function Services() {
         eyebrow="Services"
         title={
           <>
-            Everything a Jacksonville yard needs, <span className="text-flare">nothing it doesn’t.</span>
+            Everything a Jacksonville yard needs, <span className="text-lagoon">nothing it doesn’t.</span>
           </>
         }
         lede="Six services, priced separately or rolled into one visit. Start with what the yard needs today and add the rest when it makes sense."
@@ -45,7 +45,7 @@ export default function Services() {
               <Reveal as="li" key={s.slug} delay={String(i % 2)} className={i === 0 ? 'md:col-span-2' : ''}>
                 <Link
                   to={`/services/${s.slug}`}
-                  className={`cut cut-lg group grid h-full overflow-hidden transition-colors hover:[--c:#27382F] ${i === 0 ? 'md:grid-cols-2' : ''}`}
+                  className={`leaf leaf-lg group grid h-full overflow-hidden transition-colors hover:[--c:#ECE4D4] ${i === 0 ? 'md:grid-cols-2' : ''}`}
                 >
                   <div className={`relative overflow-hidden ${i === 0 ? 'min-h-[280px]' : 'aspect-[16/9]'}`}>
                     <Img
@@ -57,19 +57,19 @@ export default function Services() {
                   </div>
                   <div className="flex flex-col p-7 sm:p-9">
                     <div className="flex items-center justify-between">
-                      <span className="grid h-12 w-12 place-items-center bg-oak text-flare">
+                      <span className="grid h-12 w-12 place-items-center bg-canvas text-lagoon">
                         <Icon className="h-6 w-6" aria-hidden="true" />
                       </span>
-                      <span className="font-display text-sm font-semibold text-sage">{s.no} / 06</span>
+                      <span className="font-display text-sm font-semibold text-muted">{s.no} / 06</span>
                     </div>
-                    <h3 className="mt-6 text-[1.9rem] group-hover:text-flare">{s.name}</h3>
-                    <p className="mt-3 text-sage">{s.summary}</p>
+                    <h3 className="mt-6 text-[1.9rem] group-hover:text-lagoon">{s.name}</h3>
+                    <p className="mt-3 text-muted">{s.summary}</p>
                     <ul className="ticks mt-6 text-[0.98rem]">
                       {s.includes.slice(0, 3).map((x) => (
                         <li key={x}>{x}</li>
                       ))}
                     </ul>
-                    <span className="mt-8 inline-flex items-center gap-2 font-display font-semibold text-flare">
+                    <span className="mt-8 inline-flex items-center gap-2 font-display font-semibold text-lagoon">
                       Details and schedule <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                     </span>
                   </div>
@@ -80,27 +80,27 @@ export default function Services() {
         </ul>
       </section>
 
-      <section aria-labelledby="matcher-title" className="on-light py-20 sm:py-28">
+      <section aria-labelledby="matcher-title" className="on-dark py-20 sm:py-28">
         <div className="frame grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
             <Eyebrow>Not sure what to ask for?</Eyebrow>
             <h2 id="matcher-title" className="mt-5 text-[2.4rem] sm:text-[3rem]">
               Start with what you see.
             </h2>
-            <p className="mt-5 text-moss">Find the line that sounds like your yard. If it is more than one, that is normal: we combine them into one visit.</p>
+            <p className="mt-5 text-mist">Find the line that sounds like your yard. If it is more than one, that is normal: we combine them into one visit.</p>
           </Reveal>
           <Reveal delay="1" className="lg:col-span-8">
             <table className="w-full border-collapse text-left">
               <caption className="sr-only">Yard problems and the service that fixes each</caption>
               <thead>
-                <tr className="border-b-2 border-oak">
+                <tr className="border-b-2 border-canvas">
                   <th scope="col" className="py-3 pr-4 font-display text-lg font-semibold">What you see</th>
                   <th scope="col" className="py-3 font-display text-lg font-semibold">What fixes it</th>
                 </tr>
               </thead>
               <tbody>
                 {symptoms.map((row) => (
-                  <tr key={row.slug} className="border-b border-rule-light">
+                  <tr key={row.slug} className="border-b border-line-dark">
                     <td className="py-4 pr-6 align-top">{row.see}</td>
                     <td className="py-4 align-top">
                       <Link to={`/services/${row.slug}`} className="link-u whitespace-nowrap font-semibold">

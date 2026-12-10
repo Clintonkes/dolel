@@ -17,20 +17,20 @@ function ZoneRings() {
     <svg viewBox="0 0 400 400" className="h-auto w-full max-w-[26rem]" aria-hidden="true">
       <defs>
         <pattern id="mow" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(25)">
-          <rect width="7" height="14" fill="#1E2B24" />
+          <rect width="7" height="14" fill="#ECE4D4" />
         </pattern>
       </defs>
-      <circle cx="200" cy="200" r="190" fill="url(#mow)" stroke="#2E3D35" />
-      <circle cx="200" cy="200" r="128" fill="#101814" stroke="#9DA894" strokeDasharray="4 6" />
-      <circle cx="200" cy="200" r="66" fill="#1E2B24" stroke="#FF6B2C" strokeWidth="2" />
-      <text x="200" y="146" textAnchor="middle" fill="#FFB48F" fontSize="13" fontWeight="600" letterSpacing="2">ZONE 1</text>
-      <text x="200" y="88" textAnchor="middle" fill="#9DA894" fontSize="13" fontWeight="600" letterSpacing="2">ZONE 2</text>
-      <text x="200" y="28" textAnchor="middle" fill="#9DA894" fontSize="13" fontWeight="600" letterSpacing="2">ZONE 3</text>
+      <circle cx="200" cy="200" r="190" fill="url(#mow)" stroke="#DCD2BF" />
+      <circle cx="200" cy="200" r="128" fill="#F6F2EA" stroke="#575B74" strokeDasharray="4 6" />
+      <circle cx="200" cy="200" r="66" fill="#1E2140" stroke="#0A6A62" strokeWidth="2" />
+      <text x="200" y="146" textAnchor="middle" fill="#F4B63F" fontSize="13" fontWeight="600" letterSpacing="2">ZONE 1</text>
+      <text x="200" y="88" textAnchor="middle" fill="#575B74" fontSize="13" fontWeight="600" letterSpacing="2">ZONE 2</text>
+      <text x="200" y="28" textAnchor="middle" fill="#575B74" fontSize="13" fontWeight="600" letterSpacing="2">ZONE 3</text>
       <g transform="translate(200 200)">
-        <path d="M0-26c-10 0-18 8-18 18 0 14 18 32 18 32s18-18 18-32c0-10-8-18-18-18Z" fill="#FF6B2C" />
-        <circle cy="-8" r="6" fill="#101814" />
+        <path d="M0-26c-10 0-18 8-18 18 0 14 18 32 18 32s18-18 18-32c0-10-8-18-18-18Z" fill="#F4B63F" />
+        <circle cy="-8" r="6" fill="#1E2140" />
       </g>
-      <text x="200" y="250" textAnchor="middle" fill="#F2ECE1" fontSize="13" fontWeight="600">Harlow Blvd</text>
+      <text x="200" y="250" textAnchor="middle" fill="#F6F2EA" fontSize="13" fontWeight="600">Harlow Blvd</text>
     </svg>
   );
 }
@@ -50,14 +50,14 @@ export default function ServiceAreas() {
         description="Dolel LLC mows and maintains lawns across Jacksonville's Westside and nearby: Cedar Hills, Lakeshore, Venetia, Ortega, Murray Hill, Avondale, Riverside, Argyle Forest, Orange Park, San Marco, Oakleaf and Mandarin."
       />
 
-      <section aria-labelledby="areas-title" className="relative overflow-hidden pb-16 pt-36 sm:pt-44">
+      <section aria-labelledby="areas-title" className="relative overflow-hidden pb-16 pt-10 sm:pt-14">
         <div className="frame grid gap-12 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">
             <Eyebrow className="animate-rise">Service areas</Eyebrow>
             <h1 id="areas-title" className="mt-5 animate-rise text-mega">
-              Tight routes. <span className="text-flare">More time on your lawn.</span>
+              Tight routes. <span className="text-lagoon">More time on your lawn.</span>
             </h1>
-            <p className="mt-6 max-w-xl animate-rise text-lg text-sage sm:text-xl">
+            <p className="mt-6 max-w-xl animate-rise text-lg text-muted sm:text-xl">
               We work outward from our base at {site.address.street}. The closer you are, the more route days we can offer. Distances below are approximate
               road miles.
             </p>
@@ -66,7 +66,7 @@ export default function ServiceAreas() {
                 Find your neighborhood
               </label>
               <div className="relative">
-                <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-sage" aria-hidden="true" />
+                <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" aria-hidden="true" />
                 <input
                   id="area-search"
                   type="search"
@@ -78,7 +78,7 @@ export default function ServiceAreas() {
                   autoComplete="off"
                 />
               </div>
-              <p id="area-result" className="mt-3 text-sm text-sage" aria-live="polite">
+              <p id="area-result" className="mt-3 text-sm text-muted" aria-live="polite">
                 {query
                   ? matches.length
                     ? `${matches.length} match${matches.length === 1 ? '' : 'es'}: ${matches.map((m) => `${m.name} (zone ${m.ring})`).join(', ')}.`
@@ -93,7 +93,7 @@ export default function ServiceAreas() {
         </div>
       </section>
 
-      <section aria-labelledby="zones-title" className="on-light py-20 sm:py-28">
+      <section aria-labelledby="zones-title" className="on-dark py-20 sm:py-28">
         <div className="frame">
           <h2 id="zones-title" className="sr-only">
             Neighborhoods by zone
@@ -102,26 +102,26 @@ export default function ServiceAreas() {
             {zones.map((z, zi) => {
               const areas = matches.filter((a) => a.ring === z.ring);
               return (
-                <Reveal key={z.ring} delay={String(zi)} className="cut cut-lg flex flex-col p-7 sm:p-8" style={{ '--c': z.ring === 1 ? '#101814' : '#FAF7F1' }}>
-                  <div className={z.ring === 1 ? 'text-shell' : ''}>
-                    <p className={`text-xs font-semibold uppercase tracking-tag ${z.ring === 1 ? 'text-flare-soft' : 'text-flare-ink'}`}>
+                <Reveal key={z.ring} delay={String(zi)} className="leaf leaf-lg flex flex-col p-7 sm:p-8" style={{ '--c': z.ring === 1 ? '#F6F2EA' : '#2B2F55' }}>
+                  <div className={z.ring === 1 ? 'text-ink' : ''}>
+                    <p className={`text-xs font-semibold uppercase tracking-tag ${z.ring === 1 ? 'text-lagoon' : 'text-marigold'}`}>
                       {z.name} · {z.radius}
                     </p>
                     <h3 className="mt-3 text-[1.9rem]">{z.title}</h3>
-                    <p className={`mt-2 ${z.ring === 1 ? 'text-sage' : 'text-moss'}`}>{z.cadence}</p>
+                    <p className={`mt-2 ${z.ring === 1 ? 'text-muted' : 'text-mist'}`}>{z.cadence}</p>
                   </div>
-                  <ul className={`mt-6 flex-1 ${z.ring === 1 ? 'text-shell' : ''}`}>
-                    {areas.length === 0 && <li className={`py-4 text-sm ${z.ring === 1 ? 'text-sage' : 'text-moss'}`}>No matches in this zone.</li>}
+                  <ul className={`mt-6 flex-1 ${z.ring === 1 ? 'text-ink' : ''}`}>
+                    {areas.length === 0 && <li className={`py-4 text-sm ${z.ring === 1 ? 'text-muted' : 'text-mist'}`}>No matches in this zone.</li>}
                     {areas.map((a) => (
-                      <li key={a.slug} className={`border-t py-4 ${z.ring === 1 ? 'border-rule' : 'border-rule-light'}`}>
+                      <li key={a.slug} className={`border-t py-4 ${z.ring === 1 ? 'border-line' : 'border-line-dark'}`}>
                         <div className="flex items-baseline justify-between gap-3">
                           <span className="flex items-center gap-2 font-display text-lg font-semibold">
-                            <MapPin className={`h-4 w-4 ${z.ring === 1 ? 'text-flare' : 'text-flare-ink'}`} aria-hidden="true" />
+                            <MapPin className={`h-4 w-4 ${z.ring === 1 ? 'text-lagoon' : 'text-marigold'}`} aria-hidden="true" />
                             {a.name}
                           </span>
-                          <span className={`whitespace-nowrap text-sm ${z.ring === 1 ? 'text-sage' : 'text-moss'}`}>~{a.miles} mi</span>
+                          <span className={`whitespace-nowrap text-sm ${z.ring === 1 ? 'text-muted' : 'text-mist'}`}>~{a.miles} mi</span>
                         </div>
-                        <p className={`mt-1 pl-6 text-[0.95rem] ${z.ring === 1 ? 'text-sage' : 'text-moss'}`}>{a.note}</p>
+                        <p className={`mt-1 pl-6 text-[0.95rem] ${z.ring === 1 ? 'text-muted' : 'text-mist'}`}>{a.note}</p>
                       </li>
                     ))}
                   </ul>
@@ -137,13 +137,13 @@ export default function ServiceAreas() {
           <h2 id="outside-title" className="text-[2.4rem] sm:text-[3rem]">
             Just outside the lines?
           </h2>
-          <p className="mt-5 max-w-lg text-lg text-sage">
+          <p className="mt-5 max-w-lg text-lg text-muted">
             Routes grow street by street. If two or three neighbors sign up together, a new street can join a route day quickly. Send your address and we
             will tell you honestly what we can do.
           </p>
         </Reveal>
         <Reveal delay="1" className="flex flex-wrap gap-x-7 gap-y-4 lg:col-span-5 lg:col-start-8 lg:justify-end">
-          <Link to="/contact" className="btn-shell">
+          <Link to="/contact" className="btn-ink">
             Ask about your street <ArrowRight className="arrow" aria-hidden="true" />
           </Link>
           <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost">

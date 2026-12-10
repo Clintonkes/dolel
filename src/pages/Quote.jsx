@@ -24,7 +24,7 @@ const OPTIONS = {
   condition: ['Kept up', 'A bit overgrown', 'Very overgrown', 'New build, no lawn yet'],
   access: ['Wide gate, a riding mower fits', 'Narrow gate, push mower only', 'No fence', 'Locked, code or key needed'],
   irrigation: ['In-ground sprinklers', 'Hose or none', 'Not sure'],
-  frequency: ['Weekly', 'Every other week', 'One-time cut'],
+  frequency: ['Weekly', 'Every other week', 'One-time leaf'],
   start: ['As soon as possible', 'Within two weeks', 'This month', 'Just planning'],
   time: ['Morning', 'Afternoon', 'Either'],
   contactBy: ['Call', 'Text', 'Email'],
@@ -96,8 +96,8 @@ function Choices({ name, legend, options, value, onChange, error, cols = 'sm:gri
         {options.map((o) => (
           <label key={o} className="choice">
             <input type="radio" name={name} value={o} checked={value === o} onChange={() => onChange(o)} />
-            <span aria-hidden="true" className={`grid h-5 w-5 shrink-0 place-items-center rounded-full border-2 ${value === o ? 'border-flare' : 'border-moss/60'}`}>
-              {value === o && <span className="h-2 w-2 rounded-full bg-flare" />}
+            <span aria-hidden="true" className={`grid h-5 w-5 shrink-0 place-items-center rounded-full border-2 ${value === o ? 'border-lagoon' : 'border-mist/60'}`}>
+              {value === o && <span className="h-2 w-2 rounded-full bg-lagoon" />}
             </span>
             <span className="font-medium">{o}</span>
           </label>
@@ -124,23 +124,23 @@ function Summary({ d, step }) {
     { label: 'Contact', value: d.name, extra: [d.phone, d.email, d.contactBy && `Prefers: ${d.contactBy.toLowerCase()}`].filter(Boolean).join(' · ') },
   ];
   return (
-    <div className="focus-flare cut cut-lg p-7 text-shell" style={{ '--c': '#101814' }}>
+    <div className="focus-on-light leaf leaf-lg p-7 text-ink" style={{ '--c': '#F6F2EA' }}>
       <h2 className="font-display text-xl font-semibold">Your request so far</h2>
-      <p className="mt-1 text-sm text-sage">Updates as you go. Nothing is sent until the last step.</p>
+      <p className="mt-1 text-sm text-muted">Updates as you go. Nothing is sent until the last step.</p>
       <dl className="mt-6 space-y-5">
         {rows.map((r, i) => (
-          <div key={r.label} className="border-t border-rule pt-4">
-            <dt className={`text-xs font-semibold uppercase tracking-tag ${i === step ? 'text-flare' : 'text-sage'}`}>{r.label}</dt>
+          <div key={r.label} className="border-t border-line pt-4">
+            <dt className={`text-xs font-semibold uppercase tracking-tag ${i === step ? 'text-lagoon' : 'text-muted'}`}>{r.label}</dt>
             <dd className="mt-1.5">
-              {r.value ? <span className="font-medium">{r.value}</span> : <span className="text-sage/80">Not yet</span>}
-              {r.extra && <span className="mt-1 block text-sm text-sage">{r.extra}</span>}
+              {r.value ? <span className="font-medium">{r.value}</span> : <span className="text-muted/80">Not yet</span>}
+              {r.extra && <span className="mt-1 block text-sm text-muted">{r.extra}</span>}
             </dd>
           </div>
         ))}
       </dl>
-      <div className="mt-6 border-t border-rule pt-5 text-sm text-sage">
+      <div className="mt-6 border-t border-line pt-5 text-sm text-muted">
         Prefer to talk?{' '}
-        <a href={site.phoneHref} className="font-semibold text-shell hover:text-flare">
+        <a href={site.phoneHref} className="font-semibold text-ink hover:text-lagoon">
           {site.phoneDisplay}
         </a>
       </div>
@@ -156,10 +156,10 @@ function Progress({ step }) {
         <p className="font-semibold">
           Step {step + 1} of {STEPS.length}: {STEPS[step].short}
         </p>
-        <p className="text-moss">{pct}%</p>
+        <p className="text-mist">{pct}%</p>
       </div>
       <div
-        className="mt-3 h-3 w-full bg-rule-light"
+        className="mt-3 h-3 w-full bg-line-dark"
         role="progressbar"
         aria-label="Quote progress"
         aria-valuemin={1}
@@ -169,13 +169,13 @@ function Progress({ step }) {
       >
         <div
           className="h-full transition-[width] duration-500"
-          style={{ width: `${pct}%`, background: 'repeating-linear-gradient(115deg, #101814 0 8px, #FF6B2C 8px 16px)' }}
+          style={{ width: `${pct}%`, background: 'repeating-linear-gradient(115deg, #F6F2EA 0 8px, #0A6A62 8px 16px)' }}
         />
       </div>
       <ol className="mt-3 hidden grid-cols-5 gap-2 text-xs sm:grid">
         {STEPS.map((s, i) => (
-          <li key={s.key} aria-current={i === step ? 'step' : undefined} className={`flex items-center gap-1.5 ${i <= step ? 'font-semibold text-oak' : 'text-moss'}`}>
-            {i < step ? <Check className="h-3.5 w-3.5 text-flare-ink" aria-hidden="true" /> : <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>}
+          <li key={s.key} aria-current={i === step ? 'step' : undefined} className={`flex items-center gap-1.5 ${i <= step ? 'font-semibold text-canvas' : 'text-mist'}`}>
+            {i < step ? <Check className="h-3.5 w-3.5 text-marigold" aria-hidden="true" /> : <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>}
             {s.short}
           </li>
         ))}
@@ -188,19 +188,19 @@ function Success({ result, d, onReset }) {
   const ref = useRef(null);
   useEffect(() => ref.current?.focus(), []);
   return (
-    <section aria-labelledby="done-title" className="on-light min-h-[70vh] pb-24 pt-36 sm:pt-44">
+    <section aria-labelledby="done-title" className="on-dark min-h-[70vh] pb-24 pt-10 sm:pt-14">
       <div className="frame grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <span className="grid h-16 w-16 place-items-center bg-flare text-oak">
+          <span className="grid h-16 w-16 place-items-center bg-lagoon text-canvas">
             <Check className="h-8 w-8" aria-hidden="true" />
           </span>
           <h1 id="done-title" ref={ref} tabIndex={-1} className="mt-8 text-mega outline-none">
             Request received, {d.name.split(' ')[0]}.
           </h1>
-          <p className="mt-6 max-w-xl text-xl text-moss">{site.formSettings.quoteReplyPromise}</p>
+          <p className="mt-6 max-w-xl text-xl text-mist">{site.formSettings.quoteReplyPromise}</p>
           {result?.reference && (
-            <p className="mt-8 inline-flex flex-wrap items-center gap-3 border-2 border-dashed border-oak px-5 py-3">
-              <span className="text-sm font-semibold uppercase tracking-tag text-moss">Reference</span>
+            <p className="mt-8 inline-flex flex-wrap items-center gap-3 border-2 border-dashed border-canvas px-5 py-3">
+              <span className="text-sm font-semibold uppercase tracking-tag text-mist">Reference</span>
               <span className="font-display text-2xl font-bold">{result.reference}</span>
             </p>
           )}
@@ -211,16 +211,16 @@ function Success({ result, d, onReset }) {
               ['You get a written price', 'Within one business day of the visit. Accept it and we give you a route day.'],
             ].map(([t, b], i) => (
               <li key={t} className="flex gap-5">
-                <span className="font-display text-xl font-bold text-flare-ink">{String(i + 1).padStart(2, '0')}</span>
+                <span className="font-display text-xl font-bold text-marigold">{String(i + 1).padStart(2, '0')}</span>
                 <span>
                   <span className="block font-display text-xl font-semibold">{t}</span>
-                  <span className="text-moss">{b}</span>
+                  <span className="text-mist">{b}</span>
                 </span>
               </li>
             ))}
           </ol>
           <div className="mt-12 flex flex-wrap gap-x-7 gap-y-4">
-            <Link to="/" className="btn-oak">
+            <Link to="/" className="btn-light">
               Back to home
             </Link>
             <button type="button" onClick={onReset} className="btn-ghost">
@@ -364,19 +364,19 @@ export default function Quote() {
         description="Request a free lawn care quote from Dolel LLC in Jacksonville. Tell us about the property, grass and services in a few steps; we book a free walk-through and send a flat price in writing."
       />
 
-      <header className="pb-12 pt-36 sm:pt-44">
+      <header className="pb-12 pt-10 sm:pt-14">
         <div className="frame grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
             <p className="tag">Free quote</p>
             <h1 className="mt-5 text-mega">
-              Tell us about the yard. <span className="text-flare">We’ll do the measuring.</span>
+              Tell us about the yard. <span className="text-lagoon">We’ll do the measuring.</span>
             </h1>
           </div>
-          <p className="text-lg text-sage lg:col-span-4">Five short steps, about three minutes. A real person reviews every request and calls within one business day.</p>
+          <p className="text-lg text-muted lg:col-span-4">Five short steps, about three minutes. A real person reviews every request and calls within one business day.</p>
         </div>
       </header>
 
-      <div className="on-light py-12 sm:py-16" ref={formTop} style={{ scrollMarginTop: '6rem' }}>
+      <div className="on-dark py-12 sm:py-16" ref={formTop} style={{ scrollMarginTop: '6rem' }}>
         <div className="frame grid gap-10 lg:grid-cols-12">
           <form noValidate onSubmit={submit} className="lg:col-span-8" aria-labelledby="step-title">
             <Progress step={step} />
@@ -387,7 +387,7 @@ export default function Quote() {
               </h2>
 
               {errorList.length > 1 && (
-                <div role="alert" className="mt-6 border-l-4 border-alert bg-chalk p-4 text-alert">
+                <div role="alert" className="mt-6 border-l-4 border-alert-soft bg-ink-2 p-4 text-alert-soft">
                   <p className="font-semibold">Please fix {errorList.length} things before continuing:</p>
                   <ul className="mt-2 list-inside list-disc text-[0.95rem]">
                     {errorList.map(([k, v]) => (
@@ -420,7 +420,7 @@ export default function Quote() {
                 {step === 1 && (
                   <>
                     <Choices name="grass" legend="Grass type" options={OPTIONS.grass} value={d.grass} onChange={set('grass')} error={errors.grass} cols="grid-cols-2 sm:grid-cols-3" />
-                    <p className="-mt-4 text-sm text-moss">
+                    <p className="-mt-4 text-sm text-mist">
                       Not sure? Most Jacksonville lawns are St. Augustine: wide, flat blades and runners along the soil. Our{' '}
                       <Link to="/blog/mowing-height-jacksonville-grass-types" className="link-u" target="_blank">grass guide<span className="sr-only"> (opens in a new tab)</span></Link> helps.
                     </p>
@@ -429,7 +429,7 @@ export default function Quote() {
                     <Choices name="irrigation" legend="Sprinkler system" options={OPTIONS.irrigation} value={d.irrigation} onChange={set('irrigation')} error={errors.irrigation} cols="sm:grid-cols-3" />
                     <label className="choice w-fit pr-6">
                       <input type="checkbox" checked={d.dogs} onChange={onInput('dogs')} />
-                      <span aria-hidden="true" className={`grid h-5 w-5 shrink-0 place-items-center border-2 ${d.dogs ? 'border-flare bg-flare text-oak' : 'border-moss/60'}`}>
+                      <span aria-hidden="true" className={`grid h-5 w-5 shrink-0 place-items-center border-2 ${d.dogs ? 'border-lagoon bg-lagoon text-canvas' : 'border-mist/60'}`}>
                         {d.dogs && <Check className="h-3.5 w-3.5" />}
                       </span>
                       <span className="font-medium">Dogs use the yard</span>
@@ -453,12 +453,12 @@ export default function Quote() {
                                 checked={on}
                                 onChange={() => set('services')(on ? d.services.filter((x) => x !== s.slug) : [...d.services, s.slug])}
                               />
-                              <span aria-hidden="true" className={`grid h-5 w-5 shrink-0 place-items-center border-2 ${on ? 'border-flare bg-flare text-oak' : 'border-moss/60'}`}>
+                              <span aria-hidden="true" className={`grid h-5 w-5 shrink-0 place-items-center border-2 ${on ? 'border-lagoon bg-lagoon text-canvas' : 'border-mist/60'}`}>
                                 {on && <Check className="h-3.5 w-3.5" />}
                               </span>
                               <span>
                                 <span className="block font-medium">{s.name}</span>
-                                <span className={`block text-sm ${on ? 'text-sage' : 'text-moss'}`}>{s.summary.split(',')[0]}</span>
+                                <span className={`block text-sm ${on ? 'text-muted' : 'text-mist'}`}>{s.summary.split(',')[0]}</span>
                               </span>
                             </label>
                           );
@@ -518,7 +518,7 @@ export default function Quote() {
 
                 {step === 4 && (
                   <>
-                    <dl className="divide-y divide-rule-light border-y border-rule-light">
+                    <dl className="divide-y divide-line-dark border-y border-line-dark">
                       {[
                         [0, 'Property', `${d.street}, ${d.zip} · ${d.propertyType} · ${d.lotSize}`],
                         [1, 'Lawn', `${d.grass} · ${d.condition} · ${d.access} · Sprinklers: ${d.irrigation}${d.dogs ? ' · Dogs in yard' : ''}`],
@@ -527,7 +527,7 @@ export default function Quote() {
                       ].map(([i, label, value]) => (
                         <div key={label} className="grid gap-2 py-5 sm:grid-cols-[8rem_1fr_auto] sm:gap-6">
                           <dt className="font-display text-lg font-semibold">{label}</dt>
-                          <dd className="text-moss">{value}</dd>
+                          <dd className="text-mist">{value}</dd>
                           <dd>
                             <button type="button" onClick={() => setStep(i)} className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold link-u">
                               <Pencil className="h-3.5 w-3.5" aria-hidden="true" /> Edit<span className="sr-only"> {label.toLowerCase()}</span>
@@ -538,7 +538,7 @@ export default function Quote() {
                       {d.notes && (
                         <div className="grid gap-2 py-5 sm:grid-cols-[8rem_1fr]">
                           <dt className="font-display text-lg font-semibold">Notes</dt>
-                          <dd className="whitespace-pre-line text-moss">{d.notes}</dd>
+                          <dd className="whitespace-pre-line text-mist">{d.notes}</dd>
                         </div>
                       )}
                     </dl>
@@ -552,7 +552,7 @@ export default function Quote() {
                           onChange={onInput('consent')}
                           aria-invalid={errors.consent ? 'true' : undefined}
                           aria-describedby={errors.consent ? 'consent-error' : undefined}
-                          className="mt-1 h-5 w-5 shrink-0 accent-[#101814]"
+                          className="mt-1 h-5 w-5 shrink-0 accent-[#F6F2EA]"
                         />
                         <span>
                           Dolel may contact me by phone, text or email about this request. See the{' '}
@@ -570,7 +570,7 @@ export default function Quote() {
               </div>
 
               {submitError && (
-                <div role="alert" className="mt-8 flex items-start gap-3 border-l-4 border-alert bg-chalk p-4 text-alert">
+                <div role="alert" className="mt-8 flex items-start gap-3 border-l-4 border-alert-soft bg-ink-2 p-4 text-alert-soft">
                   <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
                   <p>
                     {submitError}{' '}
@@ -581,7 +581,7 @@ export default function Quote() {
                 </div>
               )}
 
-              <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-rule-light pt-8">
+              <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-line-dark pt-8">
                 {step > 0 ? (
                   <button type="button" onClick={back} disabled={sending} className="btn-ghost disabled:opacity-50">
                     <ArrowLeft aria-hidden="true" /> Back
@@ -591,7 +591,7 @@ export default function Quote() {
                     <Phone aria-hidden="true" /> Or call us
                   </a>
                 )}
-                <button type="submit" disabled={sending} className="btn-oak min-w-[12rem] disabled:cursor-wait">
+                <button type="submit" disabled={sending} className="btn-light min-w-[12rem] disabled:cursor-wait">
                   {sending ? (
                     <>
                       <Loader2 className="animate-spin" aria-hidden="true" /> Sending…
@@ -607,14 +607,14 @@ export default function Quote() {
                   )}
                 </button>
               </div>
-              <p className="mt-4 min-h-[1.5rem] text-right text-sm text-moss" aria-live="polite">
+              <p className="mt-4 min-h-[1.5rem] text-right text-sm text-mist" aria-live="polite">
                 {sending && (slow ? 'Still sending. This can take a moment; please keep this page open.' : 'Sending your request…')}
               </p>
             </div>
           </form>
 
           <aside aria-label="Request summary" className="lg:col-span-4">
-            <div className="lg:sticky lg:top-32">
+            <div className="lg:sticky lg:top-8">
               <Summary d={d} step={step} />
             </div>
           </aside>

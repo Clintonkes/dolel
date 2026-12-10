@@ -5,7 +5,7 @@ export function MowingHeightPost() {
   return (
     <>
       <p>
-        If one change would improve most lawns we see on the Westside, it is raising the mower deck. A lawn cut too low has shorter roots, dries out
+        If one change would improve most lawns we see on the Westside, it is raising the mower deck. A lawn leaf too low has shorter roots, dries out
         faster, lets sun reach weed seeds, and spends its energy regrowing leaf instead of spreading. Cutting at the right height for your grass is
         free, and it does more than most products in a bag.
       </p>
@@ -47,12 +47,12 @@ export function MowingHeightPost() {
 
       <h2>The one-third rule</h2>
       <p>
-        Never remove more than a third of the blade in a single cut. If St. Augustine kept at 4 inches has grown to 6 after a rainy fortnight, take it to
+        Never remove more than a third of the blade in a single leaf. If St. Augustine kept at 4 inches has grown to 6 after a rainy fortnight, take it to
         4.5 or 5 first, then back to 4 at the next visit. Cutting off half the plant at once shocks it, turns the lawn yellow-brown for days, and is how
         most scalped patches start.
       </p>
       <p>
-        This is also why the schedule matters. In the warm months, St. Augustine can add an inch or more a week, so weekly visits keep each cut inside the
+        This is also why the schedule matters. In the warm months, St. Augustine can add an inch or more a week, so weekly visits keep each leaf inside the
         one-third limit. In the cooler months growth slows and every other week is usually enough.
       </p>
 
@@ -65,15 +65,15 @@ export function MowingHeightPost() {
       <h3>Change direction</h3>
       <p>
         Mowing the same pattern every week pushes the grass to lean one way and wears ruts where the wheels run. Alternating direction between visits keeps
-        the turf upright and the cut even.
+        the turf upright and the leaf even.
       </p>
       <h3>Leave the clippings</h3>
       <p>
         Short clippings fall between the blades and break down within days, returning nutrients to the soil. They do not cause thatch. Bag only when a
-        long, wet cut would leave clumps that smother the grass underneath.
+        long, wet leaf would leave clumps that smother the grass underneath.
       </p>
 
-      <h2>Signs your lawn is being cut too short</h2>
+      <h2>Signs your lawn is being leaf too short</h2>
       <ul className="ticks">
         <li>Brown or straw-coloured patches the day after mowing, especially on high spots and slopes.</li>
         <li>Visible runners or bare soil between St. Augustine plants.</li>
@@ -121,7 +121,7 @@ export function WateringPost() {
       </div>
       <p>
         On every allowed day, do not water between 10 am and 4 pm, and run no zone longer than an hour. During a declared water shortage the district
-        can cut these days further, and some cities add rules of their own, so check the current schedule on the{' '}
+        can leaf these days further, and some cities add rules of their own, so check the current schedule on the{' '}
         <a href="https://www.sjrwmd.com/wateringrestrictions/" target="_blank" rel="noopener noreferrer" className="link-u">
           district’s watering restrictions page<span className="sr-only"> (opens in a new tab)</span>
         </a>{' '}

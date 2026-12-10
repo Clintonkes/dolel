@@ -12,11 +12,11 @@ Repository: https://github.com/Clintonkes/dolel
 | | |
 | --- | --- |
 | Identity | Westside Jacksonville after dark: live oaks, river tannin and late Florida sun. Dark premium, not green-and-white |
-| Palette | Oak `#101814` · Fern `#1E2B24` · Shell `#F2ECE1` · Sage `#9DA894` · **Flare `#FF6B2C`** (the bold accent). Every text pairing passes WCAG AA |
-| Type | Bricolage Grotesque (display) + Instrument Sans (body) |
-| Layout | Dark premium · floating pill nav · diagonal hero · ticket-cut shapes (top-right and bottom-left corners cut at 45°) |
-| Motif | The swath: diagonal mowing stripes. In the logo, the hero seam, tags, list markers, dividers, the progress bar, the loader, the page transition and the 404 |
-| Logo | A “D” filled with mown stripes, the last stripe in flare: `src/components/Logo.jsx`, `public/favicon.svg` |
+| Palette | Canvas `#F6F2EA` · Ink `#1E2140` · Lagoon `#0A6A62` · Sand `#ECE4D4` · **Marigold `#F4B63F`** (the bold accent, never used as text on light backgrounds). Every text pairing passes WCAG AA |
+| Type | Montserrat (display and body) |
+| Layout | Light editorial bento · fixed ink side rail on desktop, sticky top bar and full-screen menu on mobile · bento hero · leaf shapes (top-left and bottom-right corners rounded) |
+| Motif | The leaf: in the logo, tags, list markers, the `.fronds` pattern, avatars, the loader and the 404 |
+| Logo | A lagoon leaf with veins and a small marigold leaf: `src/components/Logo.jsx`, `public/favicon.svg` |
 
 ## Where things live
 
@@ -27,7 +27,7 @@ Repository: https://github.com/Clintonkes/dolel
 | Photos, gallery, process, values, team, credentials, testimonials, FAQ | `src/data/content.js` |
 | Blog posts | `src/data/posts.js` (metadata) and `src/data/postBodies.jsx` (article text) |
 | Form submission (the single submit function) | `src/lib/submitForm.js` |
-| Design tokens and component classes (`.cut`, `.btn-*`, `.swath`, `.tag`, `.field`) | `tailwind.config.js`, `src/index.css` |
+| Design tokens and component classes (`.leaf`, `.btn-*`, `.fronds`, `.tag`, `.field`) | `tailwind.config.js`, `src/index.css` |
 
 ## Before launch: placeholders to replace
 

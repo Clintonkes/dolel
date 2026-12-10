@@ -4,40 +4,40 @@
 
 /*
  * Dolel design system
- * Layout: dark premium. Nav: floating pill. Hero: diagonal. Shapes: ticket-cut.
- * Signature motif: the "swath", diagonal mowing stripes, used for the logo,
- * hero edge, dividers, list markers, loader, card corners and the 404 page.
+ * Layout: light editorial with bento grids. Nav: fixed side rail (top bar on
+ * mobile). Hero: bento. Shapes: organic "leaf" corners (top-left and
+ * bottom-right rounded, the other two nearly square).
+ * Signature motif: the leaf, in the logo, tags, bullets, cards, buttons,
+ * section patterns, the loader and the 404 page.
  */
 
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 7.5rem;
-    background: theme('colors.oak');
-    color-scheme: dark;
+    scroll-padding-top: 6rem;
+    background: theme('colors.canvas');
   }
   body {
-    @apply bg-oak font-sans text-shell antialiased;
-    font-size: 1.0625rem;
-    line-height: 1.65;
+    @apply bg-canvas font-sans text-ink antialiased;
+    font-size: 1rem;
+    line-height: 1.7;
     text-rendering: optimizeLegibility;
   }
   h1, h2, h3, h4 {
-    @apply font-display font-semibold;
-    letter-spacing: -0.03em;
-    line-height: 1.02;
+    @apply font-display font-bold;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
     text-wrap: balance;
-    font-variation-settings: 'opsz' 96;
   }
   p { text-wrap: pretty; }
-  ::selection { @apply bg-flare text-oak; }
+  ::selection { @apply bg-marigold text-ink; }
   :focus-visible {
-    outline: 3px solid theme('colors.flare');
+    outline: 3px solid theme('colors.lagoon');
     outline-offset: 3px;
   }
-  .on-light :focus-visible, .focus-ink :focus-visible { outline-color: theme('colors.oak'); }
-  /* Dark cards placed inside light sections keep the flare ring. */
-  .on-light .focus-flare :focus-visible { outline-color: theme('colors.flare'); }
+  .on-dark :focus-visible { outline-color: theme('colors.marigold'); }
+  .focus-on-accent :focus-visible, .on-dark .focus-on-accent :focus-visible { outline-color: theme('colors.ink'); }
+  .on-dark .focus-on-light :focus-visible { outline-color: theme('colors.lagoon'); }
   img { max-width: 100%; }
   [hidden] { display: none !important; }
 }
@@ -45,54 +45,49 @@
 @layer components {
   .frame { @apply mx-auto w-full max-w-frame px-5 sm:px-8 lg:px-12; }
 
-  /* Light sections sit on shell; text flips to oak. */
-  .on-light { @apply bg-shell text-oak; color-scheme: light; }
+  /* Dark sections: ink background, cream text. */
+  .on-dark { @apply bg-ink text-canvas; }
 
-  /* Small uppercase tag. Its leading marker is a three-stripe swath. */
+  /* Small uppercase tag, led by a leaf. */
   .tag {
-    @apply inline-flex items-center gap-3 font-sans text-[0.75rem] font-semibold uppercase tracking-tag text-sage;
+    @apply inline-flex items-center gap-2.5 font-sans text-[0.72rem] font-bold uppercase tracking-tag text-lagoon;
   }
   .tag::before {
     content: '';
-    @apply inline-block h-3 w-6 shrink-0;
-    background: repeating-linear-gradient(115deg, theme('colors.flare') 0 3px, transparent 3px 7px);
+    @apply inline-block h-3.5 w-3.5 shrink-0 bg-marigold;
+    border-radius: 0 100% 0 100%;
   }
-  .on-light .tag { @apply text-moss; }
-  .on-light .tag::before { background: repeating-linear-gradient(115deg, theme('colors.flare-ink') 0 3px, transparent 3px 7px); }
+  .on-dark .tag { @apply text-lagoon-soft; }
 
-  /*
-   * Ticket-cut shape: top-right and bottom-left corners cut at 45°.
-   * Drawn with gradients (not clip-path) so focus outlines stay visible.
-   */
-  .cut {
-    --cut: 12px;
-    --c: theme('colors.fern');
-    background:
-      linear-gradient(225deg, transparent var(--cut), var(--c) 0) top right / 100% 51% no-repeat,
-      linear-gradient(45deg, transparent var(--cut), var(--c) 0) bottom left / 100% 51% no-repeat;
+  /* The leaf shape. --c sets the fill, --r the size of the rounded corners. */
+  .leaf {
+    --r: 1.25rem;
+    --c: theme('colors.paper');
+    background-color: var(--c);
+    border-radius: var(--r) 0.3rem var(--r) 0.3rem;
   }
-  .cut-lg { --cut: 26px; }
-  .cut-xl { --cut: 44px; }
-  /* Images and photo frames use a real clip. */
-  .clip-cut { clip-path: polygon(0 0, calc(100% - var(--cut, 26px)) 0, 100% var(--cut, 26px), 100% 100%, var(--cut, 26px) 100%, 0 calc(100% - var(--cut, 26px))); }
+  .on-dark .leaf { --c: theme('colors.ink-2'); }
+  .leaf-lg { --r: 2rem; }
+  .leaf-xl { --r: 3.25rem; }
+  .clip-leaf { border-radius: var(--r, 2rem) 0.35rem var(--r, 2rem) 0.35rem; overflow: hidden; }
 
-  /* Buttons: ticket-cut blocks. */
+  /* Buttons: small leaves. */
   .btn {
-    @apply cut relative inline-flex min-h-[52px] items-center justify-center gap-2.5 px-7 py-3 font-display text-[1rem] font-semibold tracking-[-0.01em] transition-[color,transform] duration-200;
-    --cut: 11px;
-    border: 1px solid transparent;
+    @apply relative inline-flex min-h-[50px] items-center justify-center gap-2.5 px-6 py-3 text-[0.95rem] font-bold transition-[background-color,color,transform] duration-200;
+    border-radius: 1rem 0.25rem 1rem 0.25rem;
+    border: 2px solid transparent;
   }
   .btn:active { transform: translateY(1px); }
-  .btn-flare { @apply btn text-oak; --c: theme('colors.flare'); }
-  .btn-flare:hover { --c: theme('colors.shell'); }
-  .btn-shell { @apply btn text-oak; --c: theme('colors.shell'); }
-  .btn-shell:hover { --c: theme('colors.flare'); }
-  .btn-oak { @apply btn text-shell; --c: theme('colors.oak'); }
-  .btn-oak:hover { @apply text-oak; --c: theme('colors.flare'); }
+  .btn-primary { @apply btn bg-lagoon text-paper hover:bg-lagoon-deep; }
+  .btn-ink { @apply btn bg-ink text-canvas hover:bg-lagoon hover:text-paper; }
+  .btn-light { @apply btn bg-canvas text-ink hover:bg-marigold; }
+  .btn-marigold { @apply btn bg-marigold text-ink hover:bg-canvas; }
+  .btn-outline { @apply btn border-ink text-ink hover:bg-ink hover:text-canvas; }
   .btn-ghost {
-    @apply relative inline-flex min-h-[52px] items-center justify-center gap-2.5 border-b-2 border-flare px-1 py-3 font-display text-[1rem] font-semibold text-shell transition-colors hover:text-flare;
+    @apply relative inline-flex min-h-[48px] items-center justify-center gap-2 px-0.5 py-2 text-[0.95rem] font-bold text-lagoon transition-colors hover:text-ink;
+    background: linear-gradient(theme('colors.marigold'), theme('colors.marigold')) left bottom / 100% 3px no-repeat;
   }
-  .on-light .btn-ghost { @apply border-flare-ink text-oak hover:text-flare-ink; }
+  .on-dark .btn-ghost { @apply text-lagoon-soft hover:text-canvas; }
   .btn svg, .btn-ghost svg { @apply h-[1.1em] w-[1.1em] shrink-0 transition-transform duration-200; }
   .btn:hover svg.arrow, .btn-ghost:hover svg.arrow { transform: translateX(4px); }
   @media (forced-colors: active) {
@@ -100,89 +95,87 @@
   }
 
   .link-u {
-    @apply underline decoration-flare decoration-2 underline-offset-[5px] transition-colors hover:text-flare;
+    @apply underline decoration-marigold decoration-[3px] underline-offset-[5px] transition-colors hover:text-lagoon;
   }
-  .on-light .link-u { @apply decoration-flare-ink hover:text-flare-ink; }
+  .on-dark .link-u { @apply hover:text-marigold; }
 
-  /* Swath stripes: the mowing-pattern fill. */
-  .swath {
-    background: repeating-linear-gradient(115deg, theme('colors.fern') 0 22px, theme('colors.oak') 22px 44px);
+  /* Leaf pattern fills. */
+  .fronds {
+    background-color: theme('colors.sand');
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M10 34C10 20 20 10 34 10C34 24 24 34 10 34Z' fill='%230A6A62' fill-opacity='.13'/%3E%3C/svg%3E");
   }
-  .swath-light {
-    background: repeating-linear-gradient(115deg, #E9E1D3 0 22px, theme('colors.shell') 22px 44px);
+  .fronds-dark {
+    background-color: theme('colors.ink-2');
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M10 34C10 20 20 10 34 10C34 24 24 34 10 34Z' fill='%23F4B63F' fill-opacity='.16'/%3E%3C/svg%3E");
   }
-  .swath-flare {
-    background: repeating-linear-gradient(115deg, theme('colors.flare') 0 10px, transparent 10px 20px);
-  }
+  .fronds-accent { background-color: theme('colors.marigold'); }
 
-  /* Bullet list with swath markers. */
+  /* Bullet list with leaf markers. */
   .ticks { @apply space-y-3; }
-  .ticks > li { @apply relative pl-8; }
+  .ticks > li { @apply relative pl-7; }
   .ticks > li::before {
     content: '';
-    @apply absolute left-0 top-[0.55em] h-2.5 w-5;
-    background: repeating-linear-gradient(115deg, theme('colors.flare') 0 3px, transparent 3px 6px);
+    @apply absolute left-0 top-[0.5em] h-3 w-3 bg-lagoon;
+    border-radius: 0 100% 0 100%;
   }
-  .on-light .ticks > li::before { background: repeating-linear-gradient(115deg, theme('colors.flare-ink') 0 3px, transparent 3px 6px); }
+  .on-dark .ticks > li::before { @apply bg-marigold; }
 
   /* Placeholder marker for owner-to-confirm content. */
   .ph {
-    @apply inline-flex items-center gap-1.5 border border-dashed border-flare/70 px-2 py-0.5 font-sans text-[0.7rem] font-semibold uppercase tracking-[0.08em] text-flare-soft;
+    @apply inline-flex items-center gap-1.5 rounded-sm border border-dashed border-lagoon/70 px-2 py-0.5 font-sans text-[0.68rem] font-bold uppercase tracking-[0.08em] text-lagoon;
   }
-  .on-light .ph { @apply border-flare-ink/60 text-flare-ink; }
+  .on-dark .ph { @apply border-lagoon-soft/70 text-lagoon-soft; }
 
-  /* Form fields. Dark by default; .on-light forms use chalk. */
-  .field-label { @apply mb-2 block text-[0.95rem] font-semibold; }
+  /* Form fields. Light by default; .on-dark forms use ink-2. */
+  .field-label { @apply mb-2 block text-[0.92rem] font-bold; }
   .field {
-    @apply block w-full border border-rule bg-oak-deep px-4 py-3 text-shell placeholder:text-sage/70 transition-colors;
+    @apply block w-full border-2 border-line bg-paper px-4 py-3 text-ink placeholder:text-muted/70 transition-colors;
     min-height: 52px;
-    border-radius: 0;
+    border-radius: 0.9rem 0.2rem 0.9rem 0.2rem;
   }
-  .field:hover { @apply border-sage/60; }
-  .field:focus { @apply border-flare outline-none ring-2 ring-flare/40; }
-  .field[aria-invalid='true'] { @apply border-alert-dark; }
-  .on-light .field { @apply border-rule-light bg-chalk text-oak placeholder:text-moss/70; }
-  .on-light .field:hover { @apply border-moss/60; }
-  .on-light .field:focus { @apply border-oak ring-oak/20; }
-  .on-light .field[aria-invalid='true'] { @apply border-alert; }
+  .field:hover { @apply border-muted/50; }
+  .field:focus { @apply border-lagoon outline-none ring-4 ring-lagoon/20; }
+  .field[aria-invalid='true'] { @apply border-alert; }
+  .on-dark .field { @apply border-line-dark bg-ink-2 text-canvas placeholder:text-mist/70; }
+  .on-dark .field:hover { @apply border-mist/60; }
+  .on-dark .field:focus { @apply border-marigold ring-marigold/25; }
+  .on-dark .field[aria-invalid='true'] { @apply border-alert-soft; }
   select.field {
     @apply appearance-none pr-10;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%239DA894' stroke-width='2'%3E%3Cpath d='M2 5l5 5 5-5'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23575B74' stroke-width='2'%3E%3Cpath d='M2 5l5 5 5-5'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 1rem center;
   }
-  .field-error { @apply mt-2 flex items-start gap-1.5 text-sm font-medium text-alert-dark; }
-  .on-light .field-error { @apply text-alert; }
+  .field-error { @apply mt-2 flex items-start gap-1.5 text-sm font-semibold text-alert; }
+  .on-dark .field-error { @apply text-alert-soft; }
 
-  /* Choice tiles (radio/checkbox cards in the quote wizard). */
+  /* Choice tiles (radio/checkbox cards in the quote wizard, which sits on ink). */
   .choice {
-    @apply relative flex min-h-[56px] cursor-pointer items-center gap-3 border border-rule-light bg-chalk px-4 py-3 text-oak transition-colors hover:border-oak;
+    @apply relative flex min-h-[56px] cursor-pointer items-center gap-3 border-2 border-line-dark bg-ink-2 px-4 py-3 text-canvas transition-colors hover:border-mist;
+    border-radius: 0.9rem 0.2rem 0.9rem 0.2rem;
   }
-  .choice:has(input:checked) { @apply border-oak bg-oak text-shell; }
-  .choice:has(input:focus-visible) { outline: 3px solid theme('colors.oak'); outline-offset: 2px; }
+  .choice:has(input:checked) { @apply border-marigold bg-canvas text-ink; }
+  .choice:has(input:focus-visible) { outline: 3px solid theme('colors.marigold'); outline-offset: 2px; }
   .choice input { @apply sr-only; }
 
   /* Long-form article text. */
-  .prose-dolel { @apply max-w-prose text-[1.075rem] leading-[1.75]; }
+  .prose-dolel { @apply max-w-prose text-[1.05rem] leading-[1.8]; }
   .prose-dolel > * + * { @apply mt-5; }
-  .prose-dolel h2 { @apply mt-12 text-[1.9rem]; }
-  .prose-dolel h3 { @apply mt-8 text-[1.35rem]; }
-  .prose-dolel table { @apply w-full border-collapse text-left text-[0.98rem]; }
-  .prose-dolel th { @apply border-b-2 border-oak py-2 pr-4 font-display font-semibold; }
-  .prose-dolel td { @apply border-b border-rule-light py-2.5 pr-4 align-top; }
+  .prose-dolel h2 { @apply mt-12 text-[1.7rem]; }
+  .prose-dolel h3 { @apply mt-8 text-[1.25rem]; }
+  .prose-dolel table { @apply w-full border-collapse text-left text-[0.95rem]; }
+  .prose-dolel th { @apply border-b-2 border-ink py-2 pr-4 font-bold; }
+  .prose-dolel td { @apply border-b border-line py-2.5 pr-4 align-top; }
 
-  /* Page-level loader: stripes sliding. */
+  /* Page-level loader: a leaf swaying. */
   .loader {
-    @apply block h-2 w-28 animate-stripe;
-    background: repeating-linear-gradient(115deg, theme('colors.flare') 0 11px, theme('colors.fern') 11px 22px);
-    background-size: 88px 100%;
+    @apply block h-8 w-8 animate-sway bg-lagoon;
+    border-radius: 0 100% 0 100%;
   }
 }
 
 @layer utilities {
-  .text-shadow { text-shadow: 0 2px 24px rgb(10 15 12 / 0.55); }
-  /* Diagonal hero edge. */
-  .diag-bottom { clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%); }
+  .text-shadow { text-shadow: 0 2px 20px rgb(30 33 64 / 0.35); }
 }
 
 /* Scroll reveal. Only hides content when JS is running and motion is allowed. */

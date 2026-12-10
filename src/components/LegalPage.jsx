@@ -9,26 +9,26 @@ export default function LegalPage({ title, seoTitle, description, updated, intro
   return (
     <>
       <Seo title={seoTitle} description={description} />
-      <header className="border-b border-rule pb-12 pt-36 sm:pt-44">
+      <header className="fronds pb-12 pt-14 sm:pt-20">
         <div className="frame">
           <p className="tag">Legal</p>
           <h1 className="mt-5 text-mega">{title}</h1>
-          <p className="mt-6 flex flex-wrap items-center gap-3 text-sm text-sage">
+          <p className="mt-6 flex flex-wrap items-center gap-3 text-sm text-muted">
             Last updated <time dateTime={updated}>{formatDate(updated)}</time>
             <Ph>Have a qualified professional review before launch</Ph>
           </p>
         </div>
       </header>
-      <div className="on-light">
+      <div className="border-t border-line bg-paper">
         <div className="frame grid gap-12 py-14 lg:grid-cols-12 lg:py-20">
           <nav aria-label="On this page" className="lg:col-span-3">
-            <div className="lg:sticky lg:top-32">
+            <div className="lg:sticky lg:top-8">
               <p className="tag">On this page</p>
               <ol className="mt-5 space-y-1 text-[0.95rem]">
                 {sections.map((s, i) => (
                   <li key={s.id}>
-                    <a href={`#${s.id}`} className="flex min-h-[40px] items-center gap-3 border-b border-rule-light hover:text-flare-ink">
-                      <span className="font-display text-sm font-semibold text-moss">{String(i + 1).padStart(2, '0')}</span>
+                    <a href={`#${s.id}`} className="flex min-h-[40px] items-center gap-3 border-b border-line hover:text-lagoon">
+                      <span className="font-display text-sm font-semibold text-lagoon">{String(i + 1).padStart(2, '0')}</span>
                       {s.title}
                     </a>
                   </li>

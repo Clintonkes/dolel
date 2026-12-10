@@ -57,7 +57,7 @@ export default function Faq() {
         eyebrow="FAQ"
         title={
           <>
-            Straight answers, <span className="text-flare">no sales pitch.</span>
+            Straight answers, <span className="text-lagoon">no sales pitch.</span>
           </>
         }
         lede="The questions we hear most, grouped by topic. If yours is not here, a person will answer it."
@@ -65,13 +65,13 @@ export default function Faq() {
 
       <div className="frame grid gap-12 py-16 sm:py-20 lg:grid-cols-12">
         <aside className="lg:col-span-4">
-          <div className="space-y-8 lg:sticky lg:top-32">
+          <div className="space-y-8 lg:sticky lg:top-8">
             <form role="search" onSubmit={(e) => e.preventDefault()}>
               <label htmlFor="faq-search" className="field-label">
                 Search the answers
               </label>
               <div className="relative">
-                <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-sage" aria-hidden="true" />
+                <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" aria-hidden="true" />
                 <input
                   id="faq-search"
                   type="search"
@@ -82,27 +82,27 @@ export default function Faq() {
                   autoComplete="off"
                 />
               </div>
-              <p className="mt-3 text-sm text-sage" aria-live="polite">
+              <p className="mt-3 text-sm text-muted" aria-live="polite">
                 {query ? `${total} answer${total === 1 ? '' : 's'} match “${q.trim()}”.` : `${total} answers in ${faqGroups.length} topics.`}
               </p>
             </form>
             <nav aria-label="FAQ topics">
-              <ol className="border-t border-rule">
+              <ol className="border-t border-line">
                 {faqGroups.map((g, i) => (
                   <li key={g.id}>
-                    <a href={`#${g.id}`} className="flex min-h-[48px] items-center gap-4 border-b border-rule font-display text-lg font-semibold hover:text-flare">
-                      <span className="text-sm text-flare">{String(i + 1).padStart(2, '0')}</span>
+                    <a href={`#${g.id}`} className="flex min-h-[48px] items-center gap-4 border-b border-line font-display text-lg font-semibold hover:text-lagoon">
+                      <span className="text-sm text-lagoon">{String(i + 1).padStart(2, '0')}</span>
                       {g.title}
                     </a>
                   </li>
                 ))}
               </ol>
             </nav>
-            <div className="cut p-6">
+            <div className="leaf p-6">
               <p className="font-display text-lg font-semibold">Still wondering?</p>
-              <p className="mt-1 text-sage">Call during office hours or send a message.</p>
+              <p className="mt-1 text-muted">Call during office hours or send a message.</p>
               <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
-                <a href={site.phoneHref} className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-flare">
+                <a href={site.phoneHref} className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-lagoon">
                   <Phone className="h-4 w-4" aria-hidden="true" /> {site.phoneDisplay}
                 </a>
                 <Link to="/contact" className="inline-flex min-h-[44px] items-center link-u font-semibold">
@@ -115,17 +115,17 @@ export default function Faq() {
 
         <div className="space-y-16 lg:col-span-8">
           {groups.length === 0 && (
-            <p className="border border-dashed border-rule p-8 text-lg text-sage">
-              Nothing matches “{q.trim()}”. Try another word, or <Link to="/contact" className="link-u text-shell">ask us directly</Link>.
+            <p className="border border-dashed border-line p-8 text-lg text-muted">
+              Nothing matches “{q.trim()}”. Try another word, or <Link to="/contact" className="link-u text-ink">ask us directly</Link>.
             </p>
           )}
           {groups.map((g) => (
             <Reveal as="section" key={g.id} id={g.id} aria-labelledby={`${g.id}-title`} className="scroll-mt-32">
               <h2 id={`${g.id}-title`} className="flex items-baseline gap-4 text-[2rem] sm:text-[2.6rem]">
-                <span aria-hidden="true" className="h-4 w-8 swath-flare" />
+                <span aria-hidden="true" className="h-4 w-8 fronds-accent" />
                 {g.title}
               </h2>
-              <div className="mt-6 border-t border-rule">
+              <div className="mt-6 border-t border-line">
                 {g.items.map((f) => (
                   <Disclosure key={f.q} q={f.q} defaultOpen={Boolean(query)}>
                     <Answer text={f.a} />

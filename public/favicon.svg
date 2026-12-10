@@ -1,14 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
-  <rect width="40" height="40" fill="#101814"/>
-  <clipPath id="d"><path fill-rule="evenodd" clip-rule="evenodd" d="M6 6h15C29 6 34 12 34 20s-5 14-13 14H6V6Zm7.5 7.5v13h7c3.6 0 5.9-2.6 5.9-6.5s-2.3-6.5-5.9-6.5h-7Z"/></clipPath>
-  <g clip-path="url(#d)">
-    <rect width="40" height="40" fill="#F2ECE1"/>
-    <g transform="rotate(25 20 20)">
-      <rect x="-14" y="-10" width="5" height="60" fill="#C9C2B3"/>
-      <rect x="-4" y="-10" width="5" height="60" fill="#C9C2B3"/>
-      <rect x="6" y="-10" width="5" height="60" fill="#C9C2B3"/>
-      <rect x="16" y="-10" width="5" height="60" fill="#C9C2B3"/>
-      <rect x="26" y="-10" width="5" height="60" fill="#FF6B2C"/>
-    </g>
+  <rect width="40" height="40" rx="9" fill="#1E2140"/>
+  <g transform="translate(5 5) scale(.75)">
+    <path d="M4 36C4 17 15 4 36 4C36 23 25 36 4 36Z" fill="#7FD8CC"/>
+    <path d="M6 34L31 9M13 27h7.5M13 27v-7.5M20 20h7M20 20v-7" stroke="#1E2140" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+    <path d="M24 38C24 31.5 28.5 27 35 27C35 33.5 30.5 38 24 38Z" fill="#F4B63F"/>
   </g>
 </svg>
