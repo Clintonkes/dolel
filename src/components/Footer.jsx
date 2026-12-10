@@ -1,10 +1,8 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Clock, Facebook, Home, Instagram, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowRight, Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { site } from '@/config/site';
 import { useOpenNow } from '@/lib/hooks';
 import Logo from './Logo';
-
-const socialIcons = { facebook: Facebook, instagram: Instagram, home: Home };
 
 export default function Footer() {
   const { address: a } = site;
@@ -90,31 +88,8 @@ export default function Footer() {
         </nav>
 
         <div className="mt-14 flex flex-col gap-6 border-t border-line-dark pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <ul className="flex flex-wrap items-center gap-2" aria-label="Social profiles">
-            {site.socials.map((s) => {
-              const Icon = socialIcons[s.icon] || Home;
-              const cls = 'grid h-11 w-11 place-items-center rounded-[0.8rem_0.2rem_0.8rem_0.2rem] bg-ink-2';
-              return (
-                <li key={s.label}>
-                  {s.url ? (
-                    <a href={s.url} target="_blank" rel="noopener noreferrer" className={`${cls} hover:bg-marigold hover:text-ink`} aria-label={`Dolel on ${s.label}`}>
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </a>
-                  ) : (
-                    <span className={`${cls} text-mist/70`} title={`${s.label} profile coming soon`}>
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                      <span className="sr-only">{s.label} profile coming soon</span>
-                    </span>
-                  )}
-                </li>
-              );
-            })}
-            {site.socials.every((s) => !s.url) && <li className="ph ml-2">Add social links</li>}
-          </ul>
           <p className="text-sm text-mist">
-            © {year} {site.legalName}. Lawn care in Jacksonville, Florida.{' '}
-            <Link to="/privacy" className="underline-offset-4 hover:text-canvas hover:underline">Privacy</Link> ·{' '}
-            <Link to="/terms" className="underline-offset-4 hover:text-canvas hover:underline">Terms</Link>
+            © {year} {site.legalName}. Lawn care in Jacksonville, Florida.
           </p>
         </div>
       </div>

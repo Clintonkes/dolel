@@ -6,7 +6,7 @@ import { site } from '@/config/site';
 const shortcuts = [
   { label: 'Services', href: '/services' },
   { label: 'Get a quote', href: '/quote' },
-  { label: 'Service areas', href: '/service-areas' },
+  { label: 'Pricing', href: '/pricing' },
   { label: 'Contact', href: '/contact' },
 ];
 

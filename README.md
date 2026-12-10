@@ -22,9 +22,9 @@ Repository: https://github.com/Clintonkes/dolel
 
 | What | File |
 | --- | --- |
-| Business details, colours, fonts, nav, hours, service areas, socials, trust signals, form settings, deploy paths | `src/config/site.js` (Tailwind and Vite read it too) |
+| Business details, colours, fonts, nav, hours, service area (used in the LocalBusiness schema), form settings, deploy paths | `src/config/site.js` (Tailwind and Vite read it too) |
 | Services (cards and `/services/:slug` pages) | `src/data/services.js` |
-| Photos, gallery, process, values, team, credentials, testimonials, FAQ | `src/data/content.js` |
+| Photos, gallery, process, values, FAQ | `src/data/content.js` |
 | Blog posts | `src/data/posts.js` (metadata) and `src/data/postBodies.jsx` (article text) |
 | Form submission (the single submit function) | `src/lib/submitForm.js` |
 | Design tokens and component classes (`.leaf`, `.btn-*`, `.fronds`, `.tag`, `.field`) | `tailwind.config.js`, `src/index.css` |
@@ -34,18 +34,15 @@ Repository: https://github.com/Clintonkes/dolel
 Everything below shows a dashed **Placeholder** chip on the site or is written in [brackets]:
 
 - **Office hours** (`site.hours`, `site.hoursPlaceholder`), filled in as a starting point
-- **Trust signals**: license and insurance, re-cut guarantee, years in business, star rating (`site.trust`)
-- **Reviews**: six placeholder cards on `/testimonials` and the home page. Replace with real, verified reviews only
-- **About**: founding year, owner paragraph, team names and bios, credentials
-- **FAQ and Terms**: contract and notice period, payment methods, guarantee terms, whether fertilizer or weed treatments are offered
-- **Social links**: add URLs in `site.socials`
-- **Legal pages**: have them reviewed before launch
+- **FAQ and Pricing**: contract and notice period, payment methods, guarantee terms, plan inclusions, whether fertilizer or weed treatments are offered
 
-Photos are verified Pexels images used as representative photography until Dolel job photos are available; captions say so. Plan prices are deliberately not published: `/pricing` explains how quotes work.
+The site deliberately has no trust bar, review or testimonial sections, team or credentials sections, social links, service-areas page, or privacy and terms pages.
+
+Photos are verified Pexels images. Plan prices are deliberately not published: `/pricing` explains how quotes work.
 
 ## Routes
 
-`/`, `/about`, `/services`, `/services/:slug` (6 services), `/pricing`, `/gallery`, `/service-areas`, `/testimonials`, `/faq`, `/blog`, `/blog/:slug` (2 posts), `/quote`, `/contact`, `/privacy`, `/terms`, and a custom 404. `sitemap.xml` and `robots.txt` are generated at build time from `routes` in `src/config/site.js`.
+`/`, `/about`, `/services`, `/services/:slug` (6 services), `/pricing`, `/gallery`, `/faq`, `/blog`, `/blog/:slug` (2 posts), `/quote`, `/contact`, and a custom 404. `sitemap.xml` and `robots.txt` are generated at build time from `routes` in `src/config/site.js`.
 
 ## Forms
 

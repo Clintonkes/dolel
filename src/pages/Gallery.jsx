@@ -86,9 +86,6 @@ export default function Gallery() {
             </li>
           ))}
         </ul>
-        <p className="mt-6 text-sm text-muted">
-          Representative photography from Pexels. <span className="ph ml-1">Replace with Dolel job photos</span>
-        </p>
       </section>
 
       {open !== null && <Lightbox items={items} index={open} onClose={close} onIndex={setOpen} />}

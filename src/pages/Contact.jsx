@@ -283,9 +283,7 @@ export default function Contact() {
                     </div>
                   )}
                   <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-                    <p className="max-w-xs text-sm text-muted">
-                      By sending, you agree to our <Link to="/privacy" className="link-u text-ink">privacy policy</Link>.
-                    </p>
+                    <p className="max-w-xs text-sm text-muted">We only use your details to answer this message.</p>
                     <button type="submit" disabled={sending} className="btn-primary min-w-[11rem] disabled:cursor-wait">
                       {sending ? (
                         <>

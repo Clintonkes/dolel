@@ -78,34 +78,6 @@ export const values = [
   { title: 'Straight answers', body: 'If a job needs an arborist, an irrigation contractor or nothing at all, we say so instead of selling it.' },
 ];
 
-/** Team placeholders. Names, photos and roles to be supplied by the owner. */
-export const team = [
-  { initials: 'DL', name: '[Owner name]', role: 'Founder & owner', body: '[A sentence about the owner: how they came to lawn care and what they check on every property.]' },
-  { initials: 'CL', name: '[Crew lead name]', role: 'Route crew lead', body: '[A sentence about the crew lead: the routes they run and what clients ask for them by name.]' },
-  { initials: 'OF', name: '[Office contact name]', role: 'Scheduling & quotes', body: '[A sentence about who answers the phone, books walk-throughs and sends invoices.]' },
-];
-
-/** Credentials. All placeholders until the owner supplies numbers and documents. */
-export const credentials = [
-  { label: 'Business registration', detail: 'Dolel LLC, Florida', status: '[Owner to confirm registration number]' },
-  { label: 'Local business tax receipt', detail: 'City of Jacksonville / Duval County', status: '[Owner to confirm]' },
-  { label: 'General liability insurance', detail: 'Certificate available on request', status: '[Owner to confirm carrier and limits]' },
-  { label: 'Workers’ compensation', detail: 'Coverage or exemption', status: '[Owner to confirm]' },
-];
-
-/**
- * Testimonials. Placeholders only: paste real, verified client reviews in
- * place of these, with the client's permission. Do not invent reviews.
- */
-export const testimonials = [
-  { placeholder: true, quote: '[Verified client review about weekly mowing and edging goes here, in the client’s own words.]', name: '[Client first name]', area: '[Neighborhood]', service: 'Mowing & Edging' },
-  { placeholder: true, quote: '[Verified client review about a hedge or shrub job goes here.]', name: '[Client first name]', area: '[Neighborhood]', service: 'Shrub & Hedge Trimming' },
-  { placeholder: true, quote: '[Verified client review about a sod install or bed refresh goes here.]', name: '[Client first name]', area: '[Neighborhood]', service: 'Sod Installation' },
-  { placeholder: true, quote: '[Verified client review about a storm or one-time cleanup goes here.]', name: '[Client first name]', area: '[Neighborhood]', service: 'Yard & Storm Cleanup' },
-  { placeholder: true, quote: '[Verified client review about reliability, communication or the crew goes here.]', name: '[Client first name]', area: '[Neighborhood]', service: 'Full grounds plan' },
-  { placeholder: true, quote: '[Verified client review about an irrigation check goes here.]', name: '[Client first name]', area: '[Neighborhood]', service: 'Irrigation Checks' },
-];
-
 /** FAQ, grouped. The first item of each group also appears on the home page teaser. */
 export const faqGroups = [
   {

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { ArrowUp, Cookie, Phone } from 'lucide-react';
 import { site } from '@/config/site';
 import { useStoredState } from '@/lib/hooks';
@@ -75,7 +75,7 @@ export function CookieBanner() {
         <Cookie className="mt-0.5 h-5 w-5 shrink-0 text-marigold" aria-hidden="true" />
         <p className="text-[0.95rem]">
           <strong className="font-semibold">Small print, kept small.</strong> We store only your choices on this device, like closing this notice. No
-          ad trackers. Read the <Link to="/privacy" className="link-u">privacy policy</Link>.
+          ad trackers.
         </p>
       </div>
       <div className="mt-4 flex flex-wrap gap-2 pl-8">

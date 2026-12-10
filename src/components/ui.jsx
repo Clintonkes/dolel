@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BadgeCheck, CalendarClock, Minus, Phone, Plus, ShieldCheck, Star } from 'lucide-react';
+import { ArrowRight, Minus, Phone, Plus } from 'lucide-react';
 import { site } from '@/config/site';
 import { useReveal } from '@/lib/hooks';
 
@@ -69,34 +69,6 @@ export function PageHeader({ eyebrow, title, lede, aside, children }) {
         </div>
       </div>
     </header>
-  );
-}
-
-const trustIcons = { insured: ShieldCheck, guarantee: BadgeCheck, years: CalendarClock, stars: Star };
-
-/** Trust signals from site.trust, as a row of leaf tiles. All are placeholders until confirmed. */
-export function TrustBar({ className = '' }) {
-  return (
-    <section aria-labelledby="trust-heading" className={`frame ${className}`}>
-      <h2 id="trust-heading" className="sr-only">Why homeowners trust Dolel</h2>
-      <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        {site.trust.map((t) => {
-          const Icon = trustIcons[t.key] || BadgeCheck;
-          return (
-            <li key={t.key} className="leaf flex items-start gap-4 p-5">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[0.8rem_0.2rem_0.8rem_0.2rem] bg-sand text-lagoon">
-                <Icon className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <div>
-                <p className="font-bold leading-tight">{t.label}</p>
-                <p className="mt-1 text-sm text-muted">{t.detail}</p>
-                {t.placeholder && <span className="ph mt-2">Placeholder</span>}
-              </div>
-            </li>
-          );
-        })}
-      </ul>
-    </section>
   );
 }
 

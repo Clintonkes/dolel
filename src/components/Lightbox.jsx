@@ -51,7 +51,7 @@ export default function Lightbox({ items, index, onClose, onIndex }) {
       </div>
       <div className="frame flex flex-col gap-1 py-5 sm:flex-row sm:items-baseline sm:justify-between">
         <p className="font-display text-xl font-semibold sm:text-2xl">{item.caption}</p>
-        <p className="text-sm text-muted">{item.category} · Representative photo</p>
+        <p className="text-sm text-muted">{item.category}</p>
       </div>
     </div>
   );

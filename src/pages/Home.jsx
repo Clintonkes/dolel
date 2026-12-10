@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, Phone, Quote as QuoteIcon } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Phone } from 'lucide-react';
 import Seo from '@/components/Seo';
 import Img from '@/components/Img';
-import { CtaPanel, Disclosure, Eyebrow, LeafGlyph, Reveal, TrustBar } from '@/components/ui';
+import { CtaPanel, Disclosure, Eyebrow, LeafGlyph, Reveal } from '@/components/ui';
 import { site } from '@/config/site';
 import { services } from '@/data/services';
 import { serviceIcon } from '@/data/icons';
-import { faqGroups, photos, process, testimonials } from '@/data/content';
+import { faqGroups, photos, process } from '@/data/content';
 
 const grasses = ['St. Augustine', 'Zoysia', 'Bahia', 'Centipede', 'Bermuda'];
 
@@ -196,47 +196,6 @@ function GalleryTeaser() {
           </Reveal>
         ))}
       </div>
-      <p className="mt-4 text-sm text-muted">Representative photography. Dolel job photos will replace these as projects are documented.</p>
-    </section>
-  );
-}
-
-function Reviews() {
-  const [lead, ...rest] = testimonials;
-  return (
-    <section aria-labelledby="reviews-title" className="fronds py-20 sm:py-24">
-      <div className="frame grid gap-4 lg:grid-cols-12">
-        <Reveal className="leaf leaf-xl p-8 sm:p-10 lg:col-span-4">
-          <Eyebrow>Client words</Eyebrow>
-          <h2 id="reviews-title" className="mt-5 text-[2rem] sm:text-[2.4rem]">
-            Reviews, in our clients’ own words.
-          </h2>
-          <p className="mt-5 text-muted">We publish verified reviews only, with permission. These slots fill as reviews come in.</p>
-          <Link to="/testimonials" className="btn-ghost mt-8">
-            All reviews <ArrowRight className="arrow" aria-hidden="true" />
-          </Link>
-        </Reveal>
-        <div className="grid gap-4 lg:col-span-8">
-          <Reveal as="figure" className="on-dark leaf leaf-xl p-8 sm:p-10" style={{ '--c': '#1E2140' }}>
-            <QuoteIcon className="h-9 w-9 text-marigold" aria-hidden="true" />
-            <blockquote className="mt-5 text-[1.35rem] font-semibold leading-snug sm:text-[1.7rem]">{lead.quote}</blockquote>
-            <figcaption className="mt-6 flex flex-wrap items-center gap-3 text-mist">
-              <span className="font-bold text-canvas">{lead.name}</span> · {lead.area} · {lead.service}
-              <span className="ph">Placeholder</span>
-            </figcaption>
-          </Reveal>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {rest.slice(0, 2).map((t, i) => (
-              <Reveal as="figure" key={i} delay={String(i + 1)} className="leaf leaf-lg p-6">
-                <blockquote className="font-medium leading-snug">{t.quote}</blockquote>
-                <figcaption className="mt-4 text-sm text-muted">
-                  {t.name} · {t.area} <span className="ph ml-2">Placeholder</span>
-                </figcaption>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </div>
     </section>
   );
 }
@@ -270,11 +229,9 @@ export default function Home() {
     <>
       <Seo description="Dolel LLC: lawn care in Jacksonville, FL. Mowing and edging, hedge trimming, mulch and beds, sod, yard and storm cleanup and irrigation checks across the Westside, Ortega, Avondale and Orange Park. Free walk-through." />
       <Hero />
-      <TrustBar className="pb-4" />
       <ServiceBento />
       <Process />
       <GalleryTeaser />
-      <Reviews />
       <FaqTeaser />
       <CtaPanel
         title="Your yard, on our route."

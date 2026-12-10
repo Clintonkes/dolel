@@ -555,8 +555,7 @@ export default function Quote() {
                           className="mt-1 h-5 w-5 shrink-0 accent-[#F6F2EA]"
                         />
                         <span>
-                          Dolel may contact me by phone, text or email about this request. See the{' '}
-                          <Link to="/privacy" className="link-u">privacy policy</Link>.
+                          Dolel may contact me by phone, text or email about this request.
                         </span>
                       </label>
                       {errors.consent && (

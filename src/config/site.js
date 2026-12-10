@@ -91,17 +91,15 @@ export const site = {
     googleHref: 'https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400..800;1,500&display=swap',
   },
 
-  /** Main links shown inside the floating pill on desktop. */
+  /** Main links in the top navigation bar on desktop. */
   nav: [
     { label: 'Services', href: '/services' },
     { label: 'Pricing', href: '/pricing' },
     { label: 'Our work', href: '/gallery' },
-    { label: 'Areas', href: '/service-areas' },
     { label: 'About', href: '/about' },
   ],
   /** Secondary links, under "More" on desktop and listed in the mobile menu. */
   navMore: [
-    { label: 'Reviews', href: '/testimonials' },
     { label: 'FAQ', href: '/faq' },
     { label: 'Lawn notes', href: '/blog' },
     { label: 'Contact', href: '/contact' },
@@ -113,7 +111,6 @@ export const site = {
       links: [
         { label: 'All services', href: '/services' },
         { label: 'Pricing', href: '/pricing' },
-        { label: 'Service areas', href: '/service-areas' },
         { label: 'Get a quote', href: '/quote' },
       ],
     },
@@ -122,7 +119,6 @@ export const site = {
       links: [
         { label: 'About Dolel', href: '/about' },
         { label: 'Our work', href: '/gallery' },
-        { label: 'Reviews', href: '/testimonials' },
         { label: 'Lawn notes', href: '/blog' },
       ],
     },
@@ -131,17 +127,8 @@ export const site = {
       links: [
         { label: 'FAQ', href: '/faq' },
         { label: 'Contact', href: '/contact' },
-        { label: 'Privacy policy', href: '/privacy' },
-        { label: 'Terms of service', href: '/terms' },
       ],
     },
-  ],
-
-  /** Social profiles. Leave url empty until the profile exists. */
-  socials: [
-    { label: 'Facebook', icon: 'facebook', url: '' },
-    { label: 'Instagram', icon: 'instagram', url: '' },
-    { label: 'Nextdoor', icon: 'home', url: '' },
   ],
 
   formSettings: {
@@ -159,14 +146,6 @@ export const site = {
     replyPromise: 'A real person at Dolel reads every message and replies within one business day.',
     quoteReplyPromise: 'We call or text within one business day to set up a free walk-through.',
   },
-
-  /** Trust signals. Every item is a placeholder until the owner confirms it. */
-  trust: [
-    { key: 'insured', label: 'Licensed & insured', detail: '[Owner to confirm policy and license numbers]', placeholder: true },
-    { key: 'guarantee', label: 'Re-cut guarantee', detail: '[Owner to confirm terms]', placeholder: true },
-    { key: 'years', label: '[X] years on the Westside', detail: '[Owner to confirm]', placeholder: true },
-    { key: 'stars', label: '[X.X] ★ average rating', detail: '[Link verified reviews]', placeholder: true },
-  ],
 
   deploy: {
     // GitHub Pages project path. The router and public/404.html use this so
@@ -201,13 +180,9 @@ export const routes = [
   ...serviceSlugs.map((s) => `/services/${s}`),
   '/pricing',
   '/gallery',
-  '/service-areas',
-  '/testimonials',
   '/faq',
   '/blog',
   ...postSlugs.map((s) => `/blog/${s}`),
   '/quote',
   '/contact',
-  '/privacy',
-  '/terms',
 ];

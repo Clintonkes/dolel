@@ -1,8 +1,7 @@
 import Seo from '@/components/Seo';
 import Img from '@/components/Img';
-import { CtaPanel, Eyebrow, Ph, Reveal } from '@/components/ui';
-import { LogoMark } from '@/components/Logo';
-import { credentials, photos, team, values } from '@/data/content';
+import { CtaPanel, Eyebrow, Reveal } from '@/components/ui';
+import { photos, values } from '@/data/content';
 
 export default function About() {
   return (
@@ -33,9 +32,6 @@ export default function About() {
           <h2 id="story-title" className="text-[2.4rem] sm:text-[3rem]">
             The story so far
           </h2>
-          <p className="mt-4 flex flex-wrap gap-2">
-            <Ph>[Founding year to confirm]</Ph>
-          </p>
         </Reveal>
         <Reveal delay="1" className="space-y-6 text-lg text-ink/90 lg:col-span-7 lg:col-start-6">
           <p className="font-display text-2xl font-medium leading-snug text-ink sm:text-[1.75rem]">
@@ -49,9 +45,6 @@ export default function About() {
           <p>
             Jacksonville lawns have their own rules. St. Augustine wants to be left tall. Oaks drop leaves into spring. Sandy soil dries out fast, and the
             watering days change twice a year. We set every mower, schedule and recommendation around those facts, not around a national template.
-          </p>
-          <p className="text-muted">
-            [Owner to add: a short, personal paragraph on why they started Dolel, what the name means, and the first neighborhood the company served.]
           </p>
         </Reveal>
       </section>
@@ -75,59 +68,6 @@ export default function About() {
               </Reveal>
             ))}
           </ol>
-        </div>
-      </section>
-
-      <section aria-labelledby="team-title" className="frame py-20 sm:py-28">
-        <Reveal className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-          <div>
-            <Eyebrow>The people</Eyebrow>
-            <h2 id="team-title" className="mt-5 text-huge">
-              Who you will see in the driveway.
-            </h2>
-          </div>
-          <Ph>Team names, photos and bios to confirm</Ph>
-        </Reveal>
-        <ul className="mt-14 grid gap-6 md:grid-cols-3">
-          {team.map((m, i) => (
-            <Reveal as="li" key={m.role} delay={String(i)} className="border-t-4 border-lagoon bg-paper p-7">
-              <div className="flex items-center gap-4">
-                <span className="leaf grid h-16 w-16 shrink-0 place-items-center font-display text-xl font-bold text-marigold" style={{ '--r': '20px', '--c': '#1E2140' }} aria-hidden="true">
-                  {m.initials}
-                </span>
-                <div>
-                  <h3 className="text-xl">{m.name}</h3>
-                  <p className="text-sm font-semibold uppercase tracking-[0.08em] text-lagoon">{m.role}</p>
-                </div>
-              </div>
-              <p className="mt-5 text-muted">{m.body}</p>
-            </Reveal>
-          ))}
-        </ul>
-      </section>
-
-      <section aria-labelledby="creds-title" className="border-y border-line bg-sand py-20 sm:py-24">
-        <div className="frame grid gap-12 lg:grid-cols-12">
-          <Reveal className="lg:col-span-4">
-            <LogoMark className="h-14 w-14" />
-            <h2 id="creds-title" className="mt-6 text-[2.4rem] sm:text-[3rem]">
-              Credentials
-            </h2>
-            <p className="mt-4 text-muted">Copies are available to any client, HOA or property manager on request.</p>
-          </Reveal>
-          <dl className="lg:col-span-7 lg:col-start-6">
-            {credentials.map((c, i) => (
-              <Reveal key={c.label} delay={String(i % 3)} className="grid gap-2 border-b border-line py-6 first:border-t sm:grid-cols-[1fr_auto] sm:items-center">
-                <div>
-                  <dt className="font-display text-xl font-semibold">{c.label}</dt>
-                  <dd className="mt-1 text-muted">{c.detail}</dd>
-                </div>
-                <dd>
-                  <span className="ph">{c.status}</span>
-                </dd>
-              </Reveal>
-            ))}
-          </dl>
         </div>
       </section>
 
