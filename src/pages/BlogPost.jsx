@@ -60,7 +60,7 @@ export default function BlogPost() {
             <Body />
           </article>
           <aside className="lg:col-span-4">
-            <div className="on-dark leaf leaf-lg p-7 lg:sticky lg:top-10" style={{ '--c': '#1E2140' }}>
+            <div className="on-dark leaf leaf-lg p-7 lg:sticky lg:top-28" style={{ '--c': '#1E2140' }}>
               <p className="tag">From Dolel</p>
               <p className="mt-4 font-display text-2xl font-bold leading-tight">Rather we handled it?</p>
               <p className="mt-3 text-mist">We set mowing heights and timers for Westside lawns every week. The walk-through is free.</p>

@@ -65,7 +65,7 @@ export default function Faq() {
 
       <div className="frame grid gap-12 py-16 sm:py-20 lg:grid-cols-12">
         <aside className="lg:col-span-4">
-          <div className="space-y-8 lg:sticky lg:top-8">
+          <div className="space-y-8 lg:sticky lg:top-28">
             <form role="search" onSubmit={(e) => e.preventDefault()}>
               <label htmlFor="faq-search" className="field-label">
                 Search the answers

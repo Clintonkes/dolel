@@ -22,7 +22,7 @@ export default function LegalPage({ title, seoTitle, description, updated, intro
       <div className="border-t border-line bg-paper">
         <div className="frame grid gap-12 py-14 lg:grid-cols-12 lg:py-20">
           <nav aria-label="On this page" className="lg:col-span-3">
-            <div className="lg:sticky lg:top-8">
+            <div className="lg:sticky lg:top-28">
               <p className="tag">On this page</p>
               <ol className="mt-5 space-y-1 text-[0.95rem]">
                 {sections.map((s, i) => (

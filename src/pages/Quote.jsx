@@ -614,7 +614,7 @@ export default function Quote() {
           </form>
 
           <aside aria-label="Request summary" className="lg:col-span-4">
-            <div className="lg:sticky lg:top-8">
+            <div className="lg:sticky lg:top-28">
               <Summary d={d} step={step} />
             </div>
           </aside>

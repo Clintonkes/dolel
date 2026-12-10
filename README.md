@@ -14,7 +14,7 @@ Repository: https://github.com/Clintonkes/dolel
 | Identity | Westside Jacksonville after dark: live oaks, river tannin and late Florida sun. Dark premium, not green-and-white |
 | Palette | Canvas `#F6F2EA` · Ink `#1E2140` · Lagoon `#0A6A62` · Sand `#ECE4D4` · **Marigold `#F4B63F`** (the bold accent, never used as text on light backgrounds). Every text pairing passes WCAG AA |
 | Type | Montserrat (display and body) |
-| Layout | Light editorial bento · fixed ink side rail on desktop, sticky top bar and full-screen menu on mobile · bento hero · leaf shapes (top-left and bottom-right corners rounded) |
+| Layout | Light editorial bento · sticky ink top navigation with a "More" menu on desktop, sticky top bar and full-screen menu on mobile · bento hero · leaf shapes (top-left and bottom-right corners rounded) |
 | Motif | The leaf: in the logo, tags, list markers, the `.fronds` pattern, avatars, the loader and the 404 |
 | Logo | A lagoon leaf with veins and a small marigold leaf: `src/components/Logo.jsx`, `public/favicon.svg` |
 

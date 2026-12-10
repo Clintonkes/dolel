@@ -71,7 +71,7 @@ function Hero() {
             </span>
             <span className="mt-6 block">
               <span className="block text-sm font-semibold">Talk to a person</span>
-              <span className="block text-xl font-extrabold tracking-tight">{site.phoneDisplay}</span>
+              <span className="block whitespace-nowrap text-lg font-extrabold tracking-tight xl:text-xl">{site.phoneDisplay}</span>
             </span>
           </a>
         </div>
