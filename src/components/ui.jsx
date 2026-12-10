@@ -18,11 +18,6 @@ export function Eyebrow({ children, className = '', as: Tag = 'p' }) {
   return <Tag className={`tag ${className}`}>{children}</Tag>;
 }
 
-/** Owner-to-confirm marker. */
-export function Ph({ children = 'Placeholder' }) {
-  return <span className="ph">{children}</span>;
-}
-
 /** Decorative leaf, the signature motif. */
 export function LeafGlyph({ className = 'h-6 w-6', color = 'bg-marigold' }) {
   return <span aria-hidden="true" className={`inline-block rounded-[0_100%_0_100%] ${color} ${className}`} />;

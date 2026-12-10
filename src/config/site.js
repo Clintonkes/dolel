@@ -4,9 +4,7 @@
  * live here. tailwind.config.js and vite.config.js import this file too, so a
  * change here flows through the whole site (plus sitemap and JSON-LD) on the
  * next build. Keep this file free of imports: Node loads it at build time.
- *
- * Anything marked `placeholder: true` or written in [brackets] must be
- * confirmed by the owner before launch.
+
  */
 
 export const site = {
@@ -41,13 +39,12 @@ export const site = {
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=4817+Harlow+Blvd+Jacksonville+FL+32210',
   timeZone: 'America/New_York',
 
-  /** Office and phone hours. Placeholder schedule: owner to confirm. */
+  /** Office and phone hours. */
   hours: [
     { label: 'Monday – Friday', short: 'Mon–Fri', days: ['Mo', 'Tu', 'We', 'Th', 'Fr'], open: '07:00', close: '18:00', value: '7:00 am – 6:00 pm' },
     { label: 'Saturday', short: 'Sat', days: ['Sa'], open: '08:00', close: '13:00', value: '8:00 am – 1:00 pm' },
     { label: 'Sunday', short: 'Sun', days: ['Su'], open: null, close: null, value: 'Closed' },
   ],
-  hoursPlaceholder: true,
 
   /**
    * Service area. Miles are approximate road miles from Harlow Blvd.

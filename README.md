@@ -29,14 +29,14 @@ Repository: https://github.com/Clintonkes/dolel
 | Form submission (the single submit function) | `src/lib/submitForm.js` |
 | Design tokens and component classes (`.leaf`, `.btn-*`, `.fronds`, `.tag`, `.field`) | `tailwind.config.js`, `src/index.css` |
 
-## Before launch: placeholders to replace
+## Before launch: details to check
 
-Everything below shows a dashed **Placeholder** chip on the site or is written in [brackets]:
+The site shows no placeholder chips or [bracketed] text. Check these before launch:
 
-- **Office hours** (`site.hours`, `site.hoursPlaceholder`), filled in as a starting point
-- **FAQ and Pricing**: contract and notice period, payment methods, guarantee terms, plan inclusions, whether fertilizer or weed treatments are offered
+- **Office hours** in `site.hours` (currently Mon–Fri 7 am–6 pm, Sat 8 am–1 pm, Sun closed)
+- **FAQ answers** in `src/data/content.js`, especially the re-cut promise ("Tell us within a day or two and we come back to fix the area")
 
-The site deliberately has no trust bar, review or testimonial sections, team or credentials sections, social links, service-areas page, or privacy and terms pages.
+The site deliberately has no placeholder chips, contract or payment FAQs, trust bar, review or testimonial sections, team or credentials sections, social links, service-areas page, or privacy and terms pages.
 
 Photos are verified Pexels images. Plan prices are deliberately not published: `/pricing` explains how quotes work.
 

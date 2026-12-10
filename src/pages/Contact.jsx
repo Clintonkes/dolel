@@ -95,7 +95,6 @@ function Hours() {
       </dl>
       <p className="mt-3 text-sm text-muted">
         Eastern Time. Crews work outside these hours; the office answers within them.
-        {site.hoursPlaceholder && <span className="ph ml-2">Hours to confirm</span>}
       </p>
     </div>
   );

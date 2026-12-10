@@ -1,6 +1,6 @@
 import { Check, DoorOpen, Gauge, Minus, Ruler, Sprout, TreePalm } from 'lucide-react';
 import Seo from '@/components/Seo';
-import { CtaPanel, Eyebrow, PageHeader, Ph, Reveal } from '@/components/ui';
+import { CtaPanel, Eyebrow, PageHeader, Reveal } from '@/components/ui';
 
 const factors = [
   { icon: Ruler, title: 'Mowable area', body: 'Measured at the walk-through, not guessed from a satellite photo. Beds, drives and the house footprint come off.' },
@@ -142,9 +142,6 @@ export default function Pricing() {
             </table>
             </div>
           </Reveal>
-          <p className="mt-6 flex flex-wrap items-center gap-3 text-sm text-mist">
-            Plan contents are a starting point. <Ph>Owner to confirm plan inclusions, billing cycle and payment methods</Ph>
-          </p>
         </div>
       </section>
 

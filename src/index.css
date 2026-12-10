@@ -120,12 +120,6 @@
   }
   .on-dark .ticks > li::before { @apply bg-marigold; }
 
-  /* Placeholder marker for owner-to-confirm content. */
-  .ph {
-    @apply inline-flex items-center gap-1.5 rounded-sm border border-dashed border-lagoon/70 px-2 py-0.5 font-sans text-[0.68rem] font-bold uppercase tracking-[0.08em] text-lagoon;
-  }
-  .on-dark .ph { @apply border-lagoon-soft/70 text-lagoon-soft; }
-
   /* Form fields. Light by default; .on-dark forms use ink-2. */
   .field-label { @apply mb-2 block text-[0.92rem] font-bold; }
   .field {

@@ -95,8 +95,6 @@ export const faqGroups = [
     title: 'Pricing & billing',
     items: [
       { q: 'How much does lawn care cost?', a: 'It depends on mowable area, grass type, obstacles, gate access and how often we visit. We give a flat per-visit price after a free walk-through, so the number does not change week to week.' },
-      { q: 'Is there a contract?', a: '[Owner to confirm terms.] We recommend stating plainly how much notice either side gives to stop service.' },
-      { q: 'How do I pay?', a: '[Owner to confirm accepted payment methods and billing schedule, for example monthly invoice by email.]' },
       { q: 'Is the walk-through really free?', a: 'Yes. A walk-through takes about twenty minutes and there is no charge or obligation.' },
     ],
   },
@@ -106,7 +104,7 @@ export const faqGroups = [
     items: [
       { q: 'What grass do I have?', a: 'Most Jacksonville lawns are St. Augustine: wide, flat blades and runners on top of the soil. Zoysia is finer and denser, Bahia has tall Y-shaped seed heads, and Centipede is light green and low. We will identify it at the walk-through.' },
       { q: 'Why is my St. Augustine turning yellow or brown in patches?', a: 'Common causes are chinch bugs in sunny, dry spots, fungus in wet weather, mower scalping and uneven sprinkler coverage. We point out what we see and tell you who treats it if it is outside our work.' },
-      { q: 'Do you fertilize or treat weeds and insects?', a: 'Fertilizer and pesticide applications in Florida fall under state applicator licensing. [Owner to confirm whether Dolel offers treatments.] We can refer you to a licensed provider if not.' },
+      { q: 'Do you fertilize or treat weeds and insects?', a: 'Fertilizer and pesticide applications in Florida fall under state applicator licensing. Ask at your walk-through and we will tell you what we handle, or refer you to a licensed provider.' },
       { q: 'Should clippings be bagged?', a: 'Usually not. Short clippings return nutrients to the soil. We bag on request, or after a long, wet cut that would leave clumps.' },
     ],
   },
@@ -114,8 +112,7 @@ export const faqGroups = [
     id: 'policies',
     title: 'Policies & safety',
     items: [
-      { q: 'Are you licensed and insured?', a: '[Owner to confirm license and insurance details.] We send a certificate of insurance to any client or HOA that asks.' },
-      { q: 'What if I am not happy with a cut?', a: '[Owner to confirm guarantee terms.] Tell us within a day or two and we come back to fix the area.' },
+      { q: 'What if I am not happy with a cut?', a: 'Tell us within a day or two and we come back to fix the area.' },
       { q: 'What do you do after a hurricane or tropical storm?', a: 'Once roads are safe we work through current clients first, clearing debris and checking for damage, then take new cleanup calls in order.' },
       { q: 'Do you work for HOAs and businesses?', a: 'Yes, for small commercial properties, HOA common areas and rentals. Larger contracts are quoted after a site visit.' },
     ],

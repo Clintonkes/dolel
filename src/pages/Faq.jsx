@@ -12,27 +12,8 @@ const faqJsonLd = {
   '@type': 'FAQPage',
   mainEntity: faqGroups
     .flatMap((g) => g.items)
-    .filter((f) => !f.a.includes('[Owner'))
     .map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
-
-function Answer({ text }) {
-  // Render [Owner to confirm …] fragments as visible placeholder markers.
-  const parts = text.split(/(\[[^\]]+\])/g);
-  return (
-    <p>
-      {parts.map((p, i) =>
-        p.startsWith('[') ? (
-          <span key={i} className="ph mr-1">
-            {p.slice(1, -1)}
-          </span>
-        ) : (
-          p
-        ),
-      )}
-    </p>
-  );
-}
 
 export default function Faq() {
   const [q, setQ] = useState('');
@@ -128,7 +109,7 @@ export default function Faq() {
               <div className="mt-6 border-t border-line">
                 {g.items.map((f) => (
                   <Disclosure key={f.q} q={f.q} defaultOpen={Boolean(query)}>
-                    <Answer text={f.a} />
+                    <p>{f.a}</p>
                   </Disclosure>
                 ))}
               </div>

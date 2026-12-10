@@ -65,7 +65,6 @@ export default function Footer() {
                 ))}
               </dl>
               <p className="mt-4 text-sm font-bold">{open ? 'Open now' : 'Closed now'}</p>
-              {site.hoursPlaceholder && <p className="mt-2 inline-block rounded-sm border border-dashed border-ink/60 px-2 py-0.5 text-[0.68rem] font-bold uppercase tracking-[0.08em]">Hours to confirm</p>}
             </div>
           </div>
         </div>
