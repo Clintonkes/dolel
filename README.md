@@ -15,8 +15,8 @@ Repository: https://github.com/Clintonkes/dolel
 | Palette | Canvas `#F6F2EA` · Ink `#1E2140` · Lagoon `#0A6A62` · Sand `#ECE4D4` · **Marigold `#F4B63F`** (the bold accent, never used as text on light backgrounds). Every text pairing passes WCAG AA |
 | Type | Montserrat (display and body) |
 | Layout | Light editorial bento · sticky ink top navigation with a "More" menu on desktop, sticky top bar and full-screen menu on mobile · bento hero · leaf shapes (top-left and bottom-right corners rounded) |
-| Motif | The leaf: cut into the logo, tags, list markers, the `.fronds` pattern, avatars, the loader and the 404 |
-| Logo | A bold “D” with a leaf cut out of the bowl and a marigold vein, beside a spaced-capitals DOLEL wordmark: `src/components/Logo.jsx`, `public/favicon.svg` |
+| Motif | The leaf: in tags, list markers, the `.fronds` pattern, avatars, the loader and the 404 |
+| Logo | Round emblem: a marigold sun rising over a mown lawn, stripes running to the horizon, beside a spaced-capitals DOLEL wordmark: `src/components/Logo.jsx`, `public/favicon.svg` |
 
 ## Where things live
 
