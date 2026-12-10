@@ -20,11 +20,11 @@ jobs:
     runs-on: ubuntu-latest
     env:
       # Repo variables (Settings > Secrets and variables > Actions > Variables):
-      #   VITE_API_URL  – Render backend URL, e.g. https://supernova-backend.onrender.com
+      #   VITE_API_URL  – Render backend URL, e.g. https://dolel-backend.onrender.com
       #   CUSTOM_DOMAIN – overrides the default domain below (canonical URLs, sitemap, CNAME)
       VITE_API_URL: ${{ vars.VITE_API_URL }}
-      DOMAIN: ${{ vars.CUSTOM_DOMAIN || 'supernovacare.org' }}
-      SITE_URL: https://${{ vars.CUSTOM_DOMAIN || 'supernovacare.org' }}
+      DOMAIN: ${{ vars.CUSTOM_DOMAIN || 'dolelllc.com' }}
+      SITE_URL: https://${{ vars.CUSTOM_DOMAIN || 'dolelllc.com' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -39,7 +39,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - run: npm ci
       - run: npm run lint
-      # One build serves both https://<owner>.github.io/supernova/ and a custom
+      # One build serves both https://<owner>.github.io/dolel/ and a custom
       # domain root: asset URLs and the router base are resolved at runtime.
       - run: npm run build
       - name: Add CNAME for custom domain

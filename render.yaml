@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: supernova-backend
+    name: dolel-backend
     runtime: docker
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/health

@@ -1,52 +1,60 @@
-# Supernova LLC
+# Dolel LLC
 
-Marketing site for **Supernova LLC**, a lawn care and landscaping company at 7501 Godfrey St Apt 301, Gainesville, Virginia 20155 (western Prince William County). Phone (571) 247-5677, email supernovaxl@proton.me. Live at https://supernovacare.org.
+Marketing site for **Dolel LLC**, a lawn care company at 4817 Harlow Blvd, Jacksonville, FL 32210 (Westside). Phone (904) 520-1018, email dolelllc@proton.me. Domain: https://dolelllc.com.
 
-- **Frontend**: React 18, Vite, React Router, Tailwind and react-helmet-async, in `src/`. Deployed to GitHub Pages by `.github/workflows/frontend.yml` on every push to `main`.
-- **Backend**: FastAPI and SQLAlchemy, in `backend/`. Stores estimate requests and contact messages and sends emails. Deployable to Render from `render.yaml` and the `Dockerfile`.
+- **Frontend**: React 18, Vite, React Router, Tailwind, react-helmet-async and lucide-react, in `src/`. Deployed to GitHub Pages by `.github/workflows/frontend.yml` on every push to `main`.
+- **Backend (optional)**: FastAPI and SQLAlchemy, in `backend/`. Stores quote requests and contact messages and sends emails. Deployable to Render from `render.yaml` and the `Dockerfile`. The site works without it (see Forms).
 
-Repository: https://github.com/Clintonkes/supernova
+Repository: https://github.com/Clintonkes/dolel
 
 ## Design system
 
 | | |
 | --- | --- |
-| Identity | Estate groundskeeping for the Virginia Piedmont: bright, calm, premium |
-| Palette | White `#FFFFFF` · Ash `#ECEBE6` · Graphite `#2C2D2A` · Stone `#6B6A64` · **Lemon `#F5E04A`** (the bold accent) |
-| Type | Fraunces (display serif) + Plus Jakarta Sans (body) |
-| Layout | Minimal luxury on white and ash · split nav with centred logo · framed full-bleed hero · soft shapes (pill buttons, rounded panels) |
-| Motif | The nova: a lemon star and halo on labels, dividers, bullets, page openings, the loader and the logo |
-| Logo | Lemon disc with a graphite eight-ray nova, wordmark “Supernova LLC”: `src/components/Logo.jsx`, `public/favicon.svg` |
+| Identity | Westside Jacksonville after dark: live oaks, river tannin and late Florida sun. Dark premium, not green-and-white |
+| Palette | Oak `#101814` · Fern `#1E2B24` · Shell `#F2ECE1` · Sage `#9DA894` · **Flare `#FF6B2C`** (the bold accent). Every text pairing passes WCAG AA |
+| Type | Bricolage Grotesque (display) + Instrument Sans (body) |
+| Layout | Dark premium · floating pill nav · diagonal hero · ticket-cut shapes (top-right and bottom-left corners cut at 45°) |
+| Motif | The swath: diagonal mowing stripes. In the logo, the hero seam, tags, list markers, dividers, the progress bar, the loader, the page transition and the 404 |
+| Logo | A “D” filled with mown stripes, the last stripe in flare: `src/components/Logo.jsx`, `public/favicon.svg` |
 
 ## Where things live
 
 | What | File |
 | --- | --- |
-| Business details, colours, fonts, nav, hours, service areas, trust signals, form settings, deploy paths | `src/config/site.js` (Tailwind and Vite read it too) |
+| Business details, colours, fonts, nav, hours, service areas, socials, trust signals, form settings, deploy paths | `src/config/site.js` (Tailwind and Vite read it too) |
 | Services (cards and `/services/:slug` pages) | `src/data/services.js` |
-| Photos, gallery, process, FAQ, values, pricing, journal posts | `src/data/content.js` |
+| Photos, gallery, process, values, team, credentials, testimonials, FAQ | `src/data/content.js` |
+| Blog posts | `src/data/posts.js` (metadata) and `src/data/postBodies.jsx` (article text) |
 | Form submission (the single submit function) | `src/lib/submitForm.js` |
+| Design tokens and component classes (`.cut`, `.btn-*`, `.swath`, `.tag`, `.field`) | `tailwind.config.js`, `src/index.css` |
 
 ## Before launch: placeholders to replace
 
-Everything below is marked with a dashed **Placeholder** chip on the site:
+Everything below shows a dashed **Placeholder** chip on the site or is written in [brackets]:
 
-- **Trust signals**: insurance, workmanship guarantee terms, years in business, star rating (`site.trust`)
-- **Company story** details on `/about`
+- **Office hours** (`site.hours`, `site.hoursPlaceholder`), filled in as a starting point
+- **Trust signals**: license and insurance, re-cut guarantee, years in business, star rating (`site.trust`)
+- **Reviews**: six placeholder cards on `/testimonials` and the home page. Replace with real, verified reviews only
+- **About**: founding year, owner paragraph, team names and bios, credentials
+- **FAQ and Terms**: contract and notice period, payment methods, guarantee terms, whether fertilizer or weed treatments are offered
+- **Social links**: add URLs in `site.socials`
 - **Legal pages**: have them reviewed before launch
 
-Photos are verified Pexels images used as representative photography until Supernova job photos are available. Maintenance plan prices are deliberately not published; the pricing page explains how quotes work.
+Photos are verified Pexels images used as representative photography until Dolel job photos are available; captions say so. Plan prices are deliberately not published: `/pricing` explains how quotes work.
 
 ## Routes
 
-`/`, `/about`, `/services`, `/services/:slug` (7 services), `/pricing`, `/gallery`, `/service-areas`, `/faq`, `/blog`, `/blog/:slug` (2 posts), `/quote`, `/contact`, `/privacy`, `/terms`, and a custom 404. `sitemap.xml` and `robots.txt` are generated at build time from `routes` in `src/config/site.js`.
+`/`, `/about`, `/services`, `/services/:slug` (6 services), `/pricing`, `/gallery`, `/service-areas`, `/testimonials`, `/faq`, `/blog`, `/blog/:slug` (2 posts), `/quote`, `/contact`, `/privacy`, `/terms`, and a custom 404. `sitemap.xml` and `robots.txt` are generated at build time from `routes` in `src/config/site.js`.
 
 ## Forms
 
 Both forms validate in the browser, show a loading state and finish on a success screen. They go through `submitForm()` in `src/lib/submitForm.js`:
 
-- **`VITE_API_URL` set**: the estimate wizard posts to `/api/bookings` and the contact form to `/api/contacts` on the FastAPI backend. Wizard answers that have no dedicated column (property type, condition, hardscape details, mulch, budget, HOA, preferred contact) are written into `notes`.
 - **`VITE_API_URL` not set**: placeholder mode. The function waits about a second and resolves successfully. Nothing is stored or sent.
+- **`VITE_API_URL` set**: the quote wizard posts to `/api/bookings` and the contact form to `/api/contacts`. Wizard answers without a dedicated column (property type, grass, condition, access, dogs, sprinklers, start, contact preference) are written into `notes`.
+
+Note: the local `.env` sets `VITE_API_URL=http://localhost:8000`, so local builds expect the backend to be running. Build with `VITE_API_URL= npm run build` to use placeholder mode.
 
 ## Local development
 
@@ -57,7 +65,9 @@ npm run lint
 npm run build && npm run preview   # http://localhost:4173
 ```
 
-Backend (needed when `.env` sets `VITE_API_URL=http://localhost:8000`):
+`vite preview` cannot load nested routes such as `/services/sod-installation` directly, because assets use relative URLs; open them from the home page, or as `/?/services/sod-installation` the way GitHub Pages serves them.
+
+Backend:
 
 ```bash
 cd backend
@@ -71,19 +81,19 @@ ADMIN_PASSWORD=devpass123 uvicorn main:app --reload   # http://localhost:8000/do
 ### Frontend (GitHub Pages, works on github.io and a custom domain)
 
 1. Repo → Settings → Pages → Source: **GitHub Actions**.
-2. Repo → Settings → Secrets and variables → Actions → **Variables**:
-   - `VITE_API_URL` = the Render backend URL, e.g. `https://supernova-backend.onrender.com`
-   - `CUSTOM_DOMAIN` (optional): overrides the default `supernovacare.org` used for canonical URLs, Open Graph, sitemap and `CNAME`
+2. Repo → Settings → Secrets and variables → Actions → **Variables** (both optional):
+   - `VITE_API_URL` = the Render backend URL, e.g. `https://dolel-backend.onrender.com`. Leave unset for placeholder mode
+   - `CUSTOM_DOMAIN` overrides the default `dolelllc.com` used for canonical URLs, Open Graph, sitemap and `CNAME`
 3. Push to `main`.
 
-Until the domain is connected the site is served at `https://clintonkes.github.io/supernova/`. One build works there and at a domain root: the router base is detected at runtime (`src/lib/paths.js`), assets use relative URLs (`base: './'`), and `public/404.html` + the script at the end of `index.html` restore deep links. If you rename the repo, update `site.deploy` and `REPO` in `public/404.html`.
+Until the domain is connected the site is served at `https://clintonkes.github.io/dolel/`. One build works there and at a domain root: the router base is detected at runtime (`src/lib/paths.js`), assets use relative URLs (`base: './'`), and `public/404.html` plus the script at the end of `index.html` restore deep links. If you rename the repo, update `site.deploy` and `REPO` in `public/404.html`.
 
-To connect `supernovacare.org`, add DNS records at the registrar:
+To connect `dolelllc.com`, add DNS records at the registrar:
 - `A` records for `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
 - `CNAME` for `www`: `clintonkes.github.io`
 
-Then Settings → Pages → **Custom domain** → `supernovacare.org`, and tick **Enforce HTTPS** once the certificate is issued.
+Then Settings → Pages → **Custom domain** → `dolelllc.com`, and tick **Enforce HTTPS** once the certificate is issued.
 
-### Backend (Render)
+### Backend (Render, optional)
 
-Render → New → Blueprint → pick this repo; it creates `supernova-backend` from `render.yaml`. Set `DATABASE_URL`, `ADMIN_PASSWORD`, `ADMIN_EMAIL` (defaults to supernovaxl@proton.me), and optionally `RESEND_API_KEY`/`EMAIL_FROM`. `https://clintonkes.github.io`, `https://supernovacare.org` and `https://www.supernovacare.org` are already allowed for CORS; add any others via `CORS_ORIGINS`.
+Render → New → Blueprint → pick this repo; it creates `dolel-backend` from `render.yaml`. Set `DATABASE_URL`, `ADMIN_PASSWORD`, `ADMIN_EMAIL` (defaults to dolelllc@proton.me), and optionally `RESEND_API_KEY`/`EMAIL_FROM`. `https://clintonkes.github.io`, `https://dolelllc.com` and `https://www.dolelllc.com` are already allowed for CORS; add any others via `CORS_ORIGINS`.

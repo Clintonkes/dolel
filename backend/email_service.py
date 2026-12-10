@@ -6,13 +6,13 @@ logger = logging.getLogger(__name__)
 
 # Email configuration: Resend API
 RESEND_API_KEY = os.getenv("RESEND_API_KEY")
-EMAIL_FROM = os.getenv("EMAIL_FROM", "Supernova LLC <onboarding@resend.dev>")
+EMAIL_FROM = os.getenv("EMAIL_FROM", "Dolel LLC <onboarding@resend.dev>")
 EMAIL_ENABLED = bool(RESEND_API_KEY)
 
-BUSINESS_NAME = "SUPERNOVA LLC"
-BUSINESS_LOCATION = "GAINESVILLE, VA"
-PINE = "#2C2D2A"
-GOLD = "#F5E04A"
+BUSINESS_NAME = "DOLEL LLC"
+BUSINESS_LOCATION = "JACKSONVILLE, FL"
+PINE = "#101814"
+GOLD = "#FF6B2C"
 
 
 def send_email(to_email: str, subject: str, html_body: str, reply_to: str = None) -> bool:
@@ -70,7 +70,7 @@ def _layout(heading: str, body: str, header_tagline: str = "GROUNDS & LANDSCAPE"
             .container {{ max-width: 600px; margin: 0 auto; background: white; border: 1px solid #E2E0D9; border-radius: 20px; overflow: hidden; }}
             .header {{ background: {PINE}; padding: 40px; text-align: center; }}
             .header h1 {{ color: #ffffff; font-family: Georgia, 'Times New Roman', serif; font-size: 28px; font-weight: 600; letter-spacing: 2px; margin: 0; }}
-            .header p {{ color: #F5E04A; font-size: 11px; letter-spacing: 3px; margin-top: 8px; }}
+            .header p {{ color: #FF6B2C; font-size: 11px; letter-spacing: 3px; margin-top: 8px; }}
             .body {{ padding: 40px; }}
             .body h2 {{ color: {PINE}; font-size: 22px; font-weight: 600; margin-bottom: 20px; }}
             .body p {{ color: #2a2620; line-height: 1.7; font-size: 15px; }}
@@ -117,7 +117,7 @@ def booking_confirmation_html(name: str, reference: str, address: str, service: 
                 ("Status", "Pending Review"),
             ])}
         </div>
-        <p>Thank you for considering Supernova for your grounds.</p>
+        <p>Thank you for considering Dolel for your lawn.</p>
     """
     return _layout(f"Thank you, {_e(name)}.", body, reference=reference)
 
@@ -152,7 +152,7 @@ def booking_status_html(name: str, reference: str, status: str, address: str) ->
         "confirmed": "Your service request has been <strong>confirmed</strong>. We look forward to caring for your property.",
         "approved": "Your service request has been <strong>approved</strong>. Our team will contact you shortly to schedule your first visit.",
         "cancelled": "Your service request has been <strong>cancelled</strong>. If you believe this is an error, please contact us.",
-        "completed": "Your service has been <strong>completed</strong>. Thank you for trusting Supernova with your property.",
+        "completed": "Your service has been <strong>completed</strong>. Thank you for trusting Dolel with your lawn.",
     }
 
     status_colors = {

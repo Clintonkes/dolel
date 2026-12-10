@@ -1,20 +1,19 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Check } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import Seo from '@/components/Seo';
 import Img from '@/components/Img';
-import { Arrow, Icon, PageHead, Reveal } from '@/components/ui';
+import { CtaPanel, Eyebrow, PageHeader, Reveal } from '@/components/ui';
 import { services } from '@/data/services';
-import { absoluteUrl } from '@/lib/paths';
-import { site } from '@/config/site';
+import { serviceIcon } from '@/data/icons';
 
-const NEEDS = [
-  { need: 'The lawn needs cutting every week and I do not want to think about it', slug: 'weekly-lawn-maintenance' },
-  { need: 'My beds are full of weeds and the edges have disappeared', slug: 'bed-care-mulching' },
-  { need: 'The builder’s planting is tired, sparse or dying', slug: 'landscape-design-installation' },
-  { need: 'I want a patio, or my walkway has sunk and heaved', slug: 'hardscape-pavers' },
-  { need: 'Shrubs are covering the windows and the hedge is shapeless', slug: 'hedge-shrub-shaping' },
-  { need: 'There are leaves everywhere and the lawn is underneath them', slug: 'seasonal-cleanups' },
-  { need: 'I manage an HOA, office or retail property', slug: 'commercial-grounds' },
+/** What people notice in the yard, and which service fixes it. */
+const symptoms = [
+  { see: 'Grass over the curb, ragged edges along the drive', slug: 'mowing-edging' },
+  { see: 'Hedges covering windows or bare at the bottom', slug: 'shrub-hedge-trimming' },
+  { see: 'Weeds winning in the beds, mulch faded grey', slug: 'mulch-bed-care' },
+  { see: 'Bare or dead patches that never fill back in', slug: 'sod-installation' },
+  { see: 'Fronds, limbs and leaves everywhere after a storm', slug: 'yard-storm-cleanup' },
+  { see: 'Brown stripes, wet spots or spray hitting the street', slug: 'irrigation-checks' },
 ];
 
 export default function Services() {
@@ -22,93 +21,105 @@ export default function Services() {
   return (
     <>
       <Seo
-        title="Lawn Care & Landscaping Services"
-        description="Weekly lawn maintenance, landscape design and installation, bed care and mulching, hardscape and pavers, hedge shaping, seasonal cleanups and commercial grounds care in Gainesville, VA."
-        jsonLd={{
-          '@context': 'https://schema.org',
-          '@type': 'ItemList',
-          itemListElement: services.map((s, i) => ({
-            '@type': 'ListItem',
-            position: i + 1,
-            url: absoluteUrl(`/services/${s.slug}`),
-            name: s.name,
-          })),
-        }}
+        title="Lawn Care Services"
+        description="Mowing and edging, shrub and hedge trimming, mulch and bed care, sod installation, yard and storm cleanup and irrigation checks for Jacksonville homes. Dolel LLC, Westside Jacksonville."
       />
-      <PageHead
-        label="Services"
-        title="Seven disciplines. One crew that knows your property."
-        intro="Most clients start with one service and add others as they get to know us. Everything below is done by Supernova, scoped in writing and scheduled around the Virginia seasons."
-      >
-        <Link to="/quote" className="btn-lemon">
-          Request an estimate <Arrow />
-        </Link>
-      </PageHead>
+      <PageHeader
+        eyebrow="Services"
+        title={
+          <>
+            Everything a Jacksonville yard needs, <span className="text-flare">nothing it doesn’t.</span>
+          </>
+        }
+        lede="Six services, priced separately or rolled into one visit. Start with what the yard needs today and add the rest when it makes sense."
+      />
 
-      <section aria-label="All services" className="py-16 sm:py-24">
-        <div className="frame">
-        <div className="grid gap-4 md:grid-cols-2">
-          {services.map((s, i) => (
-            <Reveal as="article" key={s.slug} delay={(i % 2) * 100} className={`group relative flex flex-col overflow-hidden rounded-[2rem] bg-ash-2 ${i === 0 ? 'md:col-span-2 md:grid md:grid-cols-2' : ''}`}>
-              <div className={`relative overflow-hidden ${i === 0 ? 'aspect-[16/10] md:aspect-auto md:h-full' : 'aspect-[16/10]'}`}>
-                <Img src={s.image} alt={s.alt} sizes={i === 0 ? '(min-width:768px) 50vw, 100vw' : '(min-width:768px) 45vw, 100vw'} className="h-full w-full transition-transform duration-700 group-hover:scale-[1.03]" />
-                <span className="absolute left-4 top-4 rounded-full bg-lemon px-3 py-1.5 text-xs font-semibold tracking-[0.18em] text-graphite">{s.no}</span>
-              </div>
-              <div className="flex flex-1 flex-col p-6 sm:p-10">
-                <div className="flex items-start justify-between gap-6">
-                  <h2 className="text-[2rem] sm:text-[2.4rem]">
-                    <Link to={`/services/${s.slug}`} className="after:absolute after:inset-0 hover:text-stone">
-                      {s.name}
-                    </Link>
-                  </h2>
-                  <Icon name={s.icon} className="h-8 w-8 shrink-0 text-graphite" />
-                </div>
-                <p className="mt-4 text-graphite/75">{s.summary}</p>
-                <ul className="mt-6 space-y-2 text-sm">
-                  {s.includes.slice(0, 3).map((inc) => (
-                    <li key={inc} className="flex gap-3">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-graphite" aria-hidden="true" />
-                      {inc}
-                    </li>
-                  ))}
-                </ul>
-                <span className="mt-auto inline-flex items-center gap-2 pt-8 text-[0.8rem] font-semibold uppercase tracking-[0.16em] text-graphite">
-                  Service details <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
-                </span>
-              </div>
-            </Reveal>
-          ))}
-          <div className="flex flex-col justify-between gap-8 rounded-[2rem] bg-lemon p-6 text-graphite sm:p-10 md:col-span-2 md:flex-row md:items-end">
-            <div>
-              <p className="label-plain">Not sure where to start?</p>
-              <p className="mt-4 font-display text-[2rem] leading-tight">Tell us what is bothering you about the property. We will tell you which services fix it.</p>
-            </div>
-            <a href={site.phoneHref} className="btn-ink self-start md:self-auto">Call {site.phoneDisplay}</a>
-          </div>
-        </div>
-        </div>
-      </section>
-
-      <section aria-labelledby="needs-title" className="on-light bg-ash py-20 text-graphite sm:py-28">
-        <div className="frame grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <p className="label text-stone">Quick finder</p>
-            <h2 id="needs-title" className="mt-5 text-[clamp(2.2rem,4vw,3.4rem)]">If this sounds like your yard…</h2>
-          </div>
-          <ul className="border-t border-line lg:col-span-8">
-            {NEEDS.map((n) => (
-              <li key={n.slug} className="border-b border-line">
-                <Link to={`/services/${n.slug}`} className="group grid gap-2 py-5 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-8">
-                  <span className="text-lg">“{n.need}”</span>
-                  <span className="inline-flex items-center gap-2 text-[0.8rem] font-semibold uppercase tracking-[0.16em] text-graphite group-hover:text-graphite">
-                    {bySlug[n.slug].short} <Arrow />
-                  </span>
+      <section aria-labelledby="all-services" className="frame py-20 sm:py-24">
+        <h2 id="all-services" className="sr-only">
+          All services
+        </h2>
+        <ul className="grid gap-6 md:grid-cols-2">
+          {services.map((s, i) => {
+            const Icon = serviceIcon(s.icon);
+            return (
+              <Reveal as="li" key={s.slug} delay={String(i % 2)} className={i === 0 ? 'md:col-span-2' : ''}>
+                <Link
+                  to={`/services/${s.slug}`}
+                  className={`cut cut-lg group grid h-full overflow-hidden transition-colors hover:[--c:#27382F] ${i === 0 ? 'md:grid-cols-2' : ''}`}
+                >
+                  <div className={`relative overflow-hidden ${i === 0 ? 'min-h-[280px]' : 'aspect-[16/9]'}`}>
+                    <Img
+                      src={s.photo.src}
+                      alt={s.photo.alt}
+                      sizes="(min-width:768px) 42vw, 100vw"
+                      className="absolute inset-0 h-full w-full transition-transform duration-700 group-hover:scale-[1.04]"
+                    />
+                  </div>
+                  <div className="flex flex-col p-7 sm:p-9">
+                    <div className="flex items-center justify-between">
+                      <span className="grid h-12 w-12 place-items-center bg-oak text-flare">
+                        <Icon className="h-6 w-6" aria-hidden="true" />
+                      </span>
+                      <span className="font-display text-sm font-semibold text-sage">{s.no} / 06</span>
+                    </div>
+                    <h3 className="mt-6 text-[1.9rem] group-hover:text-flare">{s.name}</h3>
+                    <p className="mt-3 text-sage">{s.summary}</p>
+                    <ul className="ticks mt-6 text-[0.98rem]">
+                      {s.includes.slice(0, 3).map((x) => (
+                        <li key={x}>{x}</li>
+                      ))}
+                    </ul>
+                    <span className="mt-8 inline-flex items-center gap-2 font-display font-semibold text-flare">
+                      Details and schedule <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                    </span>
+                  </div>
                 </Link>
-              </li>
-            ))}
-          </ul>
+              </Reveal>
+            );
+          })}
+        </ul>
+      </section>
+
+      <section aria-labelledby="matcher-title" className="on-light py-20 sm:py-28">
+        <div className="frame grid gap-12 lg:grid-cols-12">
+          <Reveal className="lg:col-span-4">
+            <Eyebrow>Not sure what to ask for?</Eyebrow>
+            <h2 id="matcher-title" className="mt-5 text-[2.4rem] sm:text-[3rem]">
+              Start with what you see.
+            </h2>
+            <p className="mt-5 text-moss">Find the line that sounds like your yard. If it is more than one, that is normal: we combine them into one visit.</p>
+          </Reveal>
+          <Reveal delay="1" className="lg:col-span-8">
+            <table className="w-full border-collapse text-left">
+              <caption className="sr-only">Yard problems and the service that fixes each</caption>
+              <thead>
+                <tr className="border-b-2 border-oak">
+                  <th scope="col" className="py-3 pr-4 font-display text-lg font-semibold">What you see</th>
+                  <th scope="col" className="py-3 font-display text-lg font-semibold">What fixes it</th>
+                </tr>
+              </thead>
+              <tbody>
+                {symptoms.map((row) => (
+                  <tr key={row.slug} className="border-b border-rule-light">
+                    <td className="py-4 pr-6 align-top">{row.see}</td>
+                    <td className="py-4 align-top">
+                      <Link to={`/services/${row.slug}`} className="link-u whitespace-nowrap font-semibold">
+                        {bySlug[row.slug].name}
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </Reveal>
         </div>
       </section>
+
+      <CtaPanel
+        title="Rather we just take a look?"
+        body="A walk-through is free, takes about twenty minutes, and ends with a written price for exactly what the yard needs."
+        primary={{ to: '/quote', label: 'Book a walk-through' }}
+      />
     </>
   );
 }

@@ -1,164 +1,170 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Phone } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Phone, Quote as QuoteIcon } from 'lucide-react';
 import Seo from '@/components/Seo';
 import Img from '@/components/Img';
-import { AccordionItem, Arrow, ArrowLink, Nova, Ph, Reveal, StripeRule, WipeFrame } from '@/components/ui';
+import { CtaPanel, Disclosure, Eyebrow, Reveal, TrustBar } from '@/components/ui';
 import { site } from '@/config/site';
-import { services, MONTHS } from '@/data/services';
-import { faqGroups, gallery, photos, process } from '@/data/content';
+import { services } from '@/data/services';
+import { faqGroups, photos, process, testimonials } from '@/data/content';
 
-const YEAR = [
-  { m: [0, 1], title: 'Winter', text: 'Design season. Plans drawn, hardscape booked, hedges assessed while the structure is bare.' },
-  { m: [2, 3], title: 'Early spring', text: 'Cleanups, bed edging, pre-emergent and the first cut of the year.' },
-  { m: [4, 5, 6, 7], title: 'Growing season', text: 'Weekly cuts held high for fescue, hedges shaped, patios built.' },
-  { m: [8, 9], title: 'Early fall', text: 'Aeration and overseeding, planting season reopens, fall bed refresh.' },
-  { m: [10, 11], title: 'Late fall', text: 'Two or three leaf passes, final cut, beds put to sleep.' },
-];
+const grasses = ['St. Augustine', 'Zoysia', 'Bahia', 'Centipede', 'Bermuda'];
 
 function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="frame pt-3 sm:pt-4">
-      <div className="on-dark relative flex min-h-[620px] overflow-hidden rounded-[2rem] bg-graphite text-paper sm:rounded-[2.5rem] lg:min-h-[calc(100svh-150px)]">
-        <Img src={photos.hero.src} alt={photos.hero.alt} priority sizes="(min-width:1400px) 86rem, 100vw" className="absolute inset-0 h-full w-full" />
-        <div className="absolute inset-0 bg-gradient-to-t from-graphite/90 via-graphite/55 to-graphite/10 lg:bg-gradient-to-r lg:from-graphite/90 lg:via-graphite/50 lg:to-transparent" aria-hidden="true" />
-        <div className="relative grid w-full gap-10 p-6 pb-8 pt-24 sm:p-12 lg:grid-cols-12 lg:items-end lg:p-16">
-          <div className="lg:col-span-7">
-            <p className="label animate-enter text-paper/80">Lawn care &amp; landscaping · Gainesville, Virginia</p>
-            <h1 id="hero-title" className="mt-6 animate-enter text-mega [animation-delay:80ms]">
-              Grounds kept to an <em className="text-lemon">estate</em> standard.
-            </h1>
-            <p className="mt-6 max-w-xl animate-enter text-lg text-paper/85 [animation-delay:160ms] sm:text-xl">
-              Weekly lawn care, planting, stonework and seasonal cleanups across western Prince William County. One crew, one standard, every visit.
-            </p>
-            <div className="mt-9 flex animate-enter flex-wrap gap-3 [animation-delay:240ms]">
-              <Link to="/quote" className="btn-lemon">
-                Get a free estimate <Arrow />
-              </Link>
-              <Link to="/services" className="btn-ghost">Explore services</Link>
-            </div>
+    <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-oak lg:min-h-[100svh]">
+      {/* Photo panel with a diagonal leading edge on large screens. */}
+      <div className="relative h-[52vh] min-h-[320px] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[58%]">
+        <div className="diag-bottom absolute inset-0 lg:[clip-path:polygon(22%_0,100%_0,100%_100%,0_100%)]">
+          <Img src={photos.heroHouse.src} alt={photos.heroHouse.alt} priority sizes="(min-width:1024px) 58vw, 100vw" className="h-full w-full" />
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-oak/70 via-transparent to-oak/30 lg:bg-gradient-to-r lg:from-oak/40 lg:via-transparent lg:to-transparent" />
+        </div>
+        {/* The swath running down the diagonal seam. */}
+        <div aria-hidden="true" className="absolute inset-y-0 left-[-2%] hidden w-[26%] lg:block" style={{ clipPath: 'polygon(84% 0, 100% 0, 16% 100%, 0 100%)' }}>
+          <div className="h-full w-full" style={{ background: 'repeating-linear-gradient(115deg, #FF6B2C 0 8px, transparent 8px 22px)' }} />
+        </div>
+      </div>
+
+      <div className="frame relative -mt-24 pb-14 lg:mt-0 lg:flex lg:min-h-[100svh] lg:items-center lg:pb-24 lg:pt-40">
+        <div className="max-w-[40rem] lg:max-w-[46%]">
+          <Eyebrow className="animate-rise">Lawn care · Jacksonville Westside</Eyebrow>
+          <h1 id="hero-title" className="mt-6 animate-rise text-giant font-bold text-shadow">
+            Sharp edges.
+            <br />
+            Clean beds.
+            <br />
+            <span className="text-flare">Same crew.</span>
+          </h1>
+          <p className="mt-7 max-w-md animate-rise text-lg text-shell/85 sm:text-xl">
+            Mowing, hedges, beds, sod and cleanup for homes from Cedar Hills to Ortega, on a fixed route day, by people who learn your yard.
+          </p>
+          <div className="mt-10 flex animate-rise flex-wrap items-center gap-x-7 gap-y-4">
+            <Link to="/quote" className="btn-flare">
+              Get a free quote <ArrowRight className="arrow" aria-hidden="true" />
+            </Link>
+            <a href={site.phoneHref} className="btn-ghost">
+              <Phone aria-hidden="true" /> {site.phoneDisplay}
+            </a>
           </div>
-          <div className="animate-enter [animation-delay:320ms] lg:col-span-4 lg:col-start-9">
-            <div className="rounded-card bg-paper p-6 text-graphite shadow-2xl">
-              <div className="flex items-center gap-3">
-                <Nova className="h-6 w-6" />
-                <p className="font-display text-xl leading-snug">Same crew. Same day. Written scope.</p>
-              </div>
-              <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-line pt-5 text-sm">
-                <div>
-                  <dt className="text-stone">Call the office</dt>
-                  <dd className="mt-1">
-                    <a href={site.phoneHref} className="font-semibold hover:underline">{site.phoneDisplay}</a>
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-stone">Hours</dt>
-                  <dd className="mt-1 font-semibold">Mon–Fri 8–6 · Sat 9–2</dd>
-                </div>
-              </dl>
-            </div>
-          </div>
+        </div>
+        <div className="cut absolute bottom-10 right-5 hidden max-w-[17rem] p-5 shadow-2xl shadow-black/40 lg:block xl:right-12" style={{ '--c': '#F2ECE1' }}>
+          <p className="font-display text-lg font-semibold leading-tight text-oak">Free walk-through.</p>
+          <p className="mt-1 text-sm text-moss">A written, flat price within one business day of seeing the yard.</p>
         </div>
       </div>
     </section>
   );
 }
 
-function TrustBar() {
+function GrassStrip() {
   return (
-    <section aria-label="Why clients trust Supernova" className="frame pt-4">
-      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {site.trust.map((t) => (
-          <li key={t.key} className="flex items-start gap-4 rounded-card bg-ash p-5">
-            <span className="mt-1 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-lemon" aria-hidden="true">
-              <Nova className="h-4 w-4 !bg-graphite" />
-            </span>
-            <span>
-              <span className="flex flex-wrap items-center gap-2 font-display text-lg">
-                {t.label} {t.placeholder && <Ph className="text-stone" />}
-              </span>
-              <span className="text-sm text-stone">{t.detail}</span>
-            </span>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <div className="border-t border-rule bg-oak">
+      <div className="frame flex flex-col gap-3 py-5 sm:flex-row sm:items-center sm:gap-8">
+        <p className="shrink-0 text-xs font-semibold uppercase tracking-tag text-sage">Mower set for</p>
+        <ul className="flex flex-wrap gap-x-6 gap-y-2 font-display text-lg font-semibold sm:text-xl">
+          {grasses.map((g, i) => (
+            <li key={g} className="flex items-center gap-6">
+              {g}
+              {i < grasses.length - 1 && <span aria-hidden="true" className="h-3 w-5 swath-flare opacity-80" />}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
   );
 }
 
-function ServicesIndex() {
+function ServiceIndex() {
   const [active, setActive] = useState(0);
-  const s = services[active];
+  const current = services[active];
   return (
-    <section aria-labelledby="svc-title" className="py-20 sm:py-28">
-      <div className="frame">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <Reveal>
-            <p className="label text-stone">Seven disciplines</p>
-            <h2 id="svc-title" className="mt-5 max-w-3xl text-huge">Everything the grounds need, under one name.</h2>
-          </Reveal>
-          <ArrowLink to="/services">All services</ArrowLink>
-        </div>
+    <section aria-labelledby="services-title" className="frame py-24 sm:py-32">
+      <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+        <Reveal className="lg:col-span-7">
+          <Eyebrow>What we do</Eyebrow>
+          <h2 id="services-title" className="mt-5 text-huge">
+            Six services, one crew that knows your yard.
+          </h2>
+        </Reveal>
+        <Reveal delay="1" className="text-lg text-sage lg:col-span-4 lg:col-start-9">
+          Most clients start with weekly mowing and add hedges, beds or an irrigation check once we have seen what the yard needs.
+        </Reveal>
+      </div>
 
-        <div className="mt-14 grid gap-10 lg:grid-cols-12">
-          <ol className="space-y-2 lg:col-span-7">
-            {services.map((svc, i) => (
-              <li key={svc.slug}>
-                <Link
-                  to={`/services/${svc.slug}`}
-                  onMouseEnter={() => setActive(i)}
-                  onFocus={() => setActive(i)}
-                  className={`group grid grid-cols-[3rem_1fr_auto] items-baseline gap-x-4 rounded-card px-4 py-5 transition-colors sm:grid-cols-[4rem_1fr_auto] sm:px-6 ${active === i ? 'bg-ash' : 'hover:bg-ash-2'}`}
-                >
-                  <span className={`text-sm font-semibold tracking-[0.18em] ${active === i ? 'text-graphite' : 'text-stone'}`}>{svc.no}</span>
-                  <span>
-                    <span className="block font-display text-2xl sm:text-[2rem]">{svc.name}</span>
-                    <span className="mt-2 block max-w-xl text-[0.95rem] text-graphite/70">{svc.summary}</span>
+      <div className="mt-14 grid gap-10 lg:grid-cols-12">
+        <ol className="border-t border-rule lg:col-span-7">
+          {services.map((s, i) => (
+            <li key={s.slug} className="border-b border-rule">
+              <Link
+                to={`/services/${s.slug}`}
+                onMouseEnter={() => setActive(i)}
+                onFocus={() => setActive(i)}
+                className="group grid grid-cols-[3rem_1fr_auto] items-center gap-4 py-6 sm:grid-cols-[4.5rem_1fr_auto] sm:py-7"
+              >
+                <span className={`font-display text-sm font-semibold transition-colors ${active === i ? 'text-flare' : 'text-sage'}`}>{s.no}</span>
+                <span>
+                  <span className="block font-display text-[1.6rem] font-semibold leading-tight tracking-tight transition-colors group-hover:text-flare sm:text-[2.1rem]">
+                    {s.name}
                   </span>
-                  <span className={`grid h-10 w-10 place-items-center rounded-full transition-colors ${active === i ? 'bg-lemon' : 'bg-paper ring-1 ring-line'}`} aria-hidden="true">
-                    <ArrowUpRight className="h-5 w-5" />
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ol>
-          <div className="hidden lg:col-span-5 lg:block">
-            <div className="sticky top-28">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem]">
-                <Img key={s.slug} src={s.image} alt={s.alt} sizes="40vw" className="h-full w-full animate-fade" />
-                <div className="absolute inset-x-3 bottom-3 rounded-card bg-paper/95 p-5 backdrop-blur">
-                  <p className="label-plain text-stone">{s.no} / 07</p>
-                  <p className="mt-2 font-display text-xl leading-snug">{s.lede}</p>
-                </div>
+                  <span className="mt-1.5 block max-w-lg text-[0.98rem] text-sage">{s.summary}</span>
+                </span>
+                <span className={`grid h-11 w-11 place-items-center transition-colors ${active === i ? 'bg-flare text-oak' : 'bg-fern text-shell'}`} aria-hidden="true">
+                  <ArrowUpRight className="h-5 w-5" />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+        <div className="max-lg:hidden lg:col-span-5">
+          <div className="sticky top-32">
+            <div className="clip-cut relative aspect-[4/5] overflow-hidden" style={{ '--cut': '40px' }}>
+              {services.map((s, i) => (
+                <Img
+                  key={s.slug}
+                  src={s.photo.src}
+                  alt=""
+                  sizes="40vw"
+                  className={`absolute inset-0 h-full w-full transition-opacity duration-500 ${i === active ? 'opacity-100' : 'opacity-0'}`}
+                />
+              ))}
+              <div aria-hidden="true" className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-oak/90 to-transparent p-6 pt-24">
+                <p className="font-display text-sm font-semibold text-flare">{current.no}</p>
+                <p className="mt-1 max-w-xs text-lg font-medium leading-snug">{current.lede}</p>
               </div>
             </div>
           </div>
         </div>
       </div>
+      <Reveal className="mt-10">
+        <Link to="/services" className="btn-ghost">
+          Compare every service <ArrowRight className="arrow" aria-hidden="true" />
+        </Link>
+      </Reveal>
     </section>
   );
 }
 
 function Process() {
   return (
-    <section aria-labelledby="process-title" className="py-20 sm:py-28">
+    <section aria-labelledby="process-title" className="on-light relative overflow-hidden py-24 sm:py-32">
+      <div aria-hidden="true" className="swath-light absolute inset-x-0 top-0 h-3" />
       <div className="frame">
-        <div className="rounded-[2rem] bg-ash p-6 sm:rounded-[2.5rem] sm:p-12 lg:p-16">
-        <div className="grid gap-8 lg:grid-cols-12">
-          <Reveal className="lg:col-span-5">
-            <p className="label text-stone">From first call to first cut</p>
-            <h2 id="process-title" className="mt-5 text-huge">A process you can see coming.</h2>
-          </Reveal>
-          <Reveal delay={120} className="self-end text-lg text-graphite/75 lg:col-span-5 lg:col-start-8">
-            No surprise invoices and no guessing what was included. Every property starts the same way, whether it is a townhouse lawn or a four-acre lot in Nokesville.
-          </Reveal>
-        </div>
-        <ol className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <Reveal className="max-w-3xl">
+          <Eyebrow>Getting started</Eyebrow>
+          <h2 id="process-title" className="mt-5 text-huge">
+            From first call to first cut in four steps.
+          </h2>
+        </Reveal>
+        <div className="relative mt-16">
+        {/* The mowing pass: a striped track behind the steps. */}
+        <div aria-hidden="true" className="absolute left-0 right-0 top-[3.25rem] hidden h-2 lg:block" style={{ background: 'repeating-linear-gradient(115deg, #C9BFAE 0 8px, transparent 8px 16px)' }} />
+        <ol className="relative grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           {process.map((p, i) => (
-            <Reveal as="li" key={p.no} delay={i * 90} className="relative rounded-card bg-paper p-6 sm:p-7">
-              <span className="grid h-12 w-12 place-items-center rounded-full bg-lemon font-display text-lg" aria-hidden="true">{p.no}</span>
-              <h3 className="mt-6 text-2xl">{p.title}</h3>
-              <p className="mt-3 text-graphite/75">{p.text}</p>
+            <Reveal as="li" key={p.step} delay={String(i)} className="cut cut-lg relative flex flex-col p-7" style={{ '--c': '#FAF7F1' }}>
+              <span className="grid h-12 w-12 place-items-center bg-oak font-display text-lg font-bold text-flare">{p.step}</span>
+              <h3 className="mt-6 text-[1.5rem]">{p.title}</h3>
+              <p className="mt-3 flex-1 text-moss">{p.body}</p>
+              <p className="mt-6 border-t border-rule-light pt-4 text-sm font-semibold uppercase tracking-[0.08em] text-flare-ink">{p.time}</p>
             </Reveal>
           ))}
         </ol>
@@ -169,68 +175,79 @@ function Process() {
 }
 
 function GalleryTeaser() {
-  const picks = [gallery[9], gallery[1], gallery[2]];
+  const tiles = [photos.hedgeShears, photos.mulchHands, photos.sprinklerLow];
   return (
-    <section aria-labelledby="work-title" className="py-20 sm:py-28">
+    <section aria-labelledby="work-title" className="py-24 sm:py-32">
       <div className="frame">
-        <div className="grid gap-4 md:grid-cols-12 md:grid-rows-[auto_auto]">
-          <div className="flex flex-col justify-between gap-8 md:col-span-4 md:row-span-1">
-            <Reveal>
-              <p className="label text-stone">Our work</p>
-              <h2 id="work-title" className="mt-5 text-[clamp(2.2rem,4vw,3.6rem)]">Lawns, beds and stone, up close.</h2>
-              <p className="mt-5 text-graphite/75">A look at the finish we hold ourselves to, from stripe lines to paver joints.</p>
-            </Reveal>
-            <ArrowLink to="/gallery">View the gallery</ArrowLink>
-          </div>
-          <WipeFrame className="rounded-[2rem] aspect-[4/3] md:col-span-8 md:aspect-auto md:min-h-[420px]">
-            <Img src={picks[0].src} alt={picks[0].alt} sizes="(min-width:768px) 66vw, 100vw" className="h-full w-full" />
-          </WipeFrame>
-          <WipeFrame delay={120} className="rounded-[2rem] aspect-[4/3] md:col-span-5 md:aspect-auto md:h-[360px]">
-            <Img src={picks[1].src} alt={picks[1].alt} sizes="(min-width:768px) 40vw, 100vw" className="h-full w-full" />
-          </WipeFrame>
-          <WipeFrame delay={220} className="rounded-[2rem] aspect-[4/3] md:col-span-7 md:aspect-auto md:h-[360px]">
-            <Img src={picks[2].src} alt={picks[2].alt} sizes="(min-width:768px) 58vw, 100vw" className="h-full w-full" />
-          </WipeFrame>
+        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+          <Reveal>
+            <Eyebrow>The work</Eyebrow>
+            <h2 id="work-title" className="mt-5 max-w-2xl text-huge">
+              Stripes, edges and beds you notice from the street.
+            </h2>
+          </Reveal>
+          <Reveal delay="1">
+            <Link to="/gallery" className="btn-ghost shrink-0">
+              Open the gallery <ArrowRight className="arrow" aria-hidden="true" />
+            </Link>
+          </Reveal>
         </div>
-        <p className="mt-4 text-xs text-stone">Representative photography. Supernova project photos to follow.</p>
+        <div className="mt-12 grid gap-4 md:grid-cols-12 md:grid-rows-2">
+          <Reveal className="clip-cut relative overflow-hidden md:col-span-7 md:row-span-2" style={{ '--cut': '44px' }}>
+            <Img src={photos.aerialStripes.src} alt={photos.aerialStripes.alt} sizes="(min-width:768px) 58vw, 100vw" className="h-full min-h-[300px] w-full" />
+          </Reveal>
+          <div className="grid gap-4 md:col-span-5 md:row-span-2 md:grid-rows-2">
+            <Reveal delay="1" className="relative overflow-hidden">
+              <Img src={tiles[0].src} alt={tiles[0].alt} sizes="(min-width:768px) 40vw, 100vw" className="aspect-[16/10] h-full w-full" />
+            </Reveal>
+            <div className="grid grid-cols-2 gap-4">
+              {tiles.slice(1).map((t, i) => (
+                <Reveal key={t.src} delay={String(i + 2)} className="relative overflow-hidden">
+                  <Img src={t.src} alt={t.alt} sizes="(min-width:768px) 20vw, 50vw" className="aspect-square h-full w-full" />
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </div>
+        <p className="mt-4 text-sm text-sage">Representative photography. Dolel job photos will replace these as projects are documented.</p>
       </div>
     </section>
   );
 }
 
-function Year() {
+function Reviews() {
+  const [lead, ...rest] = testimonials;
   return (
-    <section aria-labelledby="year-title" className="py-20 sm:py-28">
-      <div className="frame">
-        <Reveal className="max-w-3xl">
-          <p className="label text-stone">The Supernova year</p>
-          <h2 id="year-title" className="mt-5 text-huge">Twelve months, planned ahead.</h2>
-          <p className="mt-6 text-lg text-graphite/75">Virginia grounds run on a calendar. This is roughly how a full-service property moves through ours.</p>
+    <section aria-labelledby="reviews-title" className="border-y border-rule bg-fern py-24 sm:py-28">
+      <div className="frame grid gap-12 lg:grid-cols-12">
+        <Reveal className="lg:col-span-4">
+          <Eyebrow>Client words</Eyebrow>
+          <h2 id="reviews-title" className="mt-5 text-[2.4rem] sm:text-[3rem]">
+            Reviews, in our clients’ own words.
+          </h2>
+          <p className="mt-5 text-sage">We publish verified reviews only, with permission. These slots fill as reviews come in.</p>
+          <Link to="/testimonials" className="btn-ghost mt-8">
+            All reviews <ArrowRight className="arrow" aria-hidden="true" />
+          </Link>
         </Reveal>
-        <div className="mt-14 overflow-x-auto no-scrollbar">
-          <div className="min-w-[760px]">
-            <div className="grid grid-cols-12 rounded-full bg-ash py-2.5 text-center text-xs font-semibold uppercase tracking-[0.16em] text-stone">
-              {MONTHS.map((m) => (
-                <span key={m}>{m}</span>
-              ))}
-            </div>
-            <ol className="mt-4 space-y-2">
-              {YEAR.map((y, idx) => (
-                <Reveal as="li" key={y.title} delay={idx * 80} className="grid grid-cols-12 items-center">
-                  <div className="band-lemon flex h-12 items-center px-5 text-sm font-semibold" style={{ gridRow: 1, gridColumn: `${y.m[0] + 1} / span ${y.m.length}` }}>
-                    <Nova className="mr-2 h-3.5 w-3.5 !bg-graphite" />
-                    {y.title}
-                  </div>
-                  {/* Description sits on whichever side of the bar has room. */}
-                  <p
-                    className={`text-sm text-graphite/70 ${y.m[0] >= 6 ? 'pr-4 text-right' : 'pl-4'}`}
-                    style={{ gridRow: 1, gridColumn: y.m[0] >= 6 ? `1 / ${y.m[0] + 1}` : `${y.m[y.m.length - 1] + 2} / 13` }}
-                  >
-                    {y.text}
-                  </p>
-                </Reveal>
-              ))}
-            </ol>
+        <div className="grid gap-5 lg:col-span-8">
+          <Reveal as="figure" className="cut cut-lg p-8 sm:p-10" style={{ '--c': '#101814' }}>
+            <QuoteIcon className="h-9 w-9 text-flare" aria-hidden="true" />
+            <blockquote className="mt-5 font-display text-[1.5rem] font-medium leading-snug sm:text-[1.9rem]">{lead.quote}</blockquote>
+            <figcaption className="mt-6 flex flex-wrap items-center gap-3 text-sage">
+              <span className="font-semibold text-shell">{lead.name}</span> · {lead.area} · {lead.service}
+              <span className="ph">Placeholder</span>
+            </figcaption>
+          </Reveal>
+          <div className="grid gap-5 sm:grid-cols-2">
+            {rest.slice(0, 2).map((t, i) => (
+              <Reveal as="figure" key={i} delay={String(i + 1)} className="border border-dashed border-rule p-6">
+                <blockquote className="text-lg leading-snug">{t.quote}</blockquote>
+                <figcaption className="mt-4 text-sm text-sage">
+                  {t.name} · {t.area} <span className="ph ml-2">Placeholder</span>
+                </figcaption>
+              </Reveal>
+            ))}
           </div>
         </div>
       </div>
@@ -239,50 +256,25 @@ function Year() {
 }
 
 function FaqTeaser() {
-  const items = faqGroups.flatMap((g) => g.items).slice(0, 4);
+  const items = faqGroups.map((g) => g.items[0]);
   return (
-    <section aria-labelledby="faq-title" className="py-20 sm:py-28">
-      <div className="frame grid gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-4">
-          <p className="label text-stone">Questions</p>
-          <h2 id="faq-title" className="mt-5 text-[clamp(2.2rem,4vw,3.6rem)]">Asked often, answered plainly.</h2>
-          <Link to="/faq" className="btn-line mt-8">
-            Read the full FAQ <Arrow />
-          </Link>
-        </div>
-        <div className="lg:col-span-7 lg:col-start-6">
-          {items.map((f, i) => (
-            <AccordionItem key={f.q} q={f.q} defaultOpen={i === 0}>
-              <p>{f.a}</p>
-            </AccordionItem>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function ClosingCta() {
-  return (
-    <section aria-labelledby="close-title" className="frame pb-4">
-      <div className="on-dark relative overflow-hidden rounded-[2rem] bg-graphite text-paper sm:rounded-[2.5rem]">
-        <Img src={photos.golden.src} alt="" sizes="100vw" className="absolute inset-0 h-full w-full opacity-35" />
-        <div className="absolute inset-0 bg-gradient-to-r from-graphite via-graphite/80 to-graphite/20" aria-hidden="true" />
-        <div className="relative px-6 py-20 sm:px-12 sm:py-24 lg:px-16">
-          <StripeRule className="w-28 [&>span:last-child]:bg-paper/30" />
-          <h2 id="close-title" className="mt-8 max-w-3xl text-huge">
-            Fall routes are filling. Get on the schedule <em className="text-lemon">before the leaves do.</em>
-          </h2>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <Link to="/quote" className="btn-lemon">
-              Start your estimate <Arrow />
-            </Link>
-            <a href={site.phoneHref} className="btn-ghost">
-              <Phone className="h-4 w-4" aria-hidden="true" /> Call {site.phoneDisplay}
-            </a>
-          </div>
-        </div>
-      </div>
+    <section aria-labelledby="faq-title" className="frame grid gap-12 py-24 sm:py-32 lg:grid-cols-12">
+      <Reveal className="lg:col-span-4">
+        <Eyebrow>Before you ask</Eyebrow>
+        <h2 id="faq-title" className="mt-5 text-[2.4rem] sm:text-[3rem]">
+          Questions we hear on every walk-through.
+        </h2>
+        <Link to="/faq" className="btn-ghost mt-8">
+          Read the full FAQ <ArrowRight className="arrow" aria-hidden="true" />
+        </Link>
+      </Reveal>
+      <Reveal delay="1" className="border-t border-rule lg:col-span-7 lg:col-start-6">
+        {items.map((f, i) => (
+          <Disclosure key={f.q} q={f.q} defaultOpen={i === 0}>
+            <p>{f.a}</p>
+          </Disclosure>
+        ))}
+      </Reveal>
     </section>
   );
 }
@@ -291,16 +283,20 @@ export default function Home() {
   return (
     <>
       <Seo
-        description="Supernova LLC keeps lawns, beds, hedges and stonework across Gainesville, Haymarket, Bristow and western Prince William County to an estate standard. Free estimates: (571) 247-5677."
+        description="Dolel LLC: lawn care in Jacksonville, FL. Mowing and edging, hedge trimming, mulch and beds, sod, yard and storm cleanup and irrigation checks across the Westside, Ortega, Avondale and Orange Park. Free walk-through."
       />
       <Hero />
+      <GrassStrip />
       <TrustBar />
-      <ServicesIndex />
+      <ServiceIndex />
       <Process />
       <GalleryTeaser />
-      <Year />
+      <Reviews />
       <FaqTeaser />
-      <ClosingCta />
+      <CtaPanel
+        title="Your yard, on our route."
+        body="Tell us about the lawn in three minutes. We walk it with you, then send a flat price in writing."
+      />
     </>
   );
 }

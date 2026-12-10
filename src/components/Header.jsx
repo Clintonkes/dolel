@@ -1,210 +1,243 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ArrowUpRight, Phone, X } from 'lucide-react';
+import { ArrowRight, ChevronDown, Mail, Menu, Phone, X } from 'lucide-react';
 import { site } from '@/config/site';
-import { services } from '@/data/services';
-import { useOpenNow, useStoredState } from '@/lib/hooks';
+import { useFocusTrap, useScrollLock, useStoredState } from '@/lib/hooks';
 import Logo from './Logo';
-import { Nova } from './ui';
 
-function AnnouncementBar() {
-  const [dismissed, setDismissed] = useStoredState('sn-announce-v1', false);
+function AnnouncementBar({ hidden }) {
+  const { announcement: a } = site;
+  const [dismissed, setDismissed] = useStoredState(`dolel-announce-${a.id}`, false);
   if (dismissed) return null;
-  const a = site.announcement;
   return (
-    <div className="on-dark relative bg-graphite text-paper">
-      <div className="frame flex min-h-[42px] items-center justify-center gap-3 py-2 pr-12 text-center text-[0.85rem]">
-        <Nova className="hidden h-3.5 w-3.5 sm:inline-block" />
-        <p>
-          {a.text}{' '}
-          <Link to={a.href} className="whitespace-nowrap font-semibold text-lemon underline decoration-1 underline-offset-4 hover:no-underline">
-            {a.linkLabel} →
+    <div
+      className={`focus-ink overflow-hidden bg-flare text-oak transition-[max-height] duration-300 ${hidden ? 'max-h-0' : 'max-h-24'}`}
+      aria-hidden={hidden || undefined}
+      inert={hidden ? '' : undefined}
+    >
+      <div className="frame flex items-center justify-between gap-3 py-2 text-[0.9rem] font-medium">
+        <p className="min-w-0">
+          <span className="max-sm:hidden">{a.text} </span>
+          <span className="sm:hidden">Westside mowing routes are open. </span>
+          <Link to={a.href} className="whitespace-nowrap font-semibold underline decoration-2 underline-offset-4">
+            {a.linkLabel} <span aria-hidden="true">→</span>
           </Link>
         </p>
+        <button
+          type="button"
+          onClick={() => setDismissed(true)}
+          className="-mr-2 grid h-9 w-9 shrink-0 place-items-center hover:bg-oak/10"
+          aria-label="Dismiss announcement"
+        >
+          <X className="h-4 w-4" aria-hidden="true" />
+        </button>
       </div>
-      <button
-        type="button"
-        onClick={() => setDismissed(true)}
-        className="absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full hover:bg-paper/10"
-        aria-label="Dismiss announcement"
-      >
-        <X className="h-4 w-4" aria-hidden="true" />
-      </button>
     </div>
   );
 }
 
-function OpenStatus() {
-  const { open } = useOpenNow(site.hours, site.timeZone);
-  return (
-    <span className="inline-flex items-center gap-1.5 text-[0.72rem] font-semibold text-stone">
-      <span className={`h-2 w-2 rounded-full ${open ? 'bg-lemon ring-2 ring-lemon-soft' : 'bg-ash-3'}`} aria-hidden="true" />
-      {open ? 'Open now' : 'Closed now'}
-    </span>
-  );
-}
+const linkBase = 'relative inline-flex min-h-[44px] items-center px-3 text-[0.95rem] font-medium transition-colors';
+const linkClass = ({ isActive }) =>
+  `${linkBase} ${isActive ? 'text-flare-soft after:absolute after:inset-x-3 after:bottom-1.5 after:h-[3px] after:swath-flare' : 'text-shell/85 hover:text-shell'}`;
 
-const linkCls = ({ isActive }) =>
-  `relative rounded-full px-4 py-2 text-[0.92rem] font-medium transition-colors hover:bg-ash ${isActive ? 'bg-ash text-graphite' : 'text-graphite/80'}`;
-
-export default function Header() {
+function MoreMenu() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const wrap = useRef(null);
   const { pathname } = useLocation();
-  const overlayRef = useRef(null);
-  const toggleRef = useRef(null);
+  const active = site.navMore.some((l) => pathname.startsWith(l.href));
 
   useEffect(() => setOpen(false), [pathname]);
-
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  // Overlay: lock scroll, trap focus, close on Escape, restore focus.
-  useEffect(() => {
-    if (!open) return undefined;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    const toggle = toggleRef.current;
-    const focusables = () => [toggle, ...overlayRef.current.querySelectorAll('a[href], button')];
-    overlayRef.current.querySelector('a[href]')?.focus();
+    if (!open) return;
+    const onDoc = (e) => {
+      if (!wrap.current?.contains(e.target)) setOpen(false);
+    };
     const onKey = (e) => {
       if (e.key === 'Escape') {
         setOpen(false);
-        return;
-      }
-      if (e.key !== 'Tab') return;
-      const els = focusables();
-      const first = els[0];
-      const last = els[els.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
+        wrap.current?.querySelector('button')?.focus();
       }
     };
+    document.addEventListener('mousedown', onDoc);
     document.addEventListener('keydown', onKey);
     return () => {
-      document.body.style.overflow = prev;
+      document.removeEventListener('mousedown', onDoc);
       document.removeEventListener('keydown', onKey);
-      toggle?.focus();
     };
   }, [open]);
 
   return (
-    <>
-      <a href="#main" className="sr-only z-[100] rounded-full bg-lemon px-5 py-3 font-semibold text-graphite focus:not-sr-only focus:fixed focus:left-3 focus:top-3">
-        Skip to content
-      </a>
-      <AnnouncementBar />
-      <header
-        className={`sticky top-0 transition-[background-color,box-shadow] duration-300 ${open ? 'z-[70] bg-paper' : 'z-50'} ${
-          scrolled && !open ? 'bg-paper/90 shadow-[0_1px_0_#E2E0D9] backdrop-blur-md' : 'bg-paper'
-        }`}
+    <div ref={wrap} className="relative" onBlur={(e) => !wrap.current?.contains(e.relatedTarget) && setOpen(false)}>
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls="more-menu"
+        onClick={() => setOpen((o) => !o)}
+        className={`${linkBase} gap-1 ${active ? 'text-flare-soft' : 'text-shell/85 hover:text-shell'}`}
       >
-        {/* Split navigation: links left, logo centred, contact right. */}
-        <div className="frame grid h-[80px] grid-cols-[1fr_auto] items-center gap-4 lg:grid-cols-[1fr_auto_1fr]">
-          <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
-            {site.nav.slice(0, 4).map((n) => (
-              <NavLink key={n.href} to={n.href} className={linkCls}>
-                {n.label}
-              </NavLink>
-            ))}
-          </nav>
-
-          <Link to="/" className="justify-self-start lg:justify-self-center" aria-label={`${site.name}, home`}>
-            <Logo />
-          </Link>
-
-          <div className="flex items-center justify-end gap-2 sm:gap-3">
-            <a href={site.phoneHref} className="mr-2 hidden flex-col items-end xl:flex">
-              <OpenStatus />
-              <span className="text-[0.95rem] font-semibold hover:underline">{site.phoneDisplay}</span>
-            </a>
-            <Link to="/quote" className="btn-lemon hidden !min-h-[46px] !px-6 sm:inline-flex">
-              Free estimate
-            </Link>
-            <button
-              ref={toggleRef}
-              type="button"
-              onClick={() => setOpen((o) => !o)}
-              aria-expanded={open}
-              aria-controls="site-menu"
-              aria-label={open ? 'Close menu' : 'Open menu'}
-              className="grid h-[46px] w-[46px] place-items-center rounded-full bg-graphite text-paper transition-colors hover:bg-lemon hover:text-graphite"
+        More <ChevronDown className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+      </button>
+      <ul
+        id="more-menu"
+        hidden={!open}
+        className="cut absolute left-1/2 top-full mt-3 w-56 -translate-x-1/2 p-2 shadow-2xl shadow-black/50"
+      >
+        {site.navMore.map((l) => (
+          <li key={l.href}>
+            <NavLink
+              to={l.href}
+              className={({ isActive }) =>
+                `flex min-h-[44px] items-center justify-between px-4 text-[0.95rem] font-medium hover:bg-fern-2 ${isActive ? 'text-flare-soft' : 'text-shell'}`
+              }
             >
-              <span className="relative block h-3 w-5" aria-hidden="true">
-                <span className={`absolute left-0 h-[2px] w-5 rounded bg-current transition-transform duration-300 ${open ? 'top-[5px] rotate-45' : 'top-0'}`} />
-                <span className={`absolute left-0 h-[2px] w-5 rounded bg-current transition-transform duration-300 ${open ? 'top-[5px] -rotate-45' : 'top-[10px]'}`} />
-              </span>
-            </button>
+              {l.label}
+              <ArrowRight className="h-4 w-4 opacity-60" aria-hidden="true" />
+            </NavLink>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function MobileMenu({ open, onClose }) {
+  const panel = useRef(null);
+  useScrollLock(open);
+  useFocusTrap(panel, open, onClose);
+  if (!open) return null;
+  const links = [{ label: 'Home', href: '/' }, ...site.nav, ...site.navMore];
+  return (
+    <div
+      ref={panel}
+      id="mobile-menu"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Site menu"
+      className="fixed inset-0 z-[70] flex animate-fade flex-col overflow-y-auto bg-oak lg:hidden"
+    >
+      <div aria-hidden="true" className="swath pointer-events-none absolute -right-20 top-0 h-full w-1/2 skew-x-[-18deg] opacity-40" />
+      <div className="relative flex items-center justify-between px-5 pt-5">
+        <Link to="/" onClick={onClose} aria-label="Dolel LLC, home">
+          <Logo />
+        </Link>
+        <button
+          type="button"
+          onClick={onClose}
+          data-autofocus
+          className="grid h-12 w-12 place-items-center bg-fern text-shell"
+          aria-label="Close menu"
+        >
+          <X className="h-6 w-6" aria-hidden="true" />
+        </button>
+      </div>
+      <nav aria-label="Mobile" className="relative flex-1 px-5 pb-8 pt-8">
+        <ul className="space-y-1">
+          {links.map((l, i) => (
+            <li key={l.href}>
+              <NavLink
+                to={l.href}
+                end={l.href === '/'}
+                onClick={onClose}
+                className={({ isActive }) =>
+                  `group flex min-h-[52px] items-baseline gap-4 border-b border-rule py-2 font-display text-[1.75rem] font-semibold tracking-tight ${isActive ? 'text-flare' : 'text-shell'}`
+                }
+              >
+                <span className="w-7 font-sans text-xs font-semibold text-sage">{String(i + 1).padStart(2, '0')}</span>
+                {l.label}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-8 grid gap-3">
+          <Link to="/quote" onClick={onClose} className="btn-flare w-full">
+            Get a free quote <ArrowRight className="arrow" aria-hidden="true" />
+          </Link>
+          <div className="grid grid-cols-2 gap-3">
+            <a href={site.phoneHref} className="btn-shell !px-3">
+              <Phone aria-hidden="true" /> Call
+            </a>
+            <a href={site.emailHref} className="btn-shell !px-3">
+              <Mail aria-hidden="true" /> Email
+            </a>
           </div>
         </div>
-      </header>
+      </nav>
+    </div>
+  );
+}
 
-      {open && (
-        <div id="site-menu" ref={overlayRef} role="dialog" aria-modal="true" aria-label="Site menu" className="fixed inset-0 z-[60] animate-fade overflow-y-auto bg-paper pt-[122px]">
-          <div className="halo pointer-events-none fixed inset-0" aria-hidden="true" />
-          <div className="frame relative grid gap-10 pb-12 lg:grid-cols-12">
-            <nav aria-label="Main" className="lg:col-span-7">
-              <ul className="grid gap-1">
-                {[{ label: 'Home', href: '/', note: 'Start here' }, ...site.nav].map((n) => (
-                  <li key={n.href}>
-                    <NavLink
-                      to={n.href}
-                      end={n.href === '/'}
-                      className={({ isActive }) => `group flex items-center gap-x-5 rounded-2xl px-4 py-3 transition-colors hover:bg-ash ${isActive ? 'bg-ash' : ''}`}
-                    >
-                      <span className="font-display text-4xl sm:text-5xl">{n.label}</span>
-                      <span className="ml-auto hidden text-sm text-stone md:inline">{n.note}</span>
-                      <ArrowUpRight className="ml-auto h-6 w-6 shrink-0 text-stone transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 md:ml-0" aria-hidden="true" />
+export default function Header() {
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+  useEffect(() => setMenuOpen(false), [pathname]);
+
+  return (
+    <>
+      <a
+        href="#main"
+        className="fixed left-3 top-3 z-[80] -translate-y-24 bg-flare px-5 py-3 font-semibold text-oak transition-transform focus:translate-y-0"
+      >
+        Skip to content
+      </a>
+      <div className="fixed inset-x-0 top-0 z-50">
+        <AnnouncementBar hidden={scrolled} />
+        <div className="px-3 pt-3 sm:px-5">
+          <header
+            className={`mx-auto flex max-w-frame items-center justify-between gap-3 rounded-full border py-1.5 pl-4 pr-1.5 backdrop-blur-md transition-colors duration-300 sm:pl-6 ${
+              scrolled ? 'border-rule bg-oak/90 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.8)]' : 'border-shell/10 bg-oak/60'
+            }`}
+          >
+            <Link to="/" aria-label="Dolel LLC, home" className="shrink-0">
+              <Logo />
+            </Link>
+            <nav aria-label="Main" className="max-lg:hidden">
+              <ul className="flex items-center">
+                {site.nav.map((l) => (
+                  <li key={l.href}>
+                    <NavLink to={l.href} className={linkClass}>
+                      {l.label}
                     </NavLink>
                   </li>
                 ))}
+                <li>
+                  <MoreMenu />
+                </li>
               </ul>
             </nav>
-
-            <div className="grid content-start gap-6 lg:col-span-4 lg:col-start-9">
-              <div className="rounded-card bg-ash p-6">
-                <p className="label text-stone">Services</p>
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {services.map((s) => (
-                    <li key={s.slug}>
-                      <Link to={`/services/${s.slug}`} className="inline-block rounded-full bg-paper px-3.5 py-1.5 text-sm hover:bg-lemon">
-                        {s.short}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="on-dark rounded-card bg-graphite p-6 text-paper">
-                <p className="label text-paper/70">Talk to us</p>
-                <a href={site.phoneHref} className="mt-4 flex items-center gap-3 font-display text-3xl hover:text-lemon">
-                  <Phone className="h-6 w-6" strokeWidth={1.5} aria-hidden="true" />
-                  {site.phoneDisplay}
-                </a>
-                <dl className="mt-5 space-y-1 text-sm text-paper/75">
-                  {site.hours.map((h) => (
-                    <div key={h.label} className="flex justify-between gap-4 border-b border-paper/10 py-1.5">
-                      <dt>{h.short}</dt>
-                      <dd>{h.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <div className="mt-6 flex flex-wrap gap-2">
-                  <Link to="/quote" className="btn-lemon">Free estimate</Link>
-                  <Link to="/faq" className="btn-ghost">FAQ</Link>
-                </div>
-              </div>
+            <div className="flex items-center gap-1.5">
+              <a
+                href={site.phoneHref}
+                className="inline-flex min-h-[44px] items-center gap-2 px-3 text-[0.95rem] font-semibold text-shell hover:text-flare max-xl:hidden"
+              >
+                <Phone className="h-4 w-4 text-flare" aria-hidden="true" />
+                {site.phoneDisplay}
+              </a>
+              <Link to="/quote" className="btn-flare !min-h-[44px] !px-5 !text-[0.95rem] max-sm:hidden">
+                Get a quote
+              </Link>
+              <button
+                type="button"
+                onClick={() => setMenuOpen(true)}
+                aria-expanded={menuOpen}
+                aria-controls="mobile-menu"
+                className="grid h-11 w-11 place-items-center rounded-full bg-shell text-oak lg:hidden"
+                aria-label="Open menu"
+              >
+                <Menu className="h-5 w-5" aria-hidden="true" />
+              </button>
             </div>
-          </div>
+          </header>
         </div>
-      )}
+      </div>
+      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
     </>
   );
 }

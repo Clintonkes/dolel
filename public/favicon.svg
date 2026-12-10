@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#F5E04A"/><path d="M32 9 35.4 28.6 55 32 35.4 35.4 32 55 28.6 35.4 9 32 28.6 28.6Z" fill="#2C2D2A"/><path d="M32 20 33.6 30.4 44 32 33.6 33.6 32 44 30.4 33.6 20 32 30.4 30.4Z" fill="#2C2D2A" transform="rotate(45 32 32)"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <rect width="40" height="40" fill="#101814"/>
+  <clipPath id="d"><path fill-rule="evenodd" clip-rule="evenodd" d="M6 6h15C29 6 34 12 34 20s-5 14-13 14H6V6Zm7.5 7.5v13h7c3.6 0 5.9-2.6 5.9-6.5s-2.3-6.5-5.9-6.5h-7Z"/></clipPath>
+  <g clip-path="url(#d)">
+    <rect width="40" height="40" fill="#F2ECE1"/>
+    <g transform="rotate(25 20 20)">
+      <rect x="-14" y="-10" width="5" height="60" fill="#C9C2B3"/>
+      <rect x="-4" y="-10" width="5" height="60" fill="#C9C2B3"/>
+      <rect x="6" y="-10" width="5" height="60" fill="#C9C2B3"/>
+      <rect x="16" y="-10" width="5" height="60" fill="#C9C2B3"/>
+      <rect x="26" y="-10" width="5" height="60" fill="#FF6B2C"/>
+    </g>
+  </g>
+</svg>

@@ -4,91 +4,77 @@ import { site } from '@/config/site';
 
 const sections = [
   {
-    id: 'about',
-    title: 'About these terms',
+    id: 'site',
+    title: 'Using this website',
     body: (
       <p>
-        These terms cover your use of this website, operated by {site.legalName} of {site.address.city}, Virginia. Work we carry out on your property is governed by the written
-        estimate, proposal or service agreement you accept, which takes precedence over anything on this site.
+        This website gives general information about {site.legalName} and its lawn care services in and around Jacksonville, Florida. Lawn care articles
+        are general guidance, not advice for a specific property. Local rules, such as watering restrictions, change; check the current rules with the
+        relevant authority.
       </p>
     ),
   },
   {
-    id: 'estimates',
-    title: 'Estimates and information on this site',
+    id: 'quotes',
+    title: 'Quotes',
     body: (
       <>
         <p>
-          Descriptions of services, seasonal timing, plan inclusions and advice in the journal are general information. They are not a quote and may not suit every property.
-          Prices are given only in a written estimate after we have assessed the property.
+          Sending a quote request does not create a contract. A quote becomes an agreement only when we send you a written price after a walk-through and
+          you accept it. Unless it says otherwise, a written quote is valid for 30 days.
         </p>
-        <p>Submitting an estimate request does not create a contract or reserve a slot. A booking is confirmed only when you accept a written scope and we confirm a date.</p>
+        <p>Prices are based on the property as seen at the walk-through. If conditions change significantly, for example after a storm, we will tell you before doing extra work.</p>
       </>
     ),
   },
   {
-    id: 'scheduling',
-    title: 'Scheduling and weather',
+    id: 'service',
+    title: 'Scheduled service',
     body: (
-      <p>
-        Outdoor work depends on weather and ground conditions. We may move a visit to the next suitable day to avoid damaging turf, beds or hardscape bases, and will let you know when
-        we do.
-      </p>
-    ),
-  },
-  {
-    id: 'access',
-    title: 'Property access and utilities',
-    body: (
-      <ul>
-        <li>You agree to give our crews safe access on scheduled days, and to tell us about pets, gate codes and hazards.</li>
-        <li>Please mark private lines that VA811 does not locate, such as irrigation, invisible pet fences, low-voltage lighting and private gas or power lines.</li>
-        <li>You are responsible for any HOA or architectural approvals the work requires; we will supply drawings and specifications to support your application.</li>
+      <ul className="ticks">
+        <li>We give you a regular route day. Weather or safety may move a visit; we will let you know.</li>
+        <li>Please give us access on your route day: gates unlocked or a code, pets inside, and toys, hoses and objects picked up.</li>
+        <li>Tell us about hidden hazards before the first visit, such as sprinkler heads at grade, invisible dog fences, low wires or septic components.</li>
+        <li>Either side may end regular service with written notice. <span className="ph">Owner to confirm notice period</span></li>
       </ul>
     ),
   },
   {
-    id: 'guarantee',
-    title: 'Satisfaction and guarantees',
+    id: 'payment',
+    title: 'Billing and payment',
     body: (
       <p>
-        If something on a maintenance visit is not right, tell us within 48 hours and we will return to put it right. Plant warranties and hardscape workmanship guarantees, where
-        offered, are set out in writing in the relevant proposal.
+        Invoices are due on the terms shown on the invoice. <span className="ph">Owner to confirm billing cycle, accepted payment methods and late fees</span>
       </p>
     ),
   },
   {
-    id: 'billing',
-    title: 'Billing',
-    body: <p>Maintenance is invoiced monthly for completed visits. Projects are invoiced in the stages written into the proposal. Payment terms appear on each invoice.</p>,
-  },
-  {
-    id: 'site-use',
-    title: 'Using this website',
+    id: 'guarantee',
+    title: 'Our guarantee and your concerns',
     body: (
       <p>
-        Content on this site, including text, the Supernova name and logo, is owned by {site.legalName} or used with permission. Photographs are representative stock images
-        used under the Pexels license. Please do not copy site content for commercial use without permission.
+        If you are not happy with a visit, tell us within 48 hours and we will come back to put it right. <span className="ph">Owner to confirm guarantee terms</span>
       </p>
     ),
   },
   {
     id: 'liability',
-    title: 'Limitation of liability',
+    title: 'Damage and liability',
     body: (
       <p>
-        This website is provided as is. To the extent allowed by law, {site.legalName} is not liable for losses arising from use of information on this site. Nothing in these terms
-        limits liability that cannot be limited under Virginia law.
+        We take care around property and report anything we damage. We are not responsible for damage caused by hazards that were hidden or not disclosed,
+        or for the health of plants and turf affected by weather, pests, disease or watering outside our control. Nothing in these terms limits rights you
+        have under Florida law that cannot be limited.
       </p>
     ),
   },
   {
     id: 'law',
-    title: 'Governing law and changes',
+    title: 'Governing law',
     body: (
       <p>
-        These terms are governed by the laws of the Commonwealth of Virginia. We may update them from time to time; the date at the top shows the latest version. Questions?{' '}
-        <Link to="/contact">Contact us</Link>.
+        These terms are governed by the laws of the State of Florida. Questions? <Link to="/contact" className="link-u">Contact us</Link> or call{' '}
+        <a href={site.phoneHref} className="link-u">{site.phoneDisplay}</a>.
       </p>
     ),
   },
@@ -99,10 +85,11 @@ export default function Terms() {
     <LegalPage
       title="Terms of service"
       seoTitle="Terms of Service"
-      description="Terms for using the Supernova LLC website and how estimates, scheduling, access and billing work."
-      updated="2026-12-04"
+      description="Terms for using dolelllc.com and for Dolel LLC lawn care quotes and scheduled service in Jacksonville, Florida."
+      updated="2026-12-10"
+      intro="Plain-language terms for this website, our quotes and our scheduled lawn care."
       sections={sections}
-      other={{ href: '/privacy', label: 'Read the privacy policy' }}
+      other={{ href: '/privacy', label: 'Privacy policy' }}
     />
   );
 }

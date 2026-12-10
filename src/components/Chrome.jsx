@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowUp, Phone } from 'lucide-react';
+import { ArrowUp, Cookie, Phone } from 'lucide-react';
 import { site } from '@/config/site';
 import { useStoredState } from '@/lib/hooks';
 
@@ -21,15 +21,15 @@ export function ScrollManager() {
   return null;
 }
 
-/** Thumb-reach call button on small screens (square, nova, bottom-left). */
+/** Thumb-reach call button on phones. */
 export function MobileCallButton() {
   return (
     <a
       href={site.phoneHref}
-      className="fixed bottom-4 left-4 z-40 flex h-14 items-center gap-2 rounded-full bg-lemon px-6 text-[0.95rem] font-semibold text-graphite shadow-[0_10px_30px_-10px_rgba(0,0,0,0.8)] md:hidden"
-      aria-label={`Call Supernova at ${site.phoneDisplay}`}
+      className="btn-flare fixed bottom-4 left-4 z-40 !min-h-[54px] shadow-[0_14px_30px_-12px_rgba(0,0,0,0.9)] md:hidden"
+      aria-label={`Call Dolel at ${site.phoneDisplay}`}
     >
-      <Phone className="h-5 w-5" aria-hidden="true" /> Call
+      <Phone aria-hidden="true" /> Call now
     </a>
   );
 }
@@ -38,6 +38,7 @@ export function BackToTop() {
   const [show, setShow] = useState(false);
   useEffect(() => {
     const onScroll = () => setShow(window.scrollY > 900);
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
@@ -51,9 +52,10 @@ export function BackToTop() {
       aria-label="Back to top"
       tabIndex={show ? 0 : -1}
       aria-hidden={!show}
-      className={`fixed bottom-4 right-4 z-40 grid h-14 w-14 place-items-center rounded-full border border-line bg-paper shadow-lg text-graphite transition duration-300 hover:border-graphite hover:text-lemon-ink md:bottom-8 md:right-8 ${
+      className={`cut fixed bottom-4 right-4 z-40 grid h-[54px] w-[54px] place-items-center text-shell shadow-lg transition duration-300 hover:text-flare md:bottom-8 md:right-8 ${
         show ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
       }`}
+      style={{ '--cut': '10px', '--c': '#27382F' }}
     >
       <ArrowUp className="h-5 w-5" aria-hidden="true" />
     </button>
@@ -62,22 +64,27 @@ export function BackToTop() {
 
 /** Cookie notice. The site sets no tracking cookies; this records the visitor's choice only. */
 export function CookieBanner() {
-  const [choice, setChoice] = useStoredState('sn-cookies-v1', null);
+  const [choice, setChoice] = useStoredState('dolel-cookies-v1', null);
   if (choice) return null;
   return (
     <section
       aria-label="Cookie notice"
-      className="fixed inset-x-3 bottom-3 z-50 animate-enter rounded-card border border-line bg-paper text-graphite shadow-[0_20px_60px_-20px_rgba(44,45,42,0.45)] sm:inset-x-6 sm:bottom-6"
+      className="on-light fixed bottom-24 left-3 right-3 z-50 max-w-md animate-rise border-l-4 border-flare p-5 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8)] sm:bottom-6 sm:left-6 sm:right-auto md:bottom-8 md:left-8"
     >
-      <div className="frame flex flex-col gap-4 py-5 md:flex-row md:items-center md:justify-between">
-        <p className="max-w-3xl text-sm sm:text-[0.95rem]">
-          <strong className="font-semibold">Cookies, briefly.</strong> This site uses your browser’s storage only to remember small choices, like closing
-          this notice. No advertising trackers. See the <Link to="/privacy" className="link-u">privacy policy</Link>.
+      <div className="flex items-start gap-3">
+        <Cookie className="mt-0.5 h-5 w-5 shrink-0 text-flare-ink" aria-hidden="true" />
+        <p className="text-[0.95rem]">
+          <strong className="font-semibold">Small print, kept small.</strong> We store only your choices on this device, like closing this notice. No
+          ad trackers. Read the <Link to="/privacy" className="link-u">privacy policy</Link>.
         </p>
-        <div className="flex shrink-0 gap-2">
-          <button type="button" onClick={() => setChoice('accepted')} className="btn-ink !min-h-[44px] !py-2">Accept</button>
-          <button type="button" onClick={() => setChoice('essential')} className="btn-line !min-h-[44px] !py-2">Essential only</button>
-        </div>
+      </div>
+      <div className="mt-4 flex flex-wrap gap-2 pl-8">
+        <button type="button" onClick={() => setChoice('accepted')} className="btn-oak !min-h-[44px] !px-5 !py-2 !text-[0.95rem]">
+          Accept
+        </button>
+        <button type="button" onClick={() => setChoice('essential')} className="min-h-[44px] border-b-2 border-oak px-2 text-[0.95rem] font-semibold hover:text-flare-ink">
+          Essential only
+        </button>
       </div>
     </section>
   );

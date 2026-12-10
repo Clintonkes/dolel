@@ -1,550 +1,624 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { AlertCircle, ArrowLeft, ArrowRight, Check, Phone } from 'lucide-react';
+import { AlertCircle, ArrowLeft, ArrowRight, Check, Loader2, Pencil, Phone } from 'lucide-react';
 import Seo from '@/components/Seo';
-import { Icon, Loading, StripeRule } from '@/components/ui';
-import { services } from '@/data/services';
+import { Field } from '@/components/ui';
+import { fieldAria } from '@/lib/fieldAria';
 import { site } from '@/config/site';
+import { services } from '@/data/services';
 import { submitForm } from '@/lib/submitForm';
 import { formatPhone, isEmail, isPhone, required, todayISO } from '@/lib/validate';
-import { formatDate } from '@/lib/date';
-
-/* ── Options ─────────────────────────────────────────────────────────────── */
-const PROPERTY_TYPES = ['Single-family home', 'Townhouse', 'HOA common area', 'Commercial property'];
-const LOT_SIZES = ['Under ¼ acre', '¼ – ½ acre', '½ – 1 acre', '1 – 2 acres', 'Over 2 acres', 'Not sure'];
-const CONDITIONS = [
-  { v: 'Well kept', d: 'Just needs someone reliable' },
-  { v: 'Needs some work', d: 'A season of catching up' },
-  { v: 'Overgrown', d: 'Needs a reset first' },
-];
-const FREQUENCIES = ['Weekly', 'Every other week', 'One-time visit'];
-const HARDSCAPE = ['New patio', 'Walkway', 'Seat or retaining wall', 'Repair / re-level pavers'];
-const CLEANUP = ['Spring cleanup', 'Fall leaf removal', 'Both'];
-const MULCH = ['Double-shredded hardwood', 'Black dyed', 'Brown dyed', 'Pine fines', 'Recommend for me'];
-const BUDGETS = ['Under $5k', '$5k – $15k', '$15k – $30k', '$30k+', 'Not sure yet'];
-const WINDOWS = ['Morning (8–11)', 'Midday (11–2)', 'Afternoon (2–6)', 'Any time'];
-const CONTACT_BY = ['Phone call', 'Text message', 'Email'];
 
 const STEPS = [
-  { id: 'services', title: 'Services', hint: 'What should we look at?' },
-  { id: 'property', title: 'Property', hint: 'Tell us about the grounds' },
-  { id: 'details', title: 'Details', hint: 'A few specifics' },
-  { id: 'timing', title: 'Timing', hint: 'When works for you' },
-  { id: 'contact', title: 'Contact', hint: 'Where to send the estimate' },
+  { key: 'property', title: 'The property', short: 'Property' },
+  { key: 'lawn', title: 'The lawn', short: 'Lawn' },
+  { key: 'services', title: 'What you need', short: 'Services' },
+  { key: 'contact', title: 'How to reach you', short: 'Contact' },
+  { key: 'review', title: 'Check and send', short: 'Review' },
 ];
 
-const blank = {
-  services: [],
+const OPTIONS = {
+  propertyType: ['Single-family home', 'Townhome or villa', 'HOA common area', 'Small commercial'],
+  lotSize: ['Under ¼ acre', '¼ to ½ acre', '½ to 1 acre', 'Over 1 acre', 'Not sure'],
+  grass: ['St. Augustine', 'Zoysia', 'Bahia', 'Centipede', 'Bermuda', 'Not sure'],
+  condition: ['Kept up', 'A bit overgrown', 'Very overgrown', 'New build, no lawn yet'],
+  access: ['Wide gate, a riding mower fits', 'Narrow gate, push mower only', 'No fence', 'Locked, code or key needed'],
+  irrigation: ['In-ground sprinklers', 'Hose or none', 'Not sure'],
+  frequency: ['Weekly', 'Every other week', 'One-time cut'],
+  start: ['As soon as possible', 'Within two weeks', 'This month', 'Just planning'],
+  time: ['Morning', 'Afternoon', 'Either'],
+  contactBy: ['Call', 'Text', 'Email'],
+};
+
+const EMPTY = {
+  street: '',
+  zip: '',
   propertyType: '',
-  address: '',
   lotSize: '',
+  grass: '',
   condition: '',
-  slopes: '',
-  gate: '',
-  pets: '',
+  access: '',
+  dogs: false,
+  irrigation: '',
+  services: [],
   frequency: '',
-  hardscape: '',
-  hardscapeSize: '',
-  cleanup: '',
-  mulch: '',
-  budget: '',
-  startDate: '',
-  window: '',
-  hoa: '',
+  start: '',
+  date: '',
+  time: 'Either',
   name: '',
   email: '',
   phone: '',
-  contactBy: 'Phone call',
+  contactBy: 'Call',
   notes: '',
   consent: false,
 };
 
-const has = (d, slug) => d.services.includes(slug);
+const serviceName = (slug) => services.find((s) => s.slug === slug)?.name || slug;
+const needsFrequency = (d) => d.services.includes('mowing-edging');
 
 function validate(step, d) {
   const e = {};
   if (step === 0) {
-    if (!d.services.length) e.services = 'Choose at least one service.';
-    if (!d.propertyType) e.propertyType = 'Choose a property type.';
+    if (!required(d.street)) e.street = 'Enter the street address of the property.';
+    if (!/^\d{5}$/.test(d.zip.trim())) e.zip = 'Enter a 5-digit ZIP code.';
+    if (!d.propertyType) e.propertyType = 'Choose the type of property.';
+    if (!d.lotSize) e.lotSize = 'Choose a lot size, or “Not sure”.';
   }
   if (step === 1) {
-    if (!required(d.address) || d.address.trim().length < 6) e.address = 'Enter the property’s street address.';
-    if (!d.lotSize) e.lotSize = 'Choose an approximate lot size.';
-    if (!d.condition) e.condition = 'Choose the closest description.';
+    if (!d.grass) e.grass = 'Choose a grass type, or “Not sure”.';
+    if (!d.condition) e.condition = 'Tell us how the lawn looks today.';
+    if (!d.access) e.access = 'Tell us how we get into the yard.';
+    if (!d.irrigation) e.irrigation = 'Choose an option, or “Not sure”.';
   }
   if (step === 2) {
-    if (has(d, 'weekly-lawn-maintenance') && !d.frequency) e.frequency = 'Choose how often.';
-    if (has(d, 'hardscape-pavers') && !d.hardscape) e.hardscape = 'Choose the type of hardscape work.';
-    if (has(d, 'seasonal-cleanups') && !d.cleanup) e.cleanup = 'Choose which cleanup.';
-    if (has(d, 'landscape-design-installation') && !d.budget) e.budget = 'Choose a budget range, or “Not sure yet”.';
+    if (!d.services.length) e.services = 'Choose at least one service.';
+    if (needsFrequency(d) && !d.frequency) e.frequency = 'Choose how often you would like mowing.';
+    if (!d.start) e.start = 'Choose when you would like to start.';
+    if (d.date && d.date < todayISO()) e.date = 'Choose today or a later date.';
   }
   if (step === 3) {
-    if (d.startDate && d.startDate < todayISO()) e.startDate = 'Choose today or a later date.';
-    if (!d.window) e.window = 'Choose a time window for the walk-through.';
+    if (!required(d.name)) e.name = 'Enter your name.';
+    if (!isEmail(d.email)) e.email = 'Enter an email address like name@example.com.';
+    if (!isPhone(d.phone)) e.phone = 'Enter a 10-digit US phone number.';
   }
   if (step === 4) {
-    if (!required(d.name)) e.name = 'Enter your name.';
-    if (!isEmail(d.email)) e.email = 'Enter a valid email address, like name@example.com.';
-    if (!isPhone(d.phone)) e.phone = 'Enter a 10-digit US phone number.';
-    if (!d.consent) e.consent = 'Please confirm we may contact you about this estimate.';
+    if (!d.consent) e.consent = 'Please confirm we may contact you about this request.';
   }
   return e;
 }
 
-/* ── Field pieces ────────────────────────────────────────────────────────── */
-function Err({ id, msg }) {
-  if (!msg) return null;
+/** Radio tiles with a fieldset/legend. */
+function Choices({ name, legend, options, value, onChange, error, cols = 'sm:grid-cols-2' }) {
   return (
-    <p id={id} className="field-error">
-      <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" /> {msg}
-    </p>
-  );
-}
-
-/** A group of square option tiles (radio or checkbox semantics). */
-function Choice({ name, legend, options, value, onChange, error, multiple = false, cols = 'sm:grid-cols-2', hint }) {
-  const errId = `${name}-err`;
-  return (
-    <fieldset aria-describedby={error ? errId : undefined}>
-      <legend className="field-label">
-        {legend}
-        {hint && <span className="ml-2 normal-case tracking-normal text-stone/80">{hint}</span>}
-      </legend>
-      <div className={`mt-1 grid gap-2 ${cols}`}>
-        {options.map((o) => {
-          const v = typeof o === 'string' ? o : o.v;
-          const d = typeof o === 'string' ? null : o.d;
-          const checked = multiple ? value.includes(v) : value === v;
-          return (
-            <label
-              key={v}
-              className={`relative flex min-h-[56px] cursor-pointer items-center gap-3 rounded-2xl border px-4 py-3 transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-graphite ${
-                checked ? 'border-graphite bg-lemon-soft' : error ? 'border-rust/70' : 'border-line bg-ash-2 hover:border-graphite/40'
-              }`}
-            >
-              <input
-                type={multiple ? 'checkbox' : 'radio'}
-                name={name}
-                value={v}
-                checked={checked}
-                onChange={() => onChange(multiple ? (checked ? value.filter((x) => x !== v) : [...value, v]) : v)}
-                className="sr-only"
-              />
-              <span className={`grid h-5 w-5 shrink-0 place-items-center border ${checked ? 'border-graphite bg-graphite text-lemon' : 'border-graphite/40 bg-paper'} ${multiple ? 'rounded-md' : 'rounded-full'}`} aria-hidden="true">
-                {checked && <Check className="h-3.5 w-3.5" strokeWidth={3} />}
-              </span>
-              <span>
-                <span className="block">{v}</span>
-                {d && <span className="block text-sm text-stone">{d}</span>}
-              </span>
-            </label>
-          );
-        })}
+    <fieldset aria-describedby={error ? `${name}-error` : undefined} aria-invalid={error ? 'true' : undefined}>
+      <legend className="field-label">{legend}</legend>
+      <div className={`grid gap-2.5 ${cols}`}>
+        {options.map((o) => (
+          <label key={o} className="choice">
+            <input type="radio" name={name} value={o} checked={value === o} onChange={() => onChange(o)} />
+            <span aria-hidden="true" className={`grid h-5 w-5 shrink-0 place-items-center rounded-full border-2 ${value === o ? 'border-flare' : 'border-moss/60'}`}>
+              {value === o && <span className="h-2 w-2 rounded-full bg-flare" />}
+            </span>
+            <span className="font-medium">{o}</span>
+          </label>
+        ))}
       </div>
-      <Err id={errId} msg={error} />
+      {error && (
+        <p id={`${name}-error`} className="field-error" role="alert">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" /> {error}
+        </p>
+      )}
     </fieldset>
   );
 }
 
-function Text({ id, label, error, hint, className = '', ...props }) {
-  return (
-    <div className={className}>
-      <label htmlFor={id} className="field-label">
-        {label}
-        {hint && <span className="ml-2 normal-case tracking-normal text-stone/80">{hint}</span>}
-      </label>
-      <input id={id} name={id} className="field" aria-invalid={error ? 'true' : undefined} aria-describedby={error ? `${id}-err` : undefined} {...props} />
-      <Err id={`${id}-err`} msg={error} />
-    </div>
-  );
-}
-
-/* ── Summary ─────────────────────────────────────────────────────────────── */
-function summaryRows(d) {
-  const names = d.services.map((s) => services.find((x) => x.slug === s)?.short).filter(Boolean);
-  return [
-    ['Services', names.join(', ')],
-    ['Property', d.propertyType],
-    ['Address', d.address],
-    ['Lot size', d.lotSize],
-    ['Condition', d.condition],
-    ['Frequency', d.frequency],
-    ['Hardscape', [d.hardscape, d.hardscapeSize && `${d.hardscapeSize} sq ft`].filter(Boolean).join(', ')],
-    ['Cleanup', d.cleanup],
-    ['Mulch', d.mulch],
-    ['Design budget', d.budget],
-    ['Start', d.startDate ? formatDate(d.startDate) : ''],
-    ['Walk-through', d.window],
-    ['Name', d.name],
-  ].filter(([, v]) => v);
-}
-
 function Summary({ d, step }) {
-  const rows = summaryRows(d);
+  const rows = [
+    { label: 'Property', value: [d.street, d.zip].filter(Boolean).join(', '), extra: [d.propertyType, d.lotSize].filter(Boolean).join(' · ') },
+    { label: 'Lawn', value: d.grass, extra: [d.condition, d.access, d.dogs ? 'Dogs in yard' : '', d.irrigation && `Irrigation: ${d.irrigation}`].filter(Boolean).join(' · ') },
+    {
+      label: 'Services',
+      value: d.services.map(serviceName).join(', '),
+      extra: [needsFrequency(d) && d.frequency ? `Mowing ${d.frequency.toLowerCase()}` : '', d.start].filter(Boolean).join(' · '),
+    },
+    { label: 'Contact', value: d.name, extra: [d.phone, d.email, d.contactBy && `Prefers: ${d.contactBy.toLowerCase()}`].filter(Boolean).join(' · ') },
+  ];
   return (
-    <div className="rounded-card border border-line bg-ash-2">
-      <div className="p-6">
-        <StripeRule className="mb-5 w-full" />
-        <p className="label-plain text-stone">Your request so far</p>
-        {rows.length ? (
-          <dl className="mt-4 divide-y divide-line text-sm" aria-live="polite">
-            {rows.map(([k, v]) => (
-              <div key={k} className="grid grid-cols-[7rem_1fr] gap-3 py-2.5">
-                <dt className="text-stone">{k}</dt>
-                <dd className="break-words text-graphite">{v}</dd>
-              </div>
-            ))}
-          </dl>
-        ) : (
-          <p className="mt-4 text-sm text-graphite/70">Choose services to start building your estimate request.</p>
-        )}
-        <p className="mt-6 text-xs text-stone">
-          Step {step + 1} of {STEPS.length}. Estimates are free; nothing is booked until you approve a written scope.
-        </p>
+    <div className="focus-flare cut cut-lg p-7 text-shell" style={{ '--c': '#101814' }}>
+      <h2 className="font-display text-xl font-semibold">Your request so far</h2>
+      <p className="mt-1 text-sm text-sage">Updates as you go. Nothing is sent until the last step.</p>
+      <dl className="mt-6 space-y-5">
+        {rows.map((r, i) => (
+          <div key={r.label} className="border-t border-rule pt-4">
+            <dt className={`text-xs font-semibold uppercase tracking-tag ${i === step ? 'text-flare' : 'text-sage'}`}>{r.label}</dt>
+            <dd className="mt-1.5">
+              {r.value ? <span className="font-medium">{r.value}</span> : <span className="text-sage/80">Not yet</span>}
+              {r.extra && <span className="mt-1 block text-sm text-sage">{r.extra}</span>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <div className="mt-6 border-t border-rule pt-5 text-sm text-sage">
+        Prefer to talk?{' '}
+        <a href={site.phoneHref} className="font-semibold text-shell hover:text-flare">
+          {site.phoneDisplay}
+        </a>
       </div>
     </div>
   );
 }
 
-/* ── Page ────────────────────────────────────────────────────────────────── */
+function Progress({ step }) {
+  const pct = Math.round(((step + 1) / STEPS.length) * 100);
+  return (
+    <div>
+      <div className="flex items-baseline justify-between text-sm">
+        <p className="font-semibold">
+          Step {step + 1} of {STEPS.length}: {STEPS[step].short}
+        </p>
+        <p className="text-moss">{pct}%</p>
+      </div>
+      <div
+        className="mt-3 h-3 w-full bg-rule-light"
+        role="progressbar"
+        aria-label="Quote progress"
+        aria-valuemin={1}
+        aria-valuemax={STEPS.length}
+        aria-valuenow={step + 1}
+        aria-valuetext={`Step ${step + 1} of ${STEPS.length}, ${STEPS[step].short}`}
+      >
+        <div
+          className="h-full transition-[width] duration-500"
+          style={{ width: `${pct}%`, background: 'repeating-linear-gradient(115deg, #101814 0 8px, #FF6B2C 8px 16px)' }}
+        />
+      </div>
+      <ol className="mt-3 hidden grid-cols-5 gap-2 text-xs sm:grid">
+        {STEPS.map((s, i) => (
+          <li key={s.key} aria-current={i === step ? 'step' : undefined} className={`flex items-center gap-1.5 ${i <= step ? 'font-semibold text-oak' : 'text-moss'}`}>
+            {i < step ? <Check className="h-3.5 w-3.5 text-flare-ink" aria-hidden="true" /> : <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>}
+            {s.short}
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+function Success({ result, d, onReset }) {
+  const ref = useRef(null);
+  useEffect(() => ref.current?.focus(), []);
+  return (
+    <section aria-labelledby="done-title" className="on-light min-h-[70vh] pb-24 pt-36 sm:pt-44">
+      <div className="frame grid gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <span className="grid h-16 w-16 place-items-center bg-flare text-oak">
+            <Check className="h-8 w-8" aria-hidden="true" />
+          </span>
+          <h1 id="done-title" ref={ref} tabIndex={-1} className="mt-8 text-mega outline-none">
+            Request received, {d.name.split(' ')[0]}.
+          </h1>
+          <p className="mt-6 max-w-xl text-xl text-moss">{site.formSettings.quoteReplyPromise}</p>
+          {result?.reference && (
+            <p className="mt-8 inline-flex flex-wrap items-center gap-3 border-2 border-dashed border-oak px-5 py-3">
+              <span className="text-sm font-semibold uppercase tracking-tag text-moss">Reference</span>
+              <span className="font-display text-2xl font-bold">{result.reference}</span>
+            </p>
+          )}
+          <ol className="mt-12 space-y-5">
+            {[
+              ['We review the details', 'Usually the same day. If something is unclear we call or text.'],
+              ['We book the walk-through', `At a time that suits you${d.date ? `, close to ${d.date}` : ''}. About twenty minutes.`],
+              ['You get a written price', 'Within one business day of the visit. Accept it and we give you a route day.'],
+            ].map(([t, b], i) => (
+              <li key={t} className="flex gap-5">
+                <span className="font-display text-xl font-bold text-flare-ink">{String(i + 1).padStart(2, '0')}</span>
+                <span>
+                  <span className="block font-display text-xl font-semibold">{t}</span>
+                  <span className="text-moss">{b}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-12 flex flex-wrap gap-x-7 gap-y-4">
+            <Link to="/" className="btn-oak">
+              Back to home
+            </Link>
+            <button type="button" onClick={onReset} className="btn-ghost">
+              Quote another property
+            </button>
+          </div>
+        </div>
+        <div className="lg:col-span-4 lg:col-start-9">
+          <Summary d={d} step={-1} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function Quote() {
   const [params] = useSearchParams();
+  const preset = params.get('service');
+  const [d, setD] = useState(() => ({ ...EMPTY, services: services.some((s) => s.slug === preset) ? [preset] : [] }));
   const [step, setStep] = useState(0);
-  const [d, setD] = useState(() => {
-    const pre = params.get('service');
-    return { ...blank, services: services.some((s) => s.slug === pre) ? [pre] : [] };
-  });
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState('idle'); // idle | sending | done | error
+  const [status, setStatus] = useState('idle'); // idle | sending | done
   const [slow, setSlow] = useState(false);
-  const [serverError, setServerError] = useState('');
+  const [submitError, setSubmitError] = useState('');
   const [result, setResult] = useState(null);
-  const headRef = useRef(null);
-  const first = useRef(true);
+  const headingRef = useRef(null);
+  const formTop = useRef(null);
+  const firstRender = useRef(true);
 
   const set = (k) => (v) => {
     setD((prev) => ({ ...prev, [k]: v }));
-    if (errors[k]) setErrors((e) => ({ ...e, [k]: undefined }));
+    if (errors[k]) setErrors((prev) => ({ ...prev, [k]: undefined }));
   };
-  const setInput = (k) => (e) => set(k)(e.target.type === 'checkbox' ? e.target.checked : e.target.value);
+  const onInput = (k) => (e) => set(k)(e.target.type === 'checkbox' ? e.target.checked : e.target.value);
 
-  // Move focus to the step heading on step change (not on first render).
   useEffect(() => {
-    if (first.current) {
-      first.current = false;
+    if (firstRender.current) {
+      firstRender.current = false;
       return;
     }
-    headRef.current?.focus();
-  }, [step, status]);
+    headingRef.current?.focus({ preventScroll: true });
+    formTop.current?.scrollIntoView({ block: 'start' });
+  }, [step]);
 
-  const pct = status === 'done' ? 100 : Math.round((step / STEPS.length) * 100);
-  const needsDetails = useMemo(
-    () => ['weekly-lawn-maintenance', 'hardscape-pavers', 'seasonal-cleanups', 'bed-care-mulching', 'landscape-design-installation'].some((s) => d.services.includes(s)),
-    [d.services],
-  );
+  const focusFirstError = (errs) => {
+    const first = Object.keys(errs)[0];
+    requestAnimationFrame(() => {
+      const el = document.getElementById(first) || document.querySelector(`[name="${first}"]`);
+      el?.focus();
+    });
+  };
 
   const next = () => {
-    const e = validate(step, d);
-    setErrors(e);
-    if (Object.keys(e).length) {
-      requestAnimationFrame(() => document.querySelector('[aria-invalid="true"], .field-error')?.closest('fieldset, div')?.querySelector('input, select, textarea')?.focus());
-      return;
-    }
+    const errs = validate(step, d);
+    setErrors(errs);
+    if (Object.keys(errs).length) return focusFirstError(errs);
     setStep((s) => Math.min(s + 1, STEPS.length - 1));
   };
   const back = () => {
     setErrors({});
-    setStep((s) => Math.max(0, s - 1));
+    setStep((s) => Math.max(s - 1, 0));
   };
 
-  const submit = async (ev) => {
-    ev.preventDefault();
+  const submit = async (e) => {
+    e.preventDefault();
     if (step < STEPS.length - 1) return next();
-    const e = validate(step, d);
-    setErrors(e);
-    if (Object.keys(e).length) return;
+    const errs = validate(step, d);
+    setErrors(errs);
+    if (Object.keys(errs).length) return focusFirstError(errs);
+    // Re-check every step in case something was cleared on the way back.
+    for (let i = 0; i < STEPS.length - 1; i += 1) {
+      const stepErrs = validate(i, d);
+      if (Object.keys(stepErrs).length) {
+        setErrors(stepErrs);
+        setStep(i);
+        return;
+      }
+    }
     setStatus('sending');
-    setServerError('');
+    setSubmitError('');
     const timer = setTimeout(() => setSlow(true), site.formSettings.slowNoticeMs);
-    const extra = [
-      `Property type: ${d.propertyType}`,
-      `Condition: ${d.condition}`,
-      d.slopes && `Steep slopes: ${d.slopes}`,
-      d.gate && `Gate 48in or wider: ${d.gate}`,
-      d.pets && `Pets in yard: ${d.pets}`,
-      d.hardscape && `Hardscape: ${d.hardscape}${d.hardscapeSize ? `, about ${d.hardscapeSize} sq ft` : ''}`,
-      d.cleanup && `Cleanup: ${d.cleanup}`,
-      d.mulch && `Mulch preference: ${d.mulch}`,
-      d.budget && `Design budget: ${d.budget}`,
-      d.hoa && `HOA approval needed: ${d.hoa}`,
-      `Preferred contact: ${d.contactBy}`,
+    const notes = [
+      `Property: ${d.propertyType}, ${d.lotSize}`,
+      `Grass: ${d.grass}. Condition: ${d.condition}.`,
+      `Access: ${d.access}${d.dogs ? '. Dogs use the yard' : ''}. Irrigation: ${d.irrigation}.`,
+      `Start: ${d.start}. Contact by: ${d.contactBy}.`,
       d.notes && `Notes: ${d.notes.trim()}`,
-    ].filter(Boolean);
+    ]
+      .filter(Boolean)
+      .join('\n');
     try {
       const res = await submitForm('quote', {
-        address: d.address.trim(),
+        address: `${d.street.trim()}, ${d.zip.trim()}`,
         name: d.name.trim(),
         email: d.email.trim(),
-        phone: d.phone,
-        frequency: d.frequency || null,
-        preferred_date: d.startDate || null,
-        preferred_time: d.window,
-        service: summaryRows(d).find(([k]) => k === 'Services')?.[1] || null,
+        phone: d.phone.trim(),
+        frequency: needsFrequency(d) ? d.frequency : 'Project',
+        preferred_date: d.date || null,
+        preferred_time: d.time,
+        service: d.services.map(serviceName).join(', '),
         lawn_size: d.lotSize,
-        notes: extra.join('\n'),
+        notes,
       });
       setResult(res);
       setStatus('done');
     } catch (err) {
-      setServerError(err.message);
-      setStatus('error');
+      setSubmitError(err.message || 'Something went wrong. Please try again, or call us.');
+      setStatus('idle');
     } finally {
       clearTimeout(timer);
       setSlow(false);
     }
   };
 
+  const errorList = useMemo(() => Object.entries(errors).filter(([, v]) => v), [errors]);
+
   if (status === 'done') {
     return (
       <>
-        <Seo title="Estimate request received" description="Your Supernova estimate request has been received." noindex />
-        <section className="halo relative">
-          <div className="frame grid gap-12 py-16 sm:py-24 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <span className="grid h-16 w-16 place-items-center rounded-full bg-lemon text-graphite" aria-hidden="true">
-                <Check className="h-8 w-8" strokeWidth={2.5} />
-              </span>
-              <h1 ref={headRef} tabIndex={-1} className="mt-10 text-huge outline-none">
-                Thank you, {d.name.split(' ')[0]}. Your request is in.
-              </h1>
-              <p className="mt-6 max-w-xl text-lg text-graphite/80">
-                We will {d.contactBy === 'Email' ? 'email' : d.contactBy === 'Text message' ? 'text' : 'call'} you within one business day to arrange a walk-through{d.window && d.window !== 'Any time' ? `, ideally in the ${d.window.split(' ')[0].toLowerCase()}` : ''}. A copy of your request has been sent to {d.email}
-                {result?.demo ? ' (demo mode: no email is sent until the backend is connected)' : ''}.
-              </p>
-              {result?.reference && (
-                <p className="mt-8 inline-flex items-center gap-4 rounded-full bg-lemon-soft px-6 py-3">
-                  <span className="label-plain text-stone">Reference</span>
-                  <span className="font-display text-2xl tracking-wider text-graphite">{result.reference}</span>
-                </p>
-              )}
-              <div className="mt-10 flex flex-wrap gap-3">
-                <Link to="/" className="btn-lemon">Back to home</Link>
-                <Link to="/blog" className="btn-ghost">Read the journal</Link>
-              </div>
-            </div>
-            <div className="lg:col-span-4 lg:col-start-9">
-              <Summary d={d} step={STEPS.length - 1} />
-            </div>
-          </div>
-        </section>
+        <Seo title="Quote Request Received" description="Your Dolel LLC lawn care quote request has been received." noindex />
+        <Success
+          result={result}
+          d={d}
+          onReset={() => {
+            setD(EMPTY);
+            setStep(0);
+            setStatus('idle');
+            setResult(null);
+          }}
+        />
       </>
     );
   }
 
-  const s = STEPS[step];
+  const sending = status === 'sending';
+
   return (
     <>
       <Seo
-        title="Request an Estimate"
-        description="Request a free lawn care or landscaping estimate from Supernova LLC in Gainesville, VA. Five short steps, a written scope within two business days."
+        title="Get a Free Lawn Care Quote"
+        description="Request a free lawn care quote from Dolel LLC in Jacksonville. Tell us about the property, grass and services in a few steps; we book a free walk-through and send a flat price in writing."
       />
-      <section className="border-b border-line">
-        <div className="frame pb-8 pt-12 sm:pt-16">
-          <p className="label text-stone">Estimate request</p>
-          <h1 className="mt-5 text-[clamp(2.4rem,5vw,4.4rem)]">Let’s price your grounds.</h1>
-          <p className="mt-4 max-w-2xl text-lg text-graphite/75">Five short steps, about three minutes. We use your answers to plan the walk-through and come back with a written scope.</p>
 
-          {/* Progress */}
-          <div className="mt-10">
-            <div className="flex items-center justify-between text-sm">
-              <span className="text-stone">
-                Step {step + 1} of {STEPS.length}: <span className="text-graphite">{s.title}</span>
-              </span>
-              <span className="text-stone">{pct}%</span>
-            </div>
-            <div className="mt-3 h-3 overflow-hidden rounded-full bg-ash" role="progressbar" aria-label="Estimate request progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
-              <div className="band-lemon h-full transition-[width] duration-500" style={{ width: `${Math.max(pct, 4)}%` }} />
-            </div>
-            <ol className="mt-4 hidden grid-cols-5 gap-2 text-xs sm:grid">
-              {STEPS.map((x, i) => (
-                <li key={x.id} className={`flex items-center gap-2 ${i === step ? 'text-graphite' : i < step ? 'text-graphite' : 'text-stone'}`} aria-current={i === step ? 'step' : undefined}>
-                  <span className={`grid h-6 w-6 place-items-center rounded-full border text-[0.7rem] ${i < step ? 'border-lemon bg-lemon text-graphite' : i === step ? 'border-graphite bg-graphite text-paper' : 'border-current'}`}>
-                    {i < step ? <Check className="h-3 w-3" strokeWidth={3} aria-hidden="true" /> : i + 1}
-                  </span>
-                  <span className="font-semibold uppercase tracking-[0.14em]">{x.title}</span>
-                </li>
-              ))}
-            </ol>
+      <header className="pb-12 pt-36 sm:pt-44">
+        <div className="frame grid gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-8">
+            <p className="tag">Free quote</p>
+            <h1 className="mt-5 text-mega">
+              Tell us about the yard. <span className="text-flare">We’ll do the measuring.</span>
+            </h1>
           </div>
+          <p className="text-lg text-sage lg:col-span-4">Five short steps, about three minutes. A real person reviews every request and calls within one business day.</p>
         </div>
-      </section>
+      </header>
 
-      <div className="frame grid gap-12 py-12 lg:grid-cols-12 lg:py-16">
-        <form noValidate onSubmit={submit} className="lg:col-span-7" aria-labelledby="step-title">
-          <h2 id="step-title" ref={headRef} tabIndex={-1} className="text-[2rem] outline-none sm:text-[2.6rem]">
-            {s.hint}
-          </h2>
+      <div className="on-light py-12 sm:py-16" ref={formTop} style={{ scrollMarginTop: '6rem' }}>
+        <div className="frame grid gap-10 lg:grid-cols-12">
+          <form noValidate onSubmit={submit} className="lg:col-span-8" aria-labelledby="step-title">
+            <Progress step={step} />
 
-          <div key={step} className="mt-8 animate-enter space-y-10">
-            {step === 0 && (
-              <>
-                <fieldset aria-describedby={errors.services ? 'services-err' : undefined}>
-                  <legend className="field-label">Services <span className="ml-2 normal-case tracking-normal text-stone/80">choose all that apply</span></legend>
-                  <div className="mt-1 grid gap-2 sm:grid-cols-2">
-                    {services.map((sv) => {
-                      const on = d.services.includes(sv.slug);
-                      return (
-                        <label key={sv.slug} className={`flex cursor-pointer items-start gap-4 rounded-2xl border p-4 transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-graphite ${on ? 'border-graphite bg-lemon-soft' : errors.services ? 'border-rust/70' : 'border-line bg-ash-2 hover:border-graphite/40'}`}>
-                          <input
-                            type="checkbox"
-                            name="services"
-                            value={sv.slug}
-                            checked={on}
-                            onChange={() => set('services')(on ? d.services.filter((x) => x !== sv.slug) : [...d.services, sv.slug])}
-                            className="sr-only"
-                          />
-                          <Icon name={sv.icon} className={`mt-0.5 h-6 w-6 shrink-0 ${on ? 'text-graphite' : 'text-stone'}`} />
-                          <span className="flex-1">
-                            <span className="block font-semibold">{sv.name}</span>
-                          </span>
-                          <span className={`grid h-5 w-5 shrink-0 place-items-center border rounded-md ${on ? 'border-graphite bg-graphite text-lemon' : 'border-graphite/40 bg-paper'}`} aria-hidden="true">
-                            {on && <Check className="h-3.5 w-3.5" strokeWidth={3} />}
-                          </span>
-                        </label>
-                      );
-                    })}
-                  </div>
-                  <Err id="services-err" msg={errors.services} />
-                </fieldset>
-                <Choice name="propertyType" legend="Property type" options={PROPERTY_TYPES} value={d.propertyType} onChange={set('propertyType')} error={errors.propertyType} />
-              </>
-            )}
+            <div className="mt-10">
+              <h2 id="step-title" ref={headingRef} tabIndex={-1} className="text-[2rem] outline-none sm:text-[2.5rem]">
+                {STEPS[step].title}
+              </h2>
 
-            {step === 1 && (
-              <>
-                <Text id="address" label="Property address" autoComplete="street-address" placeholder="Street, city, ZIP" value={d.address} onChange={setInput('address')} error={errors.address} />
-                <Choice name="lotSize" legend="Approximate lot size" options={LOT_SIZES} value={d.lotSize} onChange={set('lotSize')} error={errors.lotSize} cols="grid-cols-2 sm:grid-cols-3" />
-                <Choice name="condition" legend="How would you describe it today?" options={CONDITIONS} value={d.condition} onChange={set('condition')} error={errors.condition} cols="sm:grid-cols-3" />
-                <div className="grid gap-8 sm:grid-cols-3">
-                  <Choice name="slopes" legend="Steep slopes?" hint="optional" options={['Yes', 'No']} value={d.slopes} onChange={set('slopes')} cols="grid-cols-2" />
-                  <Choice name="gate" legend="Gate 48″ or wider?" hint="optional" options={['Yes', 'No']} value={d.gate} onChange={set('gate')} cols="grid-cols-2" />
-                  <Choice name="pets" legend="Pets in the yard?" hint="optional" options={['Yes', 'No']} value={d.pets} onChange={set('pets')} cols="grid-cols-2" />
+              {errorList.length > 1 && (
+                <div role="alert" className="mt-6 border-l-4 border-alert bg-chalk p-4 text-alert">
+                  <p className="font-semibold">Please fix {errorList.length} things before continuing:</p>
+                  <ul className="mt-2 list-inside list-disc text-[0.95rem]">
+                    {errorList.map(([k, v]) => (
+                      <li key={k}>
+                        <a href={`#${k}`} onClick={(e) => { e.preventDefault(); (document.getElementById(k) || document.querySelector(`[name="${k}"]`))?.focus(); }} className="underline">
+                          {v}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              </>
-            )}
+              )}
 
-            {step === 2 && (
-              <>
-                {!needsDetails && (
-                  <p className="border-l-2 border-graphite pl-5 text-graphite/80">
-                    Nothing extra needed for the services you chose. Continue to pick a time, or add anything useful in the notes at the end.
+              <div className="mt-8 space-y-8">
+                {step === 0 && (
+                  <>
+                    <div className="grid gap-5 sm:grid-cols-[1fr_10rem]">
+                      <Field id="street" label="Street address" error={errors.street}>
+                        <input {...fieldAria('street', errors.street)} className="field" autoComplete="street-address" value={d.street} onChange={onInput('street')} />
+                      </Field>
+                      <Field id="zip" label="ZIP code" error={errors.zip}>
+                        <input {...fieldAria('zip', errors.zip)} className="field" inputMode="numeric" maxLength={5} autoComplete="postal-code" value={d.zip} onChange={onInput('zip')} />
+                      </Field>
+                    </div>
+                    <Choices name="propertyType" legend="Type of property" options={OPTIONS.propertyType} value={d.propertyType} onChange={set('propertyType')} error={errors.propertyType} />
+                    <Choices name="lotSize" legend="Lot size, roughly" options={OPTIONS.lotSize} value={d.lotSize} onChange={set('lotSize')} error={errors.lotSize} cols="sm:grid-cols-3" />
+                  </>
+                )}
+
+                {step === 1 && (
+                  <>
+                    <Choices name="grass" legend="Grass type" options={OPTIONS.grass} value={d.grass} onChange={set('grass')} error={errors.grass} cols="grid-cols-2 sm:grid-cols-3" />
+                    <p className="-mt-4 text-sm text-moss">
+                      Not sure? Most Jacksonville lawns are St. Augustine: wide, flat blades and runners along the soil. Our{' '}
+                      <Link to="/blog/mowing-height-jacksonville-grass-types" className="link-u" target="_blank">grass guide<span className="sr-only"> (opens in a new tab)</span></Link> helps.
+                    </p>
+                    <Choices name="condition" legend="How does it look today?" options={OPTIONS.condition} value={d.condition} onChange={set('condition')} error={errors.condition} />
+                    <Choices name="access" legend="Getting into the yard" options={OPTIONS.access} value={d.access} onChange={set('access')} error={errors.access} />
+                    <Choices name="irrigation" legend="Sprinkler system" options={OPTIONS.irrigation} value={d.irrigation} onChange={set('irrigation')} error={errors.irrigation} cols="sm:grid-cols-3" />
+                    <label className="choice w-fit pr-6">
+                      <input type="checkbox" checked={d.dogs} onChange={onInput('dogs')} />
+                      <span aria-hidden="true" className={`grid h-5 w-5 shrink-0 place-items-center border-2 ${d.dogs ? 'border-flare bg-flare text-oak' : 'border-moss/60'}`}>
+                        {d.dogs && <Check className="h-3.5 w-3.5" />}
+                      </span>
+                      <span className="font-medium">Dogs use the yard</span>
+                    </label>
+                  </>
+                )}
+
+                {step === 2 && (
+                  <>
+                    <fieldset aria-describedby={errors.services ? 'services-error' : undefined}>
+                      <legend className="field-label">Services (choose any)</legend>
+                      <div className="grid gap-2.5 sm:grid-cols-2">
+                        {services.map((s, i) => {
+                          const on = d.services.includes(s.slug);
+                          return (
+                            <label key={s.slug} className="choice">
+                              <input
+                                type="checkbox"
+                                name="services"
+                                id={i === 0 ? 'services' : undefined}
+                                checked={on}
+                                onChange={() => set('services')(on ? d.services.filter((x) => x !== s.slug) : [...d.services, s.slug])}
+                              />
+                              <span aria-hidden="true" className={`grid h-5 w-5 shrink-0 place-items-center border-2 ${on ? 'border-flare bg-flare text-oak' : 'border-moss/60'}`}>
+                                {on && <Check className="h-3.5 w-3.5" />}
+                              </span>
+                              <span>
+                                <span className="block font-medium">{s.name}</span>
+                                <span className={`block text-sm ${on ? 'text-sage' : 'text-moss'}`}>{s.summary.split(',')[0]}</span>
+                              </span>
+                            </label>
+                          );
+                        })}
+                      </div>
+                      {errors.services && (
+                        <p id="services-error" className="field-error" role="alert">
+                          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" /> {errors.services}
+                        </p>
+                      )}
+                    </fieldset>
+                    {needsFrequency(d) && (
+                      <Choices name="frequency" legend="How often should we mow?" options={OPTIONS.frequency} value={d.frequency} onChange={set('frequency')} error={errors.frequency} cols="sm:grid-cols-3" />
+                    )}
+                    <Choices name="start" legend="When would you like to start?" options={OPTIONS.start} value={d.start} onChange={set('start')} error={errors.start} />
+                    <div className="grid gap-5 sm:grid-cols-2">
+                      <Field id="date" label="Preferred walk-through date" optional error={errors.date} hint="We confirm the exact time by phone.">
+                        <input {...fieldAria('date', errors.date, 'We confirm')} type="date" min={todayISO()} className="field" value={d.date} onChange={onInput('date')} />
+                      </Field>
+                      <Field id="time" label="Time of day">
+                        <select {...fieldAria('time')} className="field" value={d.time} onChange={onInput('time')}>
+                          {OPTIONS.time.map((t) => (
+                            <option key={t}>{t}</option>
+                          ))}
+                        </select>
+                      </Field>
+                    </div>
+                  </>
+                )}
+
+                {step === 3 && (
+                  <>
+                    <Field id="name" label="Your name" error={errors.name}>
+                      <input {...fieldAria('name', errors.name)} className="field" autoComplete="name" value={d.name} onChange={onInput('name')} />
+                    </Field>
+                    <div className="grid gap-5 sm:grid-cols-2">
+                      <Field id="phone" label="Mobile phone" error={errors.phone}>
+                        <input
+                          {...fieldAria('phone', errors.phone)}
+                          type="tel"
+                          className="field"
+                          autoComplete="tel"
+                          value={d.phone}
+                          onChange={(e) => set('phone')(formatPhone(e.target.value))}
+                        />
+                      </Field>
+                      <Field id="email" label="Email" error={errors.email}>
+                        <input {...fieldAria('email', errors.email)} type="email" className="field" autoComplete="email" value={d.email} onChange={onInput('email')} />
+                      </Field>
+                    </div>
+                    <Choices name="contactBy" legend="Best way to reach you" options={OPTIONS.contactBy} value={d.contactBy} onChange={set('contactBy')} cols="grid-cols-3" />
+                    <Field id="notes" label="Anything we should know?" optional hint="Gate codes, problem areas, HOA rules, the best time to call.">
+                      <textarea {...fieldAria('notes', null, true)} rows={4} className="field" value={d.notes} onChange={onInput('notes')} maxLength={1500} />
+                    </Field>
+                  </>
+                )}
+
+                {step === 4 && (
+                  <>
+                    <dl className="divide-y divide-rule-light border-y border-rule-light">
+                      {[
+                        [0, 'Property', `${d.street}, ${d.zip} · ${d.propertyType} · ${d.lotSize}`],
+                        [1, 'Lawn', `${d.grass} · ${d.condition} · ${d.access} · Sprinklers: ${d.irrigation}${d.dogs ? ' · Dogs in yard' : ''}`],
+                        [2, 'Services', `${d.services.map(serviceName).join(', ')}${needsFrequency(d) ? ` · Mowing ${d.frequency.toLowerCase()}` : ''} · ${d.start}${d.date ? ` · Walk-through near ${d.date}, ${d.time.toLowerCase()}` : ''}`],
+                        [3, 'Contact', `${d.name} · ${d.phone} · ${d.email} · Prefers ${d.contactBy.toLowerCase()}`],
+                      ].map(([i, label, value]) => (
+                        <div key={label} className="grid gap-2 py-5 sm:grid-cols-[8rem_1fr_auto] sm:gap-6">
+                          <dt className="font-display text-lg font-semibold">{label}</dt>
+                          <dd className="text-moss">{value}</dd>
+                          <dd>
+                            <button type="button" onClick={() => setStep(i)} className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold link-u">
+                              <Pencil className="h-3.5 w-3.5" aria-hidden="true" /> Edit<span className="sr-only"> {label.toLowerCase()}</span>
+                            </button>
+                          </dd>
+                        </div>
+                      ))}
+                      {d.notes && (
+                        <div className="grid gap-2 py-5 sm:grid-cols-[8rem_1fr]">
+                          <dt className="font-display text-lg font-semibold">Notes</dt>
+                          <dd className="whitespace-pre-line text-moss">{d.notes}</dd>
+                        </div>
+                      )}
+                    </dl>
+                    <div>
+                      <label className="flex cursor-pointer items-start gap-3">
+                        <input
+                          type="checkbox"
+                          id="consent"
+                          name="consent"
+                          checked={d.consent}
+                          onChange={onInput('consent')}
+                          aria-invalid={errors.consent ? 'true' : undefined}
+                          aria-describedby={errors.consent ? 'consent-error' : undefined}
+                          className="mt-1 h-5 w-5 shrink-0 accent-[#101814]"
+                        />
+                        <span>
+                          Dolel may contact me by phone, text or email about this request. See the{' '}
+                          <Link to="/privacy" className="link-u">privacy policy</Link>.
+                        </span>
+                      </label>
+                      {errors.consent && (
+                        <p id="consent-error" className="field-error" role="alert">
+                          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" /> {errors.consent}
+                        </p>
+                      )}
+                    </div>
+                  </>
+                )}
+              </div>
+
+              {submitError && (
+                <div role="alert" className="mt-8 flex items-start gap-3 border-l-4 border-alert bg-chalk p-4 text-alert">
+                  <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+                  <p>
+                    {submitError}{' '}
+                    <a href={site.phoneHref} className="font-semibold underline">
+                      {site.phoneDisplay}
+                    </a>
                   </p>
-                )}
-                {has(d, 'weekly-lawn-maintenance') && (
-                  <Choice name="frequency" legend="Lawn maintenance: how often?" options={FREQUENCIES} value={d.frequency} onChange={set('frequency')} error={errors.frequency} cols="sm:grid-cols-3" />
-                )}
-                {has(d, 'hardscape-pavers') && (
-                  <div className="space-y-6">
-                    <Choice name="hardscape" legend="Hardscape: what are you planning?" options={HARDSCAPE} value={d.hardscape} onChange={set('hardscape')} error={errors.hardscape} />
-                    <Text id="hardscapeSize" label="Approximate size" hint="optional, sq ft" type="number" inputMode="numeric" min="0" placeholder="e.g. 300" value={d.hardscapeSize} onChange={setInput('hardscapeSize')} className="max-w-xs" />
-                  </div>
-                )}
-                {has(d, 'seasonal-cleanups') && (
-                  <Choice name="cleanup" legend="Cleanup: which season?" options={CLEANUP} value={d.cleanup} onChange={set('cleanup')} error={errors.cleanup} cols="sm:grid-cols-3" />
-                )}
-                {has(d, 'bed-care-mulching') && (
-                  <Choice name="mulch" legend="Mulch preference" hint="optional" options={MULCH} value={d.mulch} onChange={set('mulch')} />
-                )}
-                {has(d, 'landscape-design-installation') && (
-                  <Choice name="budget" legend="Design & installation: budget range" options={BUDGETS} value={d.budget} onChange={set('budget')} error={errors.budget} cols="grid-cols-2 sm:grid-cols-3" />
-                )}
-              </>
-            )}
-
-            {step === 3 && (
-              <>
-                <Text id="startDate" type="date" label="Preferred start date" hint="optional" min={todayISO()} value={d.startDate} onChange={setInput('startDate')} error={errors.startDate} className="max-w-xs [color-scheme:dark]" />
-                <Choice name="window" legend="Best time for the walk-through" options={WINDOWS} value={d.window} onChange={set('window')} error={errors.window} />
-                <Choice name="hoa" legend="Will the work need HOA approval?" hint="optional" options={['Yes', 'No', 'Not sure']} value={d.hoa} onChange={set('hoa')} cols="grid-cols-3" />
-              </>
-            )}
-
-            {step === 4 && (
-              <>
-                <div className="grid gap-8 sm:grid-cols-2">
-                  <Text id="name" label="Full name" autoComplete="name" value={d.name} onChange={setInput('name')} error={errors.name} className="sm:col-span-2" />
-                  <Text id="email" type="email" label="Email" autoComplete="email" inputMode="email" value={d.email} onChange={setInput('email')} error={errors.email} />
-                  <Text id="phone" type="tel" label="Phone" autoComplete="tel" inputMode="tel" placeholder="(571) 555-0123" value={d.phone} onChange={(e) => set('phone')(formatPhone(e.target.value))} error={errors.phone} />
                 </div>
-                <Choice name="contactBy" legend="Best way to reach you" options={CONTACT_BY} value={d.contactBy} onChange={set('contactBy')} cols="sm:grid-cols-3" />
-                <div>
-                  <label htmlFor="notes" className="field-label">
-                    Anything else? <span className="ml-2 normal-case tracking-normal text-stone/80">optional</span>
-                  </label>
-                  <textarea id="notes" rows={4} className="field resize-y" placeholder="Gate codes, problem areas, what you would love the yard to be…" value={d.notes} onChange={setInput('notes')} maxLength={2000} />
-                </div>
-                <div>
-                  <label className="flex cursor-pointer items-start gap-3">
-                    <input type="checkbox" checked={d.consent} onChange={setInput('consent')} className="mt-1 h-5 w-5 shrink-0 accent-[#2C2D2A]" aria-invalid={errors.consent ? 'true' : undefined} aria-describedby={errors.consent ? 'consent-err' : undefined} />
-                    <span className="text-sm text-graphite/80">
-                      Supernova may contact me about this estimate. My details are used only for that, as set out in the <Link to="/privacy" className="link-u">privacy policy</Link>.
-                    </span>
-                  </label>
-                  <Err id="consent-err" msg={errors.consent} />
-                </div>
-              </>
-            )}
-          </div>
+              )}
 
-          {status === 'error' && (
-            <div role="alert" className="mt-8 flex gap-3 rounded-2xl border border-rust/40 bg-rust/5 p-4 text-sm">
-              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-rust" aria-hidden="true" />
-              <p>
-                {serverError} <a href={site.phoneHref} className="link-u whitespace-nowrap">{site.phoneDisplay}</a>
+              <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-rule-light pt-8">
+                {step > 0 ? (
+                  <button type="button" onClick={back} disabled={sending} className="btn-ghost disabled:opacity-50">
+                    <ArrowLeft aria-hidden="true" /> Back
+                  </button>
+                ) : (
+                  <a href={site.phoneHref} className="btn-ghost">
+                    <Phone aria-hidden="true" /> Or call us
+                  </a>
+                )}
+                <button type="submit" disabled={sending} className="btn-oak min-w-[12rem] disabled:cursor-wait">
+                  {sending ? (
+                    <>
+                      <Loader2 className="animate-spin" aria-hidden="true" /> Sending…
+                    </>
+                  ) : step === STEPS.length - 1 ? (
+                    <>
+                      Send my request <ArrowRight className="arrow" aria-hidden="true" />
+                    </>
+                  ) : (
+                    <>
+                      Continue <ArrowRight className="arrow" aria-hidden="true" />
+                    </>
+                  )}
+                </button>
+              </div>
+              <p className="mt-4 min-h-[1.5rem] text-right text-sm text-moss" aria-live="polite">
+                {sending && (slow ? 'Still sending. This can take a moment; please keep this page open.' : 'Sending your request…')}
               </p>
             </div>
-          )}
-          {Object.values(errors).some(Boolean) && (
-            <p role="alert" className="mt-8 text-sm text-rust">Please fix the highlighted fields to continue.</p>
-          )}
+          </form>
 
-          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8">
-            {step > 0 ? (
-              <button type="button" onClick={back} className="btn-ghost" disabled={status === 'sending'}>
-                <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back
-              </button>
-            ) : (
-              <span />
-            )}
-            {step < STEPS.length - 1 ? (
-              <button type="submit" className="btn-lemon">
-                Continue to {STEPS[step + 1].title.toLowerCase()} <ArrowRight className="arrow h-4 w-4" aria-hidden="true" />
-              </button>
-            ) : (
-              <button type="submit" className="btn-lemon disabled:cursor-wait disabled:opacity-80" disabled={status === 'sending'} aria-busy={status === 'sending'}>
-                {status === 'sending' ? <Loading>Sending request…</Loading> : <>Send estimate request <ArrowRight className="arrow h-4 w-4" aria-hidden="true" /></>}
-              </button>
-            )}
-          </div>
-          {slow && (
-            <p className="mt-4 text-sm text-stone" role="status">
-              Still working. Our server can take up to a minute to wake up; please keep this page open.
-            </p>
-          )}
-        </form>
-
-        <aside className="lg:col-span-4 lg:col-start-9" aria-label="Request summary">
-          <div className="space-y-4 lg:sticky lg:top-28">
-            <Summary d={d} step={step} />
-            <a href={site.phoneHref} className="flex items-center gap-4 rounded-card border border-line p-5 hover:border-graphite">
-              <Phone className="h-5 w-5 text-graphite" aria-hidden="true" />
-              <span className="text-sm">
-                <span className="block text-stone">Prefer to talk it through?</span>
-                <span className="font-semibold">{site.phoneDisplay}</span>
-              </span>
-            </a>
-          </div>
-        </aside>
+          <aside aria-label="Request summary" className="lg:col-span-4">
+            <div className="lg:sticky lg:top-32">
+              <Summary d={d} step={step} />
+            </div>
+          </aside>
+        </div>
       </div>
     </>
   );

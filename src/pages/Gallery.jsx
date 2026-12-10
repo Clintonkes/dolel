@@ -1,78 +1,99 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { Expand } from 'lucide-react';
 import Seo from '@/components/Seo';
 import Img from '@/components/Img';
 import Lightbox from '@/components/Lightbox';
-import { PageHead } from '@/components/ui';
+import { CtaPanel, PageHeader } from '@/components/ui';
 import { gallery, galleryCategories } from '@/data/content';
 
 export default function Gallery() {
   const [filter, setFilter] = useState('All');
   const [open, setOpen] = useState(null);
   const items = useMemo(() => (filter === 'All' ? gallery : gallery.filter((g) => g.category === filter)), [filter]);
-  const count = (c) => (c === 'All' ? gallery.length : gallery.filter((g) => g.category === c).length);
+  const close = useCallback(() => setOpen(null), []);
 
   return (
     <>
       <Seo
-        title="Our Work: Lawns, Beds & Hardscape Gallery"
-        description="Photos of lawn care, planting, paver walkways, hedge shaping and seasonal cleanups from Supernova LLC, a landscaping company in Gainesville, VA."
+        title="Our Work: Lawn Care Gallery"
+        description="Photos of mowing, edging, hedge trimming, mulch beds, sod installation and irrigation work of the kind Dolel LLC does across Jacksonville. Filter by service and view full size."
       />
-      <PageHead
-        label="Gallery"
-        title="The finish, up close."
-        intro="Stripe lines, spade edges, paver joints and hedge faces. Filter by type of work and open any photo for a closer look."
-      >
-        <p className="max-w-xs text-sm text-stone lg:text-right">Representative photography for now. Supernova project photos will replace these as the portfolio is shot.</p>
-      </PageHead>
+      <PageHeader
+        eyebrow="Gallery"
+        title={
+          <>
+            Look closely. <span className="text-flare">That’s the point.</span>
+          </>
+        }
+        lede="Stripes, edges, beds and turf, filed by the kind of work. Tap any photo to see it full size."
+      />
 
-      <section aria-label="Photo gallery" className="py-12 sm:py-16">
-        <div className="frame">
-          <div role="group" aria-label="Filter photos by type of work" className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:px-0">
-            {galleryCategories.map((c) => (
-              <button
-                key={c}
-                type="button"
-                aria-pressed={filter === c}
-                onClick={() => setFilter(c)}
-                className={`flex shrink-0 items-center gap-2 rounded-full border px-4 py-2.5 text-[0.9rem] font-medium transition-colors ${
-                  filter === c ? 'border-lemon bg-lemon text-graphite' : 'border-line bg-ash-2 hover:border-graphite'
-                }`}
-              >
-                {c}
-                <span className={`text-[0.7rem] ${filter === c ? 'text-graphite/70' : 'text-stone'}`}>{count(c)}</span>
-              </button>
-            ))}
-          </div>
-          <p className="sr-only" aria-live="polite">
-            Showing {items.length} photos{filter !== 'All' ? ` in ${filter}` : ''}.
-          </p>
-
-          <ul className="mt-10 columns-1 gap-4 sm:columns-2 lg:columns-3">
-            {items.map((g, i) => (
-              <li key={g.id} className="mb-4 break-inside-avoid">
+      <section aria-labelledby="gallery-grid" className="frame py-14 sm:py-20">
+        <h2 id="gallery-grid" className="sr-only">
+          Photos
+        </h2>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div role="group" aria-label="Filter photos by type of work" className="flex flex-wrap gap-2">
+            {galleryCategories.map((c) => {
+              const count = c === 'All' ? gallery.length : gallery.filter((g) => g.category === c).length;
+              const on = filter === c;
+              return (
                 <button
+                  key={c}
                   type="button"
-                  onClick={() => setOpen(i)}
-                  className="group relative block w-full overflow-hidden rounded-card text-left"
-                  aria-label={`Open photo: ${g.title}`}
+                  aria-pressed={on}
+                  onClick={() => setFilter(c)}
+                  className={`cut inline-flex min-h-[44px] items-center gap-2 px-4 text-[0.95rem] font-semibold transition-colors ${on ? 'text-oak' : 'text-shell hover:text-flare'}`}
+                  style={{ '--cut': '8px', '--c': on ? '#FF6B2C' : '#1E2B24' }}
                 >
-                  <Img src={g.src} alt={g.alt} sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 100vw" className={`w-full transition-transform duration-700 group-hover:scale-[1.04] ${g.h > g.w ? 'aspect-[3/4]' : 'aspect-[3/2]'}`} />
-                  <span className="absolute inset-x-3 bottom-3 flex flex-col justify-end rounded-2xl bg-paper/95 p-4 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100">
-                    <span className="label-plain text-stone">{g.category}</span>
-                    <span className="mt-1 font-display text-xl">{g.title}</span>
+                  {c}
+                  <span className={`text-xs ${on ? 'text-oak/70' : 'text-sage'}`}>{count}</span>
+                </button>
+              );
+            })}
+          </div>
+          <p className="text-sm text-sage" aria-live="polite">
+            Showing {items.length} {items.length === 1 ? 'photo' : 'photos'}
+            {filter !== 'All' && ` of ${filter.toLowerCase()}`}
+          </p>
+        </div>
+
+        <ul className="mt-10 columns-1 gap-4 sm:columns-2 lg:columns-3">
+          {items.map((g, i) => (
+            <li key={g.src} className="mb-4 break-inside-avoid">
+              <button
+                type="button"
+                onClick={() => setOpen(i)}
+                className="group relative block w-full overflow-hidden text-left"
+                aria-label={`View full size: ${g.caption}`}
+              >
+                <Img
+                  src={g.src}
+                  alt={g.alt}
+                  sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 100vw"
+                  className={`w-full transition-transform duration-700 group-hover:scale-[1.04] ${g.tall ? 'aspect-[3/4]' : 'aspect-[4/3]'}`}
+                />
+                <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-oak/90 via-oak/40 to-transparent p-4 pt-16">
+                  <span>
+                    <span className="block text-xs font-semibold uppercase tracking-[0.1em] text-flare-soft">{g.category}</span>
+                    <span className="mt-1 block font-display text-lg font-semibold leading-tight">{g.caption}</span>
                   </span>
-                  <span className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full bg-paper/90 text-graphite opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true">
+                  <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center bg-flare text-oak opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                     <Expand className="h-4 w-4" />
                   </span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 text-sm text-sage">
+          Representative photography from Pexels. <span className="ph ml-1">Replace with Dolel job photos</span>
+        </p>
       </section>
 
-      {open !== null && <Lightbox items={items} index={open} onIndex={setOpen} onClose={() => setOpen(null)} />}
+      {open !== null && <Lightbox items={items} index={open} onClose={close} onIndex={setOpen} />}
+
+      <CtaPanel title="Want your yard in here?" body="Book a free walk-through and we will tell you exactly what it would take." />
     </>
   );
 }

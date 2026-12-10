@@ -19,11 +19,11 @@ from email_service import (
     booking_status_html, contact_confirmation_html, contact_admin_notification_html,
 )
 
-app = FastAPI(title="Supernova LLC API", version="1.0.0")
+app = FastAPI(title="Dolel LLC API", version="1.0.0")
 
 # Business inbox for new-request notifications and the admin login.
 # No default: set ADMIN_EMAIL in the environment.
-ADMIN_EMAIL = os.getenv("ADMIN_EMAIL", "supernovaxl@proton.me")
+ADMIN_EMAIL = os.getenv("ADMIN_EMAIL", "dolelllc@proton.me")
 
 origins = [
     "http://localhost:5173",
@@ -37,8 +37,8 @@ origins = [
     # origin has no path, so this one entry covers it).
     "https://clintonkes.github.io",
     # Custom domain.
-    "https://supernovacare.org",
-    "https://www.supernovacare.org",
+    "https://dolelllc.com",
+    "https://www.dolelllc.com",
 ]
 render_url = os.getenv("RENDER_EXTERNAL_URL")
 if render_url:
@@ -97,7 +97,7 @@ def _seed_admin():
 def _generate_reference():
     ts = str(int(time.time()))[-6:]
     rand = "".join(random.choices(string.digits, k=3))
-    return f"SNV{ts}{rand}"
+    return f"DLL{ts}{rand}"
 
 
 # ── Public Endpoints ──────────────────────────────────────────────
@@ -133,7 +133,7 @@ def create_booking(data: BookingCreate, background_tasks: BackgroundTasks, db: S
     background_tasks.add_task(
         send_email,
         to_email=data.email,
-        subject=f"Your Supernova estimate request {reference}",
+        subject=f"Your Dolel quote request {reference}",
         html_body=booking_confirmation_html(
             name=data.name,
             reference=reference,
@@ -173,7 +173,7 @@ def create_contact(data: ContactCreate, background_tasks: BackgroundTasks, db: S
     background_tasks.add_task(
         send_email,
         to_email=data.email,
-        subject="Thank you for contacting Supernova",
+        subject="Thank you for contacting Dolel",
         html_body=contact_confirmation_html(
             name=data.name,
             subject=data.subject,
@@ -246,7 +246,7 @@ def update_booking_status(
     background_tasks.add_task(
         send_email,
         to_email=booking.email,
-        subject=f"Supernova service update: {booking.reference}",
+        subject=f"Dolel service update: {booking.reference}",
         html_body=booking_status_html(
             name=booking.name,
             reference=booking.reference,

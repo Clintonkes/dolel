@@ -1,120 +1,136 @@
 /**
- * Supernova LLC: single source of truth.
+ * Dolel LLC: single source of truth.
  * Business details, brand colours, fonts, navigation and form settings all
- * live here. tailwind.config.js and vite.config.js import this file as well,
- * so a change here flows through the whole site (plus sitemap and JSON-LD) on
- * the next build. Keep this file free of imports: Node loads it at build time.
+ * live here. tailwind.config.js and vite.config.js import this file too, so a
+ * change here flows through the whole site (plus sitemap and JSON-LD) on the
+ * next build. Keep this file free of imports: Node loads it at build time.
+ *
+ * Anything marked `placeholder: true` or written in [brackets] must be
+ * confirmed by the owner before launch.
  */
 
 export const site = {
-  name: 'Supernova LLC',
-  shortName: 'Supernova',
-  legalName: 'Supernova LLC',
-  industry: 'Lawn care & landscaping',
-  tagline: 'Grounds kept to an estate standard',
-  promise: 'Lawns, beds and stonework kept with the care of a private estate.',
+  name: 'Dolel LLC',
+  shortName: 'Dolel',
+  legalName: 'Dolel LLC',
+  industry: 'Lawn care',
+  tagline: 'Lawn care for Jacksonville’s Westside',
+  promise: 'Sharp edges, clean beds and the same crew on your lawn every visit.',
   description:
-    'Supernova LLC is a lawn care and landscaping company in Gainesville, Virginia: weekly lawn maintenance, landscape design and installation, bed care and mulching, hardscape and paver work, hedge shaping, seasonal cleanups and commercial grounds care across western Prince William County.',
+    'Dolel LLC is a lawn care company on Harlow Blvd in Jacksonville, Florida: mowing and edging, shrub and hedge trimming, mulch and bed care, sod installation, yard and storm cleanup and irrigation checks for homes and small commercial properties across the Westside and nearby neighborhoods.',
 
-  phone: '+1 (571) 247-5677',
-  phoneDisplay: '(571) 247-5677',
-  phoneHref: 'tel:+15712475677',
+  phone: '+1 (904) 520-1018',
+  phoneDisplay: '(904) 520-1018',
+  phoneHref: 'tel:+19045201018',
 
-  email: 'supernovaxl@proton.me',
+  email: 'dolelllc@proton.me',
   get emailHref() {
     return `mailto:${this.email}`;
   },
 
   address: {
-    street: '7501 Godfrey St Apt 301',
-    city: 'Gainesville',
-    region: 'VA',
-    postal: '20155-4804',
+    street: '4817 Harlow Blvd',
+    city: 'Jacksonville',
+    region: 'FL',
+    postal: '32210',
     country: 'US',
-    county: 'Prince William County',
+    county: 'Duval County',
   },
-  // Approximate centre of Gainesville, VA 20155. Used for JSON-LD geo only.
-  geo: { lat: 38.7957, lng: -77.6139 },
+  // Approximate position of Harlow Blvd, Jacksonville 32210. JSON-LD only.
+  geo: { lat: 30.2697, lng: -81.7564 },
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=4817+Harlow+Blvd+Jacksonville+FL+32210',
   timeZone: 'America/New_York',
 
+  /** Office and phone hours. Placeholder schedule: owner to confirm. */
   hours: [
-    { label: 'Monday – Friday', short: 'Mon–Fri', days: ['Mo', 'Tu', 'We', 'Th', 'Fr'], open: '08:00', close: '18:00', value: '8:00 am – 6:00 pm' },
-    { label: 'Saturday', short: 'Sat', days: ['Sa'], open: '09:00', close: '14:00', value: '9:00 am – 2:00 pm' },
+    { label: 'Monday – Friday', short: 'Mon–Fri', days: ['Mo', 'Tu', 'We', 'Th', 'Fr'], open: '07:00', close: '18:00', value: '7:00 am – 6:00 pm' },
+    { label: 'Saturday', short: 'Sat', days: ['Sa'], open: '08:00', close: '13:00', value: '8:00 am – 1:00 pm' },
     { label: 'Sunday', short: 'Sun', days: ['Su'], open: null, close: null, value: 'Closed' },
   ],
+  hoursPlaceholder: true,
 
   /**
-   * Service area. Distances are approximate road miles from Gainesville.
-   * ring 1 = weekly routes, ring 2 = weekly routes on set days, ring 3 = projects.
+   * Service area. Miles are approximate road miles from Harlow Blvd.
+   * ring 1 = weekly routes every weekday, ring 2 = set route days,
+   * ring 3 = projects and cleanups by arrangement.
    */
   serviceArea: [
-    { name: 'Gainesville', slug: 'gainesville', miles: 0, ring: 1, note: 'Home base. Maintenance crews are on Gainesville streets every weekday.' },
-    { name: 'Haymarket', slug: 'haymarket', miles: 4, ring: 1, note: 'Weekly routes, HOA communities and larger lots off Route 15.' },
-    { name: 'Linton Hall', slug: 'linton-hall', miles: 5, ring: 1, note: 'Weekly maintenance, bed care and paver patios.' },
-    { name: 'Bristow', slug: 'bristow', miles: 7, ring: 1, note: 'Weekly maintenance and landscape installs in newer neighborhoods.' },
-    { name: 'Catharpin', slug: 'catharpin', miles: 6, ring: 2, note: 'Acreage mowing, fence-line trimming and seasonal cleanups.' },
-    { name: 'Manassas', slug: 'manassas', miles: 9, ring: 2, note: 'Residential and commercial grounds on scheduled route days.' },
-    { name: 'Nokesville', slug: 'nokesville', miles: 11, ring: 2, note: 'Larger properties, hedges and fall leaf removal.' },
-    { name: 'Centreville', slug: 'centreville', miles: 12, ring: 2, note: 'Maintenance routes and commercial frontages.' },
-    { name: 'Warrenton', slug: 'warrenton', miles: 14, ring: 3, note: 'Design-build projects, hardscape and estate cleanups by arrangement.' },
-    { name: 'Chantilly', slug: 'chantilly', miles: 17, ring: 3, note: 'Commercial grounds contracts and landscape projects.' },
+    { name: 'Cedar Hills', slug: 'cedar-hills', miles: 1, ring: 1, note: 'Our own streets. Crews pass through every working day.' },
+    { name: 'Lakeshore', slug: 'lakeshore', miles: 3, ring: 1, note: 'Weekly mowing, edging and hedge work on mature lots.' },
+    { name: 'Venetia', slug: 'venetia', miles: 4, ring: 1, note: 'Riverfront yards, big oaks and shaded St. Augustine.' },
+    { name: 'Ortega', slug: 'ortega', miles: 4, ring: 1, note: 'Full-grounds care for larger historic properties.' },
+    { name: 'Murray Hill', slug: 'murray-hill', miles: 5, ring: 2, note: 'Compact lots, tight gates and careful bed work.' },
+    { name: 'Avondale', slug: 'avondale', miles: 6, ring: 2, note: 'Hedges, boxwood borders and weekly maintenance.' },
+    { name: 'Argyle Forest', slug: 'argyle-forest', miles: 7, ring: 2, note: 'HOA-standard mowing and seasonal mulch.' },
+    { name: 'Riverside', slug: 'riverside', miles: 7, ring: 2, note: 'Small yards, alley access and shrub shaping.' },
+    { name: 'Orange Park', slug: 'orange-park', miles: 9, ring: 3, note: 'Sod installs, cleanups and set-day routes by arrangement.' },
+    { name: 'San Marco', slug: 'san-marco', miles: 9, ring: 3, note: 'Bed renovations, sod and one-time cleanups.' },
+    { name: 'Oakleaf Plantation', slug: 'oakleaf-plantation', miles: 12, ring: 3, note: 'Sod, mulch refreshes and storm cleanup projects.' },
+    { name: 'Mandarin', slug: 'mandarin', miles: 13, ring: 3, note: 'Projects and cleanups booked in advance.' },
   ],
 
   announcement: {
-    text: 'Fall aeration, overseeding and leaf removal routes are filling for Gainesville and Haymarket.',
-    linkLabel: 'Reserve a slot',
+    id: 'routes-open-v1',
+    text: 'Now booking weekly and every-other-week mowing routes across the Westside.',
+    linkLabel: 'Get a quote',
     href: '/quote',
   },
 
-  /** Brand palette: white, ash, graphite and lemon. Tailwind utilities use these names. */
+  /** Brand palette. Tailwind utilities use these names (bg-oak, text-flare…). */
   colors: {
-    paper: '#FFFFFF', // white canvas
-    ash: '#ECEBE6', // warm ash surface
-    graphite: '#2C2D2A', // charcoal ash: text and dark panels
-    stone: '#6B6A64', // muted ash text (AA on white and ash)
-    lemon: '#F5E04A', // the bold accent
+    oak: '#101814', // night oak: page background, dark panels
+    fern: '#1E2B24', // raised dark surface
+    shell: '#F2ECE1', // coquina shell: light sections and text on dark
+    sage: '#9DA894', // muted text on dark (AA on oak and fern)
+    flare: '#FF6B2C', // the bold accent: late Florida sun
   },
 
   fonts: {
-    display: 'Fraunces',
-    body: 'Plus Jakarta Sans',
+    display: 'Bricolage Grotesque',
+    body: 'Instrument Sans',
     googleHref:
-      'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap',
+      'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&display=swap',
   },
 
-  /** Primary navigation (overlay menu, numbered). */
+  /** Main links shown inside the floating pill on desktop. */
   nav: [
-    { label: 'Services', href: '/services', note: 'Seven disciplines, one crew' },
-    { label: 'Our work', href: '/gallery', note: 'Lawns, beds and stone' },
-    { label: 'Pricing', href: '/pricing', note: 'How quotes are built' },
-    { label: 'Service areas', href: '/service-areas', note: 'Western Prince William and beyond' },
-    { label: 'About', href: '/about', note: 'Who looks after your grounds' },
-    { label: 'Journal', href: '/blog', note: 'Seasonal notes for Virginia yards' },
-    { label: 'Contact', href: '/contact', note: 'Ask a question' },
+    { label: 'Services', href: '/services' },
+    { label: 'Pricing', href: '/pricing' },
+    { label: 'Our work', href: '/gallery' },
+    { label: 'Areas', href: '/service-areas' },
+    { label: 'About', href: '/about' },
+  ],
+  /** Secondary links, under "More" on desktop and listed in the mobile menu. */
+  navMore: [
+    { label: 'Reviews', href: '/testimonials' },
+    { label: 'FAQ', href: '/faq' },
+    { label: 'Lawn notes', href: '/blog' },
+    { label: 'Contact', href: '/contact' },
   ],
 
   footerNav: [
     {
-      heading: 'Company',
-      links: [
-        { label: 'About Supernova', href: '/about' },
-        { label: 'Our work', href: '/gallery' },
-        { label: 'Journal', href: '/blog' },
-      ],
-    },
-    {
-      heading: 'Grounds care',
+      heading: 'Lawn care',
       links: [
         { label: 'All services', href: '/services' },
         { label: 'Pricing', href: '/pricing' },
         { label: 'Service areas', href: '/service-areas' },
-        { label: 'FAQ', href: '/faq' },
+        { label: 'Get a quote', href: '/quote' },
       ],
     },
     {
-      heading: 'Start here',
+      heading: 'Company',
       links: [
-        { label: 'Request an estimate', href: '/quote' },
+        { label: 'About Dolel', href: '/about' },
+        { label: 'Our work', href: '/gallery' },
+        { label: 'Reviews', href: '/testimonials' },
+        { label: 'Lawn notes', href: '/blog' },
+      ],
+    },
+    {
+      heading: 'Help',
+      links: [
+        { label: 'FAQ', href: '/faq' },
         { label: 'Contact', href: '/contact' },
         { label: 'Privacy policy', href: '/privacy' },
         { label: 'Terms of service', href: '/terms' },
@@ -122,61 +138,75 @@ export const site = {
     },
   ],
 
+  /** Social profiles. Leave url empty until the profile exists. */
+  socials: [
+    { label: 'Facebook', icon: 'facebook', url: '' },
+    { label: 'Instagram', icon: 'instagram', url: '' },
+    { label: 'Nextdoor', icon: 'home', url: '' },
+  ],
+
   formSettings: {
     /**
-     * Base URL of the FastAPI backend in backend/. Leave empty here and set
-     * VITE_API_URL at build time; that value takes precedence. When neither
-     * is set, submitForm() runs as a placeholder and resolves successfully.
+     * Optional backend base URL. VITE_API_URL at build time takes precedence.
+     * When neither is set, submitForm() is a placeholder that waits briefly
+     * and resolves, so visitors always see the success screen.
      */
     apiUrl: '',
     endpoints: { quote: '/api/bookings', contact: '/api/contacts' },
-    timeoutMs: 75000,
-    // Render's free tier can take a while to wake; tell the visitor after this long.
+    timeoutMs: 60000,
     slowNoticeMs: 6000,
     minMessageLength: 15,
-    referencePrefix: 'SNV',
-    replyPromise: 'Every message is read by a person at Supernova and answered within one business day.',
+    referencePrefix: 'DLL',
+    replyPromise: 'A real person at Dolel reads every message and replies within one business day.',
+    quoteReplyPromise: 'We call or text within one business day to set up a free walk-through.',
   },
 
-  /** Trust signals. Everything marked placeholder must be confirmed by the owner. */
+  /** Trust signals. Every item is a placeholder until the owner confirms it. */
   trust: [
-    { key: 'insured', label: 'Licensed & insured', detail: 'Certificate of insurance on request', placeholder: true },
-    { key: 'guarantee', label: 'Workmanship guarantee', detail: 'Owner to confirm terms', placeholder: true },
-    { key: 'years', label: '[X] years in Prince William', detail: 'Owner to confirm', placeholder: true },
-    { key: 'stars', label: '[X.X] ★ client rating', detail: 'Link verified reviews', placeholder: true },
+    { key: 'insured', label: 'Licensed & insured', detail: '[Owner to confirm policy and license numbers]', placeholder: true },
+    { key: 'guarantee', label: 'Re-cut guarantee', detail: '[Owner to confirm terms]', placeholder: true },
+    { key: 'years', label: '[X] years on the Westside', detail: '[Owner to confirm]', placeholder: true },
+    { key: 'stars', label: '[X.X] ★ average rating', detail: '[Link verified reviews]', placeholder: true },
   ],
 
   deploy: {
     // GitHub Pages project path. The router and public/404.html use this so
-    // one build works on https://clintonkes.github.io/supernova/ and at the
-    // root of a custom domain.
-    repoBase: 'supernova',
-    githubUrl: 'https://clintonkes.github.io/supernova',
-    // Custom domain. Canonical URLs, Open Graph, sitemap and CNAME use it;
-    // the CUSTOM_DOMAIN repo variable overrides it at build.
-    domain: 'https://supernovacare.org',
+    // one build works at https://clintonkes.github.io/dolel/ and at the root
+    // of the custom domain.
+    repoBase: 'dolel',
+    githubUrl: 'https://clintonkes.github.io/dolel',
+    // Canonical URLs, Open Graph, sitemap and CNAME use this; the
+    // CUSTOM_DOMAIN repo variable overrides it at build.
+    domain: 'https://dolelllc.com',
   },
 };
+
+/** Service slugs, shared with src/data/services.js and the sitemap. */
+export const serviceSlugs = [
+  'mowing-edging',
+  'shrub-hedge-trimming',
+  'mulch-bed-care',
+  'sod-installation',
+  'yard-storm-cleanup',
+  'irrigation-checks',
+];
+
+/** Blog post slugs, shared with src/data/content.js and the sitemap. */
+export const postSlugs = ['mowing-height-jacksonville-grass-types', 'watering-days-jacksonville-lawns'];
 
 /** Every public route, used by the sitemap generator in vite.config.js. */
 export const routes = [
   '/',
   '/about',
   '/services',
-  '/services/weekly-lawn-maintenance',
-  '/services/landscape-design-installation',
-  '/services/bed-care-mulching',
-  '/services/hardscape-pavers',
-  '/services/hedge-shrub-shaping',
-  '/services/seasonal-cleanups',
-  '/services/commercial-grounds',
+  ...serviceSlugs.map((s) => `/services/${s}`),
   '/pricing',
   '/gallery',
   '/service-areas',
+  '/testimonials',
   '/faq',
   '/blog',
-  '/blog/aerate-overseed-tall-fescue-northern-virginia',
-  '/blog/mulch-depth-timing-volcano-problem',
+  ...postSlugs.map((s) => `/blog/${s}`),
   '/quote',
   '/contact',
   '/privacy',

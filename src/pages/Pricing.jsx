@@ -1,117 +1,190 @@
-import { Link } from 'react-router-dom';
-import { Check, Minus } from 'lucide-react';
+import { Check, DoorOpen, Gauge, Minus, Ruler, Sprout, TreePalm } from 'lucide-react';
 import Seo from '@/components/Seo';
-import { Arrow, PageHead, Reveal } from '@/components/ui';
-import { planRows, plans, pricingFactors, projectPricing } from '@/data/content';
+import { CtaPanel, Eyebrow, PageHeader, Ph, Reveal } from '@/components/ui';
+
+const factors = [
+  { icon: Ruler, title: 'Mowable area', body: 'Measured at the walk-through, not guessed from a satellite photo. Beds, drives and the house footprint come off.' },
+  { icon: Sprout, title: 'Grass type', body: 'Zoysia and Bermuda are cut lower and need more passes than tall St. Augustine or Bahia.' },
+  { icon: TreePalm, title: 'Obstacles', body: 'Trees, palms, beds, play sets and AC units all need trimming around by hand.' },
+  { icon: DoorOpen, title: 'Access', body: 'A gate a mower fits through is faster than one that means push-mowing the backyard.' },
+  { icon: Gauge, title: 'Frequency', body: 'Weekly cuts are lighter work per visit than letting the lawn grow for two weeks.' },
+];
+
+const plans = [
+  { key: 'biweekly', name: 'Every other week', note: 'Smaller or slower lawns' },
+  { key: 'weekly', name: 'Weekly', note: 'Most Westside lawns, March to November', featured: true },
+  { key: 'grounds', name: 'Full grounds', note: 'Lawn, hedges and beds on one plan' },
+];
+
+const rows = [
+  { label: 'Visit frequency', values: { biweekly: 'Every 14 days', weekly: 'Every 7 days in season', grounds: 'Weekly lawn, monthly detail' } },
+  { label: 'Mowing at the right height for your grass', values: { biweekly: true, weekly: true, grounds: true } },
+  { label: 'Edging of drives, walks and curbs', values: { biweekly: true, weekly: true, grounds: true } },
+  { label: 'String trimming and blow-off', values: { biweekly: true, weekly: true, grounds: true } },
+  { label: 'Fixed route day and text the evening before', values: { biweekly: true, weekly: true, grounds: true } },
+  { label: 'Hedge and shrub trimming', values: { biweekly: false, weekly: 'Add-on', grounds: 'Every 4–8 weeks' } },
+  { label: 'Bed weeding', values: { biweekly: false, weekly: 'Add-on', grounds: 'Monthly' } },
+  { label: 'Mulch or pine straw refresh', values: { biweekly: false, weekly: 'Add-on', grounds: 'Once a year included' } },
+  { label: 'Irrigation check at each time change', values: { biweekly: false, weekly: 'Add-on', grounds: true } },
+  { label: 'Price', values: { biweekly: 'Flat per visit', weekly: 'Flat per visit', grounds: 'Flat monthly' } },
+];
 
 function Cell({ v }) {
-  if (v === true) return <><Check className="mx-auto h-5 w-5 text-graphite" aria-hidden="true" /><span className="sr-only">Included</span></>;
-  if (v === false) return <><Minus className="mx-auto h-4 w-4 text-stone/60" aria-hidden="true" /><span className="sr-only">Not included</span></>;
-  return <span className="text-sm text-graphite/85">{v}</span>;
+  if (v === true)
+    return (
+      <span className="inline-grid h-7 w-7 place-items-center bg-oak text-flare">
+        <Check className="h-4 w-4" aria-hidden="true" />
+        <span className="sr-only">Included</span>
+      </span>
+    );
+  if (v === false)
+    return (
+      <span className="text-moss">
+        <Minus className="h-5 w-5" aria-hidden="true" />
+        <span className="sr-only">Not included</span>
+      </span>
+    );
+  return <span className="font-medium">{v}</span>;
 }
+
+const projects = [
+  { name: 'Sod installation', basis: 'Per square foot installed, including removal of old turf and grading.' },
+  { name: 'Mulch and pine straw', basis: 'Per cubic yard or bale installed, including weeding and edging the beds first.' },
+  { name: 'Yard and storm cleanup', basis: 'By crew time and haul-away loads, agreed before we start.' },
+  { name: 'Irrigation check', basis: 'Flat per visit for a typical home, plus parts for any heads or nozzles replaced.' },
+];
 
 export default function Pricing() {
   return (
     <>
       <Seo
-        title="Pricing: How Lawn Care & Landscaping Quotes Work"
-        description="How Supernova prices lawn maintenance plans and landscape projects in Gainesville, VA: what affects your quote, what each maintenance plan includes, and how projects are billed."
+        title="Lawn Care Pricing"
+        description="How Dolel LLC prices lawn care in Jacksonville: flat per-visit prices set after a free walk-through, based on mowable area, grass type, obstacles, access and frequency. Compare plans."
       />
-      <PageHead
-        label="Pricing"
-        title="No price list. A price for your property."
-        intro="Two lawns on the same street can take very different amounts of work. So we quote after a walk-through, put the price in writing, and hold it for the season."
+      <PageHeader
+        eyebrow="Pricing"
+        title={
+          <>
+            One flat price. <span className="text-flare">Set once, in writing.</span>
+          </>
+        }
+        lede="We do not quote lawns from a satellite photo. We walk the yard, measure it, and send a per-visit price that does not change week to week."
+        aside={
+          <div className="cut cut-lg p-7">
+            <p className="font-display text-xl font-semibold">Walk-throughs are free.</p>
+            <p className="mt-2 text-sage">About twenty minutes on site. No obligation, and the price arrives within one business day.</p>
+          </div>
+        }
       />
 
-      <section aria-labelledby="factors-title" className="py-16 sm:py-24">
-        <div className="frame">
-          <h2 id="factors-title" className="label text-stone">What shapes your quote</h2>
-          <ol className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-            {pricingFactors.map((f, i) => (
-              <Reveal as="li" key={f.title} delay={i * 70} className="rounded-card bg-ash-2 p-6 lg:min-h-[260px]">
-                <span className="font-display text-4xl text-graphite">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="mt-6 font-sans text-lg font-semibold">{f.title}</h3>
-                <p className="mt-2 text-[0.95rem] text-graphite/70">{f.text}</p>
-              </Reveal>
-            ))}
-          </ol>
-        </div>
+      <section aria-labelledby="factors-title" className="frame py-20 sm:py-28">
+        <Reveal className="max-w-2xl">
+          <Eyebrow>How pricing works</Eyebrow>
+          <h2 id="factors-title" className="mt-5 text-huge">
+            Five things set your price.
+          </h2>
+        </Reveal>
+        <ul className="mt-14 grid gap-px overflow-hidden bg-rule sm:grid-cols-2 lg:grid-cols-5">
+          {factors.map((f, i) => (
+            <Reveal as="li" key={f.title} delay={String(i % 3)} className="bg-oak p-7">
+              <f.icon className="h-7 w-7 text-flare" aria-hidden="true" />
+              <h3 className="mt-6 text-[1.35rem]">{f.title}</h3>
+              <p className="mt-3 text-[0.98rem] text-sage">{f.body}</p>
+            </Reveal>
+          ))}
+        </ul>
       </section>
 
-      <section aria-labelledby="plans-title" className="frame py-4">
-        <div className="rounded-[2rem] bg-ash px-5 py-12 sm:rounded-[2.5rem] sm:px-12 sm:py-16 lg:px-16">
-          <div className="grid gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <p className="label text-stone">Maintenance plans</p>
-              <h2 id="plans-title" className="mt-5 text-[clamp(2.2rem,4vw,3.6rem)]">Compare the three season plans.</h2>
+      <section aria-labelledby="compare-title" className="on-light py-20 sm:py-28">
+        <div className="frame">
+          <Reveal className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div className="max-w-2xl">
+              <Eyebrow>Compare plans</Eyebrow>
+              <h2 id="compare-title" className="mt-5 text-huge">
+                Pick a rhythm. Add what the yard needs.
+              </h2>
             </div>
-            <p className="self-end text-graphite/75 lg:col-span-5 lg:col-start-8">
-              Every plan is billed monthly for visits completed. Plan prices are set per property after the walk-through; any plan can be adjusted to fit.
-            </p>
-          </div>
+            <p className="max-w-sm text-moss">Every plan is priced per property after the walk-through. Add-ons are quoted alongside, so you see the total up front.</p>
+          </Reveal>
 
-          <div className="mt-12 overflow-x-auto">
-            <table className="w-full min-w-[640px] border-collapse text-left">
-              <caption className="sr-only">What each Supernova maintenance plan includes</caption>
+          <Reveal delay="1" className="mt-12">
+            <div className="relative max-w-full overflow-x-auto" tabIndex={0} role="region" aria-label="Plan comparison table, scrolls sideways on small screens">
+            <table className="w-full min-w-[720px] border-collapse text-left">
+              <caption className="sr-only">Comparison of Dolel lawn care plans</caption>
               <thead>
                 <tr>
-                  <th scope="col" className="w-[40%] border-b border-graphite/40 pb-6 align-bottom text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-stone">Included</th>
+                  <td className="w-[34%]" />
                   {plans.map((p) => (
-                    <th key={p.id} scope="col" className={`border-b border-graphite/40 px-4 pb-6 text-center align-bottom ${p.featured ? 'bg-ash-2' : ''}`}>
-                      {p.featured && <span className="mb-3 inline-block bg-lemon px-2 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-graphite">Most chosen</span>}
-                      <span className="block font-display text-3xl font-normal">{p.name}</span>
-                      <span className="mt-1 block text-sm font-normal text-graphite/70">{p.blurb}</span>
-                      <span className="mt-2 block text-xs font-normal text-stone">{p.best}</span>
+                    <th key={p.key} scope="col" className="px-3 pb-6 align-bottom">
+                      <div className={`cut p-5 ${p.featured ? 'text-shell' : ''}`} style={{ '--c': p.featured ? '#101814' : '#FAF7F1' }}>
+                        {p.featured && <span className="mb-2 inline-block bg-flare px-2 py-0.5 text-xs font-semibold uppercase tracking-[0.08em] text-oak">Our usual pick</span>}
+                        <span className="block font-display text-2xl font-semibold">{p.name}</span>
+                        <span className={`mt-1 block text-sm font-normal ${p.featured ? 'text-sage' : 'text-moss'}`}>{p.note}</span>
+                      </div>
                     </th>
                   ))}
                 </tr>
               </thead>
               <tbody>
-                {planRows.map((r) => (
-                  <tr key={r.label}>
-                    <th scope="row" className="border-b border-line py-4 pr-4 text-[0.95rem] font-normal">{r.label}</th>
-                    {r.values.map((v, i) => (
-                      <td key={plans[i].id} className={`border-b border-line px-4 py-4 text-center ${plans[i].featured ? 'bg-ash-2' : ''}`}>
-                        <Cell v={v} />
+                {rows.map((r) => (
+                  <tr key={r.label} className="border-t border-rule-light">
+                    <th scope="row" className="py-4 pr-4 font-medium">
+                      {r.label}
+                    </th>
+                    {plans.map((p) => (
+                      <td key={p.key} className={`px-8 py-4 ${p.featured ? 'bg-chalk' : ''}`}>
+                        <Cell v={r.values[p.key]} />
                       </td>
                     ))}
                   </tr>
                 ))}
-                <tr>
-                  <th scope="row" className="py-6 pr-4 text-[0.95rem] font-semibold">Price</th>
-                  {plans.map((p) => (
-                    <td key={p.id} className={`px-4 py-6 text-center text-sm text-graphite/85 ${p.featured ? 'bg-ash-2' : ''}`}>Quoted per property</td>
-                  ))}
-                </tr>
               </tbody>
             </table>
-          </div>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <Link to="/quote" className="btn-lemon">
-              Get your plan priced <Arrow />
-            </Link>
-            <Link to="/faq#billing" className="btn-ghost">Billing questions</Link>
-          </div>
+            </div>
+          </Reveal>
+          <p className="mt-6 flex flex-wrap items-center gap-3 text-sm text-moss">
+            Plan contents are a starting point. <Ph>Owner to confirm plan inclusions, billing cycle and payment methods</Ph>
+          </p>
         </div>
       </section>
 
-      <section aria-labelledby="proj-title" className="py-16 sm:py-24">
-        <div className="frame grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <p className="label text-stone">Projects</p>
-            <h2 id="proj-title" className="mt-5 text-[clamp(2rem,3.5vw,3rem)]">Fixed prices, written scopes.</h2>
-            <p className="mt-5 text-graphite/75">Design, hardscape and one-off work are priced as proposals. The price on the proposal is the price you pay unless you change the scope.</p>
-          </div>
-          <dl className="grid gap-3 self-start sm:grid-cols-2 lg:col-span-8">
-            {projectPricing.map((p) => (
-              <div key={p.title} className="rounded-card bg-ash-2 p-6 sm:p-8">
-                <dt className="font-display text-2xl">{p.title}</dt>
-                <dd className="mt-3 text-graphite/75">{p.text}</dd>
-              </div>
-            ))}
-          </dl>
+      <section aria-labelledby="projects-title" className="frame grid gap-12 py-20 sm:py-28 lg:grid-cols-12">
+        <Reveal className="lg:col-span-4">
+          <Eyebrow>One-time projects</Eyebrow>
+          <h2 id="projects-title" className="mt-5 text-[2.4rem] sm:text-[3rem]">
+            Projects are priced by what goes in the ground.
+          </h2>
+          <p className="mt-5 text-sage">You get a written scope with the quantity, the unit price and the total before any work starts.</p>
+        </Reveal>
+        <dl className="border-t border-rule lg:col-span-7 lg:col-start-6">
+          {projects.map((p, i) => (
+            <Reveal key={p.name} delay={String(i % 3)} className="grid gap-2 border-b border-rule py-6 sm:grid-cols-[14rem_1fr] sm:gap-8">
+              <dt className="font-display text-xl font-semibold">{p.name}</dt>
+              <dd className="text-sage">{p.basis}</dd>
+            </Reveal>
+          ))}
+        </dl>
+      </section>
+
+      <section aria-labelledby="never-title" className="border-y border-rule bg-fern">
+        <div className="frame grid gap-10 py-16 lg:grid-cols-12 lg:items-center">
+          <h2 id="never-title" className="text-[2rem] lg:col-span-4">
+            Never on the invoice as an extra
+          </h2>
+          <ul className="ticks grid gap-x-10 sm:grid-cols-2 lg:col-span-8 [&>li]:mt-0">
+            <li>The walk-through and written quote</li>
+            <li>Blowing clippings off drives and the lanai</li>
+            <li>Hauling away our own debris</li>
+            <li>Rain-day rescheduling</li>
+          </ul>
         </div>
       </section>
+
+      <CtaPanel
+        title="Get your number."
+        body="Answer a few questions about the yard. We confirm on site and send a flat price in writing."
+        primary={{ to: '/quote', label: 'Start a quote' }}
+      />
     </>
   );
 }

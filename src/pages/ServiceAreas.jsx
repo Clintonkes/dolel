@@ -1,175 +1,158 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin } from 'lucide-react';
+import { ArrowRight, MapPin, Search } from 'lucide-react';
 import Seo from '@/components/Seo';
-import Img from '@/components/Img';
-import { Arrow, PageHead } from '@/components/ui';
+import { CtaPanel, Eyebrow, Reveal } from '@/components/ui';
 import { site } from '@/config/site';
-import { photos } from '@/data/content';
 
-/** Rough compass bearing (degrees clockwise from north) of each town from Gainesville. */
-const BEARING = {
-  gainesville: 0,
-  haymarket: 300,
-  'linton-hall': 140,
-  bristow: 155,
-  catharpin: 30,
-  manassas: 95,
-  nokesville: 175,
-  centreville: 60,
-  warrenton: 235,
-  chantilly: 50,
-};
-
-const RINGS = [
-  { ring: 1, title: 'Weekly routes, every weekday', text: 'Maintenance crews are in these neighborhoods Monday to Friday. Easiest to add to a route.' },
-  { ring: 2, title: 'Set route days', text: 'Covered on fixed days each week. Maintenance, cleanups and projects.' },
-  { ring: 3, title: 'Projects by arrangement', text: 'Design-build, hardscape, commercial contracts and larger cleanups.' },
+const zones = [
+  { ring: 1, name: 'Zone 1', title: 'Home routes', cadence: 'Weekly and every-other-week routes, every working day.', radius: 'Within about 4 miles' },
+  { ring: 2, name: 'Zone 2', title: 'Set route days', cadence: 'Weekly routes on fixed days of the week.', radius: 'About 5 to 8 miles' },
+  { ring: 3, name: 'Zone 3', title: 'By arrangement', cadence: 'Sod, cleanups and bed projects booked in advance. Route service where a day has room.', radius: 'About 9 to 14 miles' },
 ];
 
-const SCALE = 13; // px per mile in the diagram
-
-function RangeMap({ active, onPick }) {
-  const c = 250;
+/** Concentric zone rings around Harlow Blvd. Decorative: the zones are also listed in text below. */
+function ZoneRings() {
   return (
-    <svg viewBox="0 0 500 500" className="h-auto w-full" role="img" aria-labelledby="map-title map-desc">
-      <title id="map-title">Supernova service range around Gainesville</title>
-      <desc id="map-desc">A diagram, roughly to scale, showing service towns placed by direction and distance from Gainesville, within rings at 8, 13 and 18 miles.</desc>
+    <svg viewBox="0 0 400 400" className="h-auto w-full max-w-[26rem]" aria-hidden="true">
       <defs>
-        <pattern id="mowp" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(25)">
-          <rect width="8" height="16" fill="#F5E04A" opacity=".35" />
+        <pattern id="mow" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(25)">
+          <rect width="7" height="14" fill="#1E2B24" />
         </pattern>
       </defs>
-      {[18, 13, 8].map((mi, i) => (
-        <g key={mi}>
-          <circle cx={c} cy={c} r={mi * SCALE} fill={i === 2 ? 'url(#mowp)' : 'none'} stroke="#DFDDD6" strokeWidth="1.2" strokeDasharray={i === 0 ? '4 6' : undefined} />
-          <text x={c + 6} y={c - mi * SCALE + 14} fill="#6E6D68" fontSize="11" fontFamily="Plus Jakarta Sans, sans-serif" letterSpacing="1.5">
-            {mi} MI
-          </text>
-        </g>
-      ))}
-      <g stroke="#DFDDD6" strokeWidth="1">
-        <line x1={c} y1="8" x2={c} y2="492" />
-        <line x1="8" y1={c} x2="492" y2={c} />
+      <circle cx="200" cy="200" r="190" fill="url(#mow)" stroke="#2E3D35" />
+      <circle cx="200" cy="200" r="128" fill="#101814" stroke="#9DA894" strokeDasharray="4 6" />
+      <circle cx="200" cy="200" r="66" fill="#1E2B24" stroke="#FF6B2C" strokeWidth="2" />
+      <text x="200" y="146" textAnchor="middle" fill="#FFB48F" fontSize="13" fontWeight="600" letterSpacing="2">ZONE 1</text>
+      <text x="200" y="88" textAnchor="middle" fill="#9DA894" fontSize="13" fontWeight="600" letterSpacing="2">ZONE 2</text>
+      <text x="200" y="28" textAnchor="middle" fill="#9DA894" fontSize="13" fontWeight="600" letterSpacing="2">ZONE 3</text>
+      <g transform="translate(200 200)">
+        <path d="M0-26c-10 0-18 8-18 18 0 14 18 32 18 32s18-18 18-32c0-10-8-18-18-18Z" fill="#FF6B2C" />
+        <circle cy="-8" r="6" fill="#101814" />
       </g>
-      <text x={c} y="22" textAnchor="middle" fill="#6E6D68" fontSize="12" fontFamily="Plus Jakarta Sans, sans-serif" fontWeight="600">N</text>
-      {site.serviceArea.map((a) => {
-        const rad = ((BEARING[a.slug] ?? 0) * Math.PI) / 180;
-        const x = c + Math.sin(rad) * a.miles * SCALE;
-        const y = c - Math.cos(rad) * a.miles * SCALE;
-        const on = active === a.slug;
-        const home = a.miles === 0;
-        const left = x > c + 40;
-        return (
-          <g key={a.slug} onMouseEnter={() => onPick(a.slug)} className="cursor-pointer">
-            {home ? (
-              <path d={`M${x} ${y - 13} ${x + 3} ${y - 3} ${x + 13} ${y} ${x + 3} ${y + 3} ${x} ${y + 13} ${x - 3} ${y + 3} ${x - 13} ${y} ${x - 3} ${y - 3}Z`} fill="#2C2D2A" />
-            ) : (
-              <rect x={x - 6} y={y - 6} width="12" height="12" transform={`rotate(45 ${x} ${y})`} fill={on ? '#F5E04A' : '#FFFFFF'} stroke="#2C2D2A" strokeWidth="1.6" />
-            )}
-            <text
-              x={left ? x - 12 : x + 12}
-              y={home ? y + 30 : y + 4}
-              textAnchor={home ? 'middle' : left ? 'end' : 'start'}
-              fill={on || home ? '#2C2D2A' : '#6E6D68'}
-              fontSize={home ? 14 : 12.5}
-              fontWeight={on || home ? 700 : 500}
-              fontFamily="Plus Jakarta Sans, sans-serif"
-            >
-              {a.name}
-            </text>
-          </g>
-        );
-      })}
+      <text x="200" y="250" textAnchor="middle" fill="#F2ECE1" fontSize="13" fontWeight="600">Harlow Blvd</text>
     </svg>
   );
 }
 
 export default function ServiceAreas() {
-  const [active, setActive] = useState('haymarket');
-  const current = site.serviceArea.find((a) => a.slug === active);
+  const [q, setQ] = useState('');
+  const query = q.trim().toLowerCase();
+  const matches = useMemo(
+    () => (query ? site.serviceArea.filter((a) => a.name.toLowerCase().includes(query)) : site.serviceArea),
+    [query],
+  );
+
   return (
     <>
       <Seo
-        title="Service Areas: Gainesville, Haymarket, Bristow & More"
-        description="Supernova LLC provides lawn care and landscaping in Gainesville, Haymarket, Linton Hall, Bristow, Catharpin, Manassas, Nokesville, Centreville, Warrenton and Chantilly, Virginia."
-      />
-      <PageHead
-        label="Service areas"
-        title="Western Prince William, and a little beyond."
-        intro="Our yard is in Gainesville, so our routes radiate out from there. The closer you are, the easier it is to put you on a weekly route."
+        title="Service Areas in Jacksonville"
+        description="Dolel LLC mows and maintains lawns across Jacksonville's Westside and nearby: Cedar Hills, Lakeshore, Venetia, Ortega, Murray Hill, Avondale, Riverside, Argyle Forest, Orange Park, San Marco, Oakleaf and Mandarin."
       />
 
-      <section aria-labelledby="range-title" className="py-16 sm:py-24">
-        <div className="frame grid items-start gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <h2 id="range-title" className="sr-only">Range diagram</h2>
-            <div className="rounded-card border border-line bg-ash-2 p-3 sm:p-6">
-              <RangeMap active={active} onPick={setActive} />
-            </div>
-            <p className="mt-3 text-xs text-stone">Diagram, roughly to scale. Distances are approximate road miles from Gainesville.</p>
+      <section aria-labelledby="areas-title" className="relative overflow-hidden pb-16 pt-36 sm:pt-44">
+        <div className="frame grid gap-12 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-7">
+            <Eyebrow className="animate-rise">Service areas</Eyebrow>
+            <h1 id="areas-title" className="mt-5 animate-rise text-mega">
+              Tight routes. <span className="text-flare">More time on your lawn.</span>
+            </h1>
+            <p className="mt-6 max-w-xl animate-rise text-lg text-sage sm:text-xl">
+              We work outward from our base at {site.address.street}. The closer you are, the more route days we can offer. Distances below are approximate
+              road miles.
+            </p>
+            <form role="search" className="mt-10 max-w-md animate-rise" onSubmit={(e) => e.preventDefault()}>
+              <label htmlFor="area-search" className="field-label">
+                Find your neighborhood
+              </label>
+              <div className="relative">
+                <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-sage" aria-hidden="true" />
+                <input
+                  id="area-search"
+                  type="search"
+                  value={q}
+                  onChange={(e) => setQ(e.target.value)}
+                  placeholder="e.g. Avondale"
+                  className="field !pl-12"
+                  aria-describedby="area-result"
+                  autoComplete="off"
+                />
+              </div>
+              <p id="area-result" className="mt-3 text-sm text-sage" aria-live="polite">
+                {query
+                  ? matches.length
+                    ? `${matches.length} match${matches.length === 1 ? '' : 'es'}: ${matches.map((m) => `${m.name} (zone ${m.ring})`).join(', ')}.`
+                    : 'Not on our list yet. Ask anyway: we take projects further out when the schedule allows.'
+                  : `${site.serviceArea.length} neighborhoods across three zones.`}
+              </p>
+            </form>
           </div>
+          <div className="flex justify-center lg:col-span-5">
+            <ZoneRings />
+          </div>
+        </div>
+      </section>
 
-          <div className="lg:col-span-6">
-            <div className="rounded-card bg-lemon-soft p-6" aria-live="polite">
-              <p className="label-plain text-stone">{current.miles === 0 ? 'Home base' : `About ${current.miles} miles out`}</p>
-              <p className="mt-2 font-display text-4xl">{current.name}, VA</p>
-              <p className="mt-3 text-graphite/80">{current.note}</p>
-            </div>
-
-            <div className="mt-12 space-y-10">
-              {RINGS.map((r) => (
-                <div key={r.ring}>
-                  <div className="flex items-baseline gap-4 border-b border-line pb-3">
-                    <span className="font-display text-3xl text-graphite">0{r.ring}</span>
-                    <div>
-                      <h3 className="font-sans text-lg font-semibold">{r.title}</h3>
-                      <p className="text-sm text-stone">{r.text}</p>
-                    </div>
+      <section aria-labelledby="zones-title" className="on-light py-20 sm:py-28">
+        <div className="frame">
+          <h2 id="zones-title" className="sr-only">
+            Neighborhoods by zone
+          </h2>
+          <div className="grid gap-6 lg:grid-cols-3">
+            {zones.map((z, zi) => {
+              const areas = matches.filter((a) => a.ring === z.ring);
+              return (
+                <Reveal key={z.ring} delay={String(zi)} className="cut cut-lg flex flex-col p-7 sm:p-8" style={{ '--c': z.ring === 1 ? '#101814' : '#FAF7F1' }}>
+                  <div className={z.ring === 1 ? 'text-shell' : ''}>
+                    <p className={`text-xs font-semibold uppercase tracking-tag ${z.ring === 1 ? 'text-flare-soft' : 'text-flare-ink'}`}>
+                      {z.name} · {z.radius}
+                    </p>
+                    <h3 className="mt-3 text-[1.9rem]">{z.title}</h3>
+                    <p className={`mt-2 ${z.ring === 1 ? 'text-sage' : 'text-moss'}`}>{z.cadence}</p>
                   </div>
-                  <ul className="mt-4 flex flex-wrap gap-2">
-                    {site.serviceArea
-                      .filter((a) => a.ring === r.ring)
-                      .map((a) => (
-                        <li key={a.slug}>
-                          <button
-                            type="button"
-                            onClick={() => setActive(a.slug)}
-                            onFocus={() => setActive(a.slug)}
-                            aria-pressed={active === a.slug}
-                            className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm transition-colors ${active === a.slug ? 'border-graphite bg-lemon text-graphite' : 'border-graphite/25 hover:border-graphite'}`}
-                          >
-                            <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                  <ul className={`mt-6 flex-1 ${z.ring === 1 ? 'text-shell' : ''}`}>
+                    {areas.length === 0 && <li className={`py-4 text-sm ${z.ring === 1 ? 'text-sage' : 'text-moss'}`}>No matches in this zone.</li>}
+                    {areas.map((a) => (
+                      <li key={a.slug} className={`border-t py-4 ${z.ring === 1 ? 'border-rule' : 'border-rule-light'}`}>
+                        <div className="flex items-baseline justify-between gap-3">
+                          <span className="flex items-center gap-2 font-display text-lg font-semibold">
+                            <MapPin className={`h-4 w-4 ${z.ring === 1 ? 'text-flare' : 'text-flare-ink'}`} aria-hidden="true" />
                             {a.name}
-                          </button>
-                        </li>
-                      ))}
+                          </span>
+                          <span className={`whitespace-nowrap text-sm ${z.ring === 1 ? 'text-sage' : 'text-moss'}`}>~{a.miles} mi</span>
+                        </div>
+                        <p className={`mt-1 pl-6 text-[0.95rem] ${z.ring === 1 ? 'text-sage' : 'text-moss'}`}>{a.note}</p>
+                      </li>
+                    ))}
                   </ul>
-                </div>
-              ))}
-            </div>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      <section aria-labelledby="outside-title" className="frame pb-4">
-        <div className="on-dark relative overflow-hidden rounded-[2rem] bg-graphite text-paper sm:rounded-[2.5rem]">
-        <Img src={photos.piedmont.src} alt={photos.piedmont.alt} sizes="100vw" className="absolute inset-0 h-full w-full opacity-50" />
-        <div className="absolute inset-0 bg-gradient-to-r from-graphite via-graphite/75 to-graphite/10" aria-hidden="true" />
-        <div className="relative px-6 py-16 sm:px-12 sm:py-24 lg:px-16">
-          <h2 id="outside-title" className="max-w-2xl text-[clamp(2.2rem,4vw,3.6rem)]">Just outside the rings?</h2>
-          <p className="mt-5 max-w-xl text-lg text-paper/85">
-            Gainesville to The Plains, Aldie or Dumfries is not far. For design-build and hardscape projects, and for neighbors who sign up together, we often travel further. Ask.
+      <section aria-labelledby="outside-title" className="frame grid gap-10 py-20 sm:py-24 lg:grid-cols-12 lg:items-center">
+        <Reveal className="lg:col-span-6">
+          <h2 id="outside-title" className="text-[2.4rem] sm:text-[3rem]">
+            Just outside the lines?
+          </h2>
+          <p className="mt-5 max-w-lg text-lg text-sage">
+            Routes grow street by street. If two or three neighbors sign up together, a new street can join a route day quickly. Send your address and we
+            will tell you honestly what we can do.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/quote" className="btn-lemon">
-              Check my address <Arrow />
-            </Link>
-            <a href={site.phoneHref} className="btn-ghost">Call {site.phoneDisplay}</a>
-          </div>
-        </div>
-  </div>
+        </Reveal>
+        <Reveal delay="1" className="flex flex-wrap gap-x-7 gap-y-4 lg:col-span-5 lg:col-start-8 lg:justify-end">
+          <Link to="/contact" className="btn-shell">
+            Ask about your street <ArrowRight className="arrow" aria-hidden="true" />
+          </Link>
+          <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost">
+            Our base on the map<span className="sr-only"> (opens Google Maps in a new tab)</span>
+          </a>
+        </Reveal>
       </section>
+
+      <CtaPanel title="In the zone? Let’s get you a route day." body="Tell us about the yard and we will confirm the day we can be there." />
     </>
   );
 }

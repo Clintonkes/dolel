@@ -11,6 +11,7 @@ const loaders = {
   Pricing: () => import('@/pages/Pricing'),
   Gallery: () => import('@/pages/Gallery'),
   ServiceAreas: () => import('@/pages/ServiceAreas'),
+  Testimonials: () => import('@/pages/Testimonials'),
   Faq: () => import('@/pages/Faq'),
   Blog: () => import('@/pages/Blog'),
   BlogPost: () => import('@/pages/BlogPost'),
@@ -26,6 +27,7 @@ const ServiceDetail = lazy(loaders.ServiceDetail);
 const Pricing = lazy(loaders.Pricing);
 const Gallery = lazy(loaders.Gallery);
 const ServiceAreas = lazy(loaders.ServiceAreas);
+const Testimonials = lazy(loaders.Testimonials);
 const Faq = lazy(loaders.Faq);
 const Blog = lazy(loaders.Blog);
 const BlogPost = lazy(loaders.BlogPost);
@@ -47,7 +49,7 @@ if (typeof window !== 'undefined') {
 function PageFallback() {
   return (
     <div className="flex min-h-[60vh] items-center justify-center" role="status" aria-live="polite">
-      <span className="sn-loader" aria-hidden="true" />
+      <span className="loader" aria-hidden="true" />
       <span className="sr-only">Loading page…</span>
     </div>
   );
@@ -66,6 +68,7 @@ export default function App() {
         <Route path="pricing" element={page(<Pricing />)} />
         <Route path="gallery" element={page(<Gallery />)} />
         <Route path="service-areas" element={page(<ServiceAreas />)} />
+        <Route path="testimonials" element={page(<Testimonials />)} />
         <Route path="faq" element={page(<Faq />)} />
         <Route path="blog" element={page(<Blog />)} />
         <Route path="blog/:slug" element={page(<BlogPost />)} />

@@ -77,3 +77,56 @@ function computeOpen(hours, timeZone) {
     return { open: false, today: null };
   }
 }
+
+/** Locks page scroll while `active` (mobile menu, lightbox). */
+export function useScrollLock(active) {
+  useEffect(() => {
+    if (!active) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [active]);
+}
+
+/**
+ * Keeps Tab focus inside `ref` while active, closes on Escape, and returns
+ * focus to whatever had it before when the trap is released.
+ */
+export function useFocusTrap(ref, active, onClose) {
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
+  useEffect(() => {
+    if (!active || !ref.current) return;
+    const root = ref.current;
+    const previous = document.activeElement;
+    const selector = 'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
+    const first = root.querySelector('[data-autofocus]') || root.querySelector(selector);
+    first?.focus();
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeRef.current?.();
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      const items = [...root.querySelectorAll(selector)].filter((el) => el.offsetParent !== null);
+      if (!items.length) return;
+      const a = items[0];
+      const z = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === a) {
+        e.preventDefault();
+        z.focus();
+      } else if (!e.shiftKey && document.activeElement === z) {
+        e.preventDefault();
+        a.focus();
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      if (previous && typeof previous.focus === 'function') previous.focus();
+    };
+  }, [active, ref]);
+}

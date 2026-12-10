@@ -1,48 +1,54 @@
 import { Link } from 'react-router-dom';
+import { FileText } from 'lucide-react';
 import Seo from './Seo';
 import { Ph } from './ui';
 import { formatDate } from '@/lib/date';
 
-/** Shared frame for the privacy and terms pages: contents rail + article. */
-export default function LegalPage({ title, seoTitle, description, updated, sections, other }) {
+/** Shared frame for the privacy and terms pages: a numbered contents rail and a light reading column. */
+export default function LegalPage({ title, seoTitle, description, updated, intro, sections, other }) {
   return (
     <>
       <Seo title={seoTitle} description={description} />
-      <header className="border-b border-line">
-        <div className="frame pb-12 pt-14 sm:pt-20">
-          <p className="label text-stone">Legal</p>
-          <h1 className="mt-6 text-[clamp(2.6rem,6vw,5rem)]">{title}</h1>
-          <p className="mt-5 flex flex-wrap items-center gap-3 text-sm text-stone">
+      <header className="border-b border-rule pb-12 pt-36 sm:pt-44">
+        <div className="frame">
+          <p className="tag">Legal</p>
+          <h1 className="mt-5 text-mega">{title}</h1>
+          <p className="mt-6 flex flex-wrap items-center gap-3 text-sm text-sage">
             Last updated <time dateTime={updated}>{formatDate(updated)}</time>
             <Ph>Have a qualified professional review before launch</Ph>
           </p>
         </div>
       </header>
-      <div className="frame grid gap-12 py-14 lg:grid-cols-12 lg:py-20">
-        <nav aria-label="On this page" className="lg:col-span-3">
-          <div className="lg:sticky lg:top-28">
-            <p className="label-plain text-stone">On this page</p>
-            <ol className="mt-4 space-y-2 text-sm">
-              {sections.map((s, i) => (
-                <li key={s.id}>
-                  <a href={`#${s.id}`} className="flex gap-3 hover:text-stone">
-                    <span className="text-stone">{String(i + 1).padStart(2, '0')}</span>
-                    {s.title}
-                  </a>
-                </li>
-              ))}
-            </ol>
-            <Link to={other.href} className="link-u mt-8 inline-block text-sm">{other.label}</Link>
-          </div>
-        </nav>
-        <article className="prose-sn lg:col-span-8 lg:col-start-5">
-          {sections.map((s) => (
-            <section key={s.id} id={s.id} className="scroll-mt-28">
-              <h2>{s.title}</h2>
-              {s.body}
-            </section>
-          ))}
-        </article>
+      <div className="on-light">
+        <div className="frame grid gap-12 py-14 lg:grid-cols-12 lg:py-20">
+          <nav aria-label="On this page" className="lg:col-span-3">
+            <div className="lg:sticky lg:top-32">
+              <p className="tag">On this page</p>
+              <ol className="mt-5 space-y-1 text-[0.95rem]">
+                {sections.map((s, i) => (
+                  <li key={s.id}>
+                    <a href={`#${s.id}`} className="flex min-h-[40px] items-center gap-3 border-b border-rule-light hover:text-flare-ink">
+                      <span className="font-display text-sm font-semibold text-moss">{String(i + 1).padStart(2, '0')}</span>
+                      {s.title}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+              <Link to={other.href} className="mt-8 inline-flex items-center gap-2 font-semibold link-u">
+                <FileText className="h-4 w-4" aria-hidden="true" /> {other.label}
+              </Link>
+            </div>
+          </nav>
+          <article className="prose-dolel lg:col-span-8 lg:col-start-5">
+            {intro && <p className="text-xl">{intro}</p>}
+            {sections.map((s) => (
+              <section key={s.id} id={s.id} className="scroll-mt-32">
+                <h2>{s.title}</h2>
+                <div className="mt-4 space-y-4">{s.body}</div>
+              </section>
+            ))}
+          </article>
+        </div>
       </div>
     </>
   );

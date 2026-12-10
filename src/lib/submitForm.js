@@ -45,7 +45,7 @@ export async function submitForm(type, payload) {
   if (!path) throw new SubmitError(`Unknown form type: ${type}`);
 
   if (!apiUrl) {
-    if (import.meta.env.DEV) console.info(`[Supernova] ${type} submission (no backend; set VITE_API_URL to send for real)`, payload);
+    if (import.meta.env.DEV) console.info(`[Dolel] ${type} submission (no backend; set VITE_API_URL to send for real)`, payload);
     await new Promise((r) => setTimeout(r, 1100));
     return { demo: true, reference: type === 'quote' ? `${referencePrefix}${Date.now().toString().slice(-9)}` : undefined };
   }
